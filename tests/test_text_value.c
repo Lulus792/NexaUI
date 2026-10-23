@@ -242,10 +242,36 @@ static int reentrant_admission(nx_font_collection *fonts) {
     return 0;
 }
 
-int main(void) {
+static int ancestor_frame(nx_context *ctx,nx_text_field *field,nx_font_collection *fonts,int kind) {
+    CHECK(nx_begin_frame(ctx,300,160,0)==NX_OK);
+    const uint64_t ids[]={100,200,110,120};
+    const uint64_t parents[]={0,0,kind==4?200:100,kind==3?200:110};
+    for(size_t i=0;i<4;++i) {
+        nx_semantic_desc d={0};d.id=ids[i];d.parent_id=parents[i];d.bounds=(nx_rect){0,0,300,160};
+        d.role=(kind==1 && i==2) || (kind==2 && i==3)?NX_ROLE_CUSTOM:NX_ROLE_PANEL;
+        d.name=(nx_utf8_span){"Ancestor",8};CHECK(nx_semantics_add(ctx,&d,NULL)==NX_OK);
+    }
+    nx_text_field_desc d=descriptor(fonts,1);d.parent_id=120;
+    CHECK(submit(ctx,field,&d)==0 && nx_end_frame(ctx)==NX_OK);return 0;
+}
+static int ancestor_identity(nx_font_collection *fonts,int kind) {
+    nx_context *ctx=NULL;nx_text_field *field=NULL;
+    CHECK(nx_context_create(NULL,&ctx)==NX_OK && nx_text_field_create("old",3,4096,&field)==NX_OK);
+    CHECK(ancestor_frame(ctx,field,fonts,0)==0 && nx_semantics_request_text_value(ctx,1,(nx_utf8_span){"stale",5})==NX_OK);
+    CHECK(ancestor_frame(ctx,field,fonts,kind)==0);nx_utf8_span actual;CHECK(nx_text_field_text(field,&actual)==NX_OK);
+    int correct=kind?actual.length==3 && !memcmp(actual.data,"old",3):actual.length==5 && !memcmp(actual.data,"stale",5);
+    fprintf(stderr,"text ancestor kind=%d actual=%.*s expected=%s\n",kind,(int)actual.length,actual.data,kind?"old":"stale");
+    nx_text_field_destroy(field);nx_context_destroy(ctx);CHECK(correct);return 0;
+}
+int main(int argc,char **argv) {
     uint8_t bytes[512];font_fixture(bytes);nx_font *font=NULL;nx_font_collection *fonts=NULL;
     CHECK(nx_font_open(bytes,sizeof(bytes),NULL,&font)==NX_OK && nx_font_collection_create(NULL,&fonts)==NX_OK);
     CHECK(nx_font_collection_add(fonts,font)==NX_OK);
+    if(argc==2 && !strncmp(argv[1],"ancestor-",9)) {
+        int kind=atoi(argv[1]+9);CHECK(kind>=0 && kind<=4);int result=ancestor_identity(fonts,kind);
+        nx_font_collection_destroy(fonts);nx_font_close(font);return result;
+    }
+    for(int kind=0;kind<=4;++kind)CHECK(ancestor_identity(fonts,kind)==0);
     if(reentrant_admission(fonts)||value_and_undo(fonts)||policy_and_identity(fonts)||modal_and_validation(fonts)||bounds_and_allocation(fonts))return 1;
     nx_font_collection_destroy(fonts);nx_font_close(font);
     puts("owned text-value admission, identity/policy/modal revalidation, bounds, undo and OOM passed");return 0;
