@@ -117,6 +117,14 @@ the tested subset, counterexamples and outstanding physical/IME acceptance.
 
 ## Initial accessibility transport
 
+Owned text/numeric editors support complete AXValue writes through copied UTF-8
+requests and owner-thread model delivery. Readonly/disabled/protected targets are
+unsettable in the actual OS query. Numeric writes edit the draft and preserve the
+existing committed-number policy. [The editor-value contract](accessibility.md#complete-appkit-editor-values)
+and [executed report](../quality/appkit-text-value-report.md) distinguish admission,
+commit, event delivery and retained-object revocation. Text/TextRange and typed
+RangeValue remain separate work.
+
 Completed frames can be published through `nx_window_publish_semantics`; the native NexaCloud Metal runner does this before rendering. The private AppKit bridge provides owned semantic copies and native `NSAccessibilityElement` objects with queued owner-thread actions. See [the transport contract](accessibility.md#initial-macos-appkit-ax-bridge) and [validation report](../quality/macos-ax-report.md). Native protocol checks and a separate OS AX client are registered. Accessibility trust is checked without prompting; a missing trust grant is an explicit skip of the external case. Full VoiceOver, text/range/table and physical display acceptance remain open.
 
 The initial AX implementation passes all 85 native/core cases in each static/shared Debug build on macOS 26.6.2 ARM64 with AppleClang 21. Both the AppKit server-method fixture and independent OS AX client ran successfully, including actual action-model changes. See the [executed AX evidence](../quality/macos-ax-report.md). This does not establish VoiceOver, Intel, physical input/display or full role-specific protocol acceptance.

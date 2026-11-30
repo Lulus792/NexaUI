@@ -153,13 +153,52 @@ It supplies neither a physical-display review nor a screenreader task signoff.
 
 ## Initial macOS AppKit AX bridge
 
-The macOS runner now publishes the same completed tree through `nx_window_publish_semantics`. `NSAccessibilityElement` subclasses represent semantic controls below the content view. They expose native roles, names/help, values, protected empty values, hierarchy, screen-space frames, hit testing, focus, checkbox/radio state and explicit single-selection members/containers. List rows, selected rows and tab members share their native objects with hierarchy queries. Editable text/ranges, typed numeric ranges, complete table/outline relationships and full role-specific protocol coverage remain open.
+The macOS runner now publishes the same completed tree through `nx_window_publish_semantics`. `NSAccessibilityElement` subclasses represent semantic controls below the content view. They expose native roles, names/help, values, protected empty values, hierarchy, screen-space frames, hit testing, focus, checkbox/radio state and explicit single-selection members/containers. List rows, selected rows and tab members share their native objects with hierarchy queries. Whole owned editor values can be replaced as described below. Native text/range interfaces, typed numeric ranges, complete table/outline relationships and full role-specific protocol coverage remain open.
 
 Window calls and native server callbacks are main-thread-only; off-thread direct calls return no semantic data and reject actions. The bridge uses two reusable owned UTF-8 snapshots, at most 32 MiB each and 65,536 nodes. AppKit strings returned by queries are independent objects. Lazy cached native elements are canonical across consecutive publications with unchanged context/ID/role; removal, retyping, context replacement, detach and teardown retire them. Retained retired objects return no label/parent/frame and cannot act. Teardown releases both C buffers on the owner thread, so an external native reference does not keep the window allocator alive. AppKit objects and external references are outside that C buffer budget.
 
 Press, toggle, focus and selection requests enter a bounded 64-entry queue. They are routed to the published context on the owner thread and obey the same completed-frame, owner-identity and backpressure rules as Windows. Selection changes the application-owned selected ID rather than synthesizing a click. Legacy ungrouped radio/tab press keeps the core's ordinary interaction behavior. Native setters for unsupported values, layout and hierarchy are not advertised. Structural, focus and cached-element value/selection changes post AppKit accessibility notifications after publication; external notification acceptance remains open.
 
 `nexaui_macos_accessibility` exercises the actual AppKit server methods on native elements, including model effects, Unicode/long strings, protected values, coordinate changes, hit testing, wrong-thread rejection, queue pressure, publication failure and retained-object lifecycle. `nexaui_macos_ax_external` launches a separate C client linked only to system ApplicationServices/CoreFoundation. It reads the OS AX hierarchy and requests press/toggle/tab actions, then checks the published model. If `AXIsProcessTrusted` is false, only that external case returns skip 77 without prompting or changing privacy settings. An in-process result or an external skip is not a VoiceOver acceptance result. Native execution results are tracked in the [macOS AX report](../quality/macos-ax-report.md).
+
+### Complete AppKit editor values
+
+Enabled owned text/numeric editors with SET_VALUE accept a complete NSString
+through AXValue. Readonly, disabled, protected and unbound custom text nodes do
+not advertise that setter. Both the modern selector gate and the native
+attribute-settable query use the same live policy; the latter explicitly covers
+the existing focus/selection setters too. Setter presence on a shared native
+class does not by itself describe a particular node's writability.
+
+Admission copies at most65,536 valid UTF-8 bytes, including an empty string.
+Single-line editors reject CR/LF, embedded NUL and unconvertible strings.
+Multiline input follows the editor policy. A mutable or subclassed NSString is
+never retained for later processing. Every NSString call-out is followed by a
+monotone publication/lease check. Complete requests share the existing64-slot/
+8-MiB native pending/in-flight budget with selection and actions.
+
+The setter queues an owner-thread request; it does not immediately edit the
+application model or imply validation/submission. Native payloads carry copied
+bytes and revocable scalar C leases through guarded core forwarding. Identity,
+revision, policy, context and raw ancestry changes revoke stale work. The core
+also copies the complete ordered ancestor ID/role chain and compares it before
+replacement, including higher changes not yet republished natively.
+
+Whole replacement preserves focus, peer models and the existing undo/redo rules;
+an equal value preserves selection and redo. Numeric AXValue changes the draft,
+including invalid/out-of-range drafts, while the committed number changes only
+through the existing numeric commit path. ValueChanged follows an actual changed
+publication; admission and equal values do not create extra change events.
+
+`nexaui_macos_text_value` covers real hidden native objects and models.
+`nexaui_macos_text_value_external` launches a separate C17 AXUIElement/AXObserver
+client linked only to OS frameworks and requires application-model acknowledgments.
+The external fixture defaults to hidden. Accessibility trust is queried without
+a prompt; missing trust or an undiscoverable hidden hierarchy produces explicit
+skip77. `NEXAUI_TEST_MACOS_AX_VISIBLE=ON` is for an isolated test desktop.
+See the [owned-value report](../quality/appkit-text-value-report.md) for executed
+evidence and remaining review/CI/physical limits. This adds neither a native
+Text/TextRange interface nor a numeric RangeValue implementation.
 
 ## Initial Linux AT-SPI bridge
 

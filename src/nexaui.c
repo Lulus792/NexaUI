@@ -119,6 +119,8 @@ typedef struct nx_text_value_request {
     char *bytes;
     size_t length;
     nx_text_value_guard guard;
+    uint32_t ancestor_count;
+    struct { uint64_t id; nx_semantic_role role; } ancestors[NX_SEMANTIC_MAX_DEPTH];
 } nx_text_value_request;
 
 typedef struct nx_selection_ancestor {
@@ -2121,6 +2123,34 @@ static int nx_text_value_disabled(const nx_context *ctx, const nx_semantic_recor
     }
 }
 
+static nx_result nx_text_value_capture_ancestry(const nx_context *ctx,
+    const nx_semantic_record *node, nx_text_value_request *request) {
+    uint64_t parent = node->parent_id;
+    while (parent) {
+        if (request->ancestor_count == NX_SEMANTIC_MAX_DEPTH) return NX_ERROR_LIMIT;
+        uint32_t at = nx_semantic_find_index(&ctx->semantics, parent);
+        if (at == UINT32_MAX) return NX_ERROR_STATE;
+        const nx_semantic_record *ancestor = &ctx->semantics.nodes[at];
+        request->ancestors[request->ancestor_count].id = ancestor->id;
+        request->ancestors[request->ancestor_count++].role = ancestor->role;
+        parent = ancestor->parent_id;
+    }
+    return NX_OK;
+}
+
+static int nx_text_value_ancestry_live(const nx_context *ctx,
+    const nx_semantic_record *node, const nx_text_value_request *request) {
+    uint64_t parent = node->parent_id;
+    for (uint32_t i = 0; i < request->ancestor_count; ++i) {
+        uint32_t at = nx_semantic_find_index(&ctx->semantics, parent);
+        if (at == UINT32_MAX) return 0;
+        const nx_semantic_record *ancestor = &ctx->semantics.nodes[at];
+        if (ancestor->id != request->ancestors[i].id || ancestor->role != request->ancestors[i].role) return 0;
+        parent = ancestor->parent_id;
+    }
+    return parent == 0;
+}
+
 nx_result nx_semantics_request_text_value_guarded(nx_context *ctx, uint64_t id,
     nx_utf8_span value, const nx_text_value_guard *guard) {
     if (!ctx || !id || (!value.data && value.length) ||
@@ -2149,6 +2179,8 @@ nx_result nx_semantics_request_text_value_guarded(nx_context *ctx, uint64_t id,
     nx_text_value_request request = {0};
     request.id = id; request.parent_id = node->parent_id;
     request.source_frame = ctx->frame_serial; request.target = node->text_value;
+    nx_result ancestry = nx_text_value_capture_ancestry(ctx, node, &request);
+    if (ancestry != NX_OK) return ancestry;
     char *copy = ctx->allocator.allocate(ctx->allocator.user, value.length + 1u);
     if (!copy) return NX_ERROR_MEMORY;
     /* User allocation can reenter admission (including native owner routing).
@@ -2184,6 +2216,7 @@ static nx_result nx_text_value_apply(nx_context *ctx, nx_semantic_record *node,
         const nx_region *region = nx_region_find(&ctx->current_regions, node->id);
         int valid = r->source_frame != UINT64_MAX && r->source_frame + 1u == ctx->frame_serial &&
             r->parent_id == node->parent_id &&
+            nx_text_value_ancestry_live(ctx, node, r) &&
             r->target.identity == node->text_value.identity &&
             r->target.revision == node->text_value.revision &&
             r->target.multiline == node->text_value.multiline &&

@@ -154,6 +154,12 @@ while the original layout measurements remain unchanged. The
 
 ## Complete single-line construction
 
+Accessibility whole-editor replacements use a copied target identity/revision
+and complete ordered ancestor ID/role chain. Reparenting a higher ancestor or
+changing an ancestor role cancels an old request even if the immediate parent ID
+stays the same. This is the same core path used by Windows ValuePattern and
+AppKit AXValue; it preserves numeric draft/commit and editor undo/redo semantics.
+
 A layout whose single line covers the complete input reuses its original
 paragraph shaping. New line boundaries retain reshaping. Font borrowing,
 measurements, selection/caret behavior and frame-owned draw masks keep their
