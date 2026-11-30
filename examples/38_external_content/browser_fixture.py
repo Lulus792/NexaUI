@@ -19,7 +19,7 @@ PNG_LIMIT = 4 * 1024 * 1024
 EDIT_KEYS = {
     'Backspace': 8, 'Delete': 46, 'ArrowLeft': 37, 'ArrowRight': 39,
     'ArrowUp': 38, 'ArrowDown': 40, 'Home': 36, 'End': 35,
-    'KeyA': 65, 'KeyZ': 90, 'KeyY': 89,
+    'KeyA': 65, 'KeyZ': 90, 'KeyY': 89, 'Tab': 9, 'Enter': 13, 'Space': 32,
 }
 
 
@@ -267,15 +267,22 @@ class Chromium:
         mods, repeat = int(mods), int(repeat)
         if (begin or end or code not in EDIT_KEYS or mods not in (0, 1, 2, 3) or repeat not in (0, 1) or
                 (code == 'Delete' and mods & 1) or
+                (code == 'Tab' and mods & 2) or (code in ('Enter', 'Space') and mods) or
                 (code in ('KeyA', 'KeyY') and mods != 2) or (code == 'KeyZ' and mods not in (2, 3))):
             raise ValueError('Invalid browser editing key')
-        if not self.value("document.activeElement.id === 'editor' && !document.activeElement.dataset.preedit"):
-            raise ValueError('Browser editing key has no committed text context')
+        focused, preedit = self.value("[document.activeElement.id, document.querySelector('#editor').dataset.preedit]")
+        if preedit or (focused not in ('editor', 'toggle') or
+                       (code != 'Tab' and (code in ('Enter', 'Space')) != (focused == 'toggle'))):
+            raise ValueError('Browser key has no matching focus context')
         key = code if not code.startswith('Key') else (code[-1] if mods & 1 else code[-1].lower())
+        if code == 'Space':
+            key = ' '
         params = {'code': code, 'key': key, 'windowsVirtualKeyCode': EDIT_KEYS[code],
                   'modifiers': ((mods & 1) << 3) | (mods & 2)}
         self.command('Input.dispatchKeyEvent', dict(params, type='rawKeyDown', autoRepeat=bool(repeat)))
         self.command('Input.dispatchKeyEvent', dict(params, type='keyUp'))
+        if os.environ.get('NEXAUI_CONTENT_TEST_BROWSER_FOCUS') == '1':
+            print(f'BROWSER_TRAVERSAL key={code} mods={mods}', flush=True)
         if os.environ.get('NEXAUI_CONTENT_TEST_BROWSER_KEYS') != '1':
             return
         value, anchor, focus = self.value("""(() => {
@@ -300,7 +307,6 @@ class Chromium:
             if self.value("!!document.querySelector('#editor')"):
                 if self.mouse_inside:
                     self.cancel_mouse()
-                self.command('Input.imeSetComposition', {'text': '', 'selectionStart': 0, 'selectionEnd': 0})
             self.value("""(() => {
                 let editor = document.querySelector('#editor');
                 if (!editor) {
@@ -324,6 +330,9 @@ class Chromium:
                         button.style.background = window.fixtureMouse.clicks % 2 ? '#21bb71' : '#eee';
                     };
                     document.body.append(button);
+                    const sheet = document.createElement('style');
+                    sheet.textContent = '#toggle:focus-visible {outline: 3px solid #ffcf23; outline-offset: 0}';
+                    document.head.append(sheet);
                     let scroll = document.createElement('div');
                     scroll.id = 'scroll';
                     scroll.style.cssText = 'position:absolute;left:336px;top:96px;width:96px;height:88px;overflow:auto;overscroll-behavior:contain';
@@ -359,8 +368,9 @@ class Chromium:
         elif kind == 8:
             if self.mouse_inside:
                 self.cancel_mouse()
-            self.command('Input.imeSetComposition', {'text': '', 'selectionStart': 0, 'selectionEnd': 0})
-            self.value("document.querySelector('#editor').blur(); true")
+            if self.value("document.activeElement.id === 'editor' && !!document.activeElement.dataset.preedit"):
+                self.command('Input.imeSetComposition', {'text': '', 'selectionStart': 0, 'selectionEnd': 0})
+            self.value("document.activeElement.blur(); true")
         elif kind == 13:
             self.cancel_mouse()
         elif kind == 15:
@@ -369,9 +379,10 @@ class Chromium:
             self.mouse(kind,raw)
         state = self.value("""(() => {
             const editor = document.querySelector('#editor');
-            const focused = document.activeElement === editor;
+            const name = document.activeElement.id;
+            const scope = name === 'editor' ? 2 : name === 'toggle' ? 1 : 0;
             let caret = [0,0,0,0];
-            if (focused) {
+            if (scope === 2) {
                 const selection = getSelection();
                 let box = editor.getBoundingClientRect();
                 if (editor.contains(selection.focusNode)) {
@@ -385,12 +396,14 @@ class Chromium:
                 caret = [Math.floor(box.x), Math.floor(box.y), 1, Math.ceil(box.height)];
             }
             const committed = editor.dataset.preedit ? editor.dataset.committed : editor.textContent;
-            return [focused, editor.dataset.preedit.length, committed.length, committed === 'aü', caret];
+            return [scope, name, editor.dataset.preedit.length, committed, caret, window.fixtureMouse.clicks];
         })()""")
-        focused, preedit, committed, expected, caret = state
-        if focused != (kind != 8):
-            raise RuntimeError('Chromium focus disagrees with the requested edit')
-        return struct.pack('>4H', *caret), (int(focused), preedit, committed, int(expected))
+        scope, name, preedit, committed, caret, clicks = state
+        if os.environ.get('NEXAUI_CONTENT_TEST_BROWSER_FOCUS') == '1':
+            print(f'BROWSER_PAGE kind={kind} scope={scope} element={name or "none"} clicks={clicks} '
+                  f'value={json.dumps(committed, ensure_ascii=True)}', flush=True)
+        return (struct.pack('>B4H', scope, *caret),
+                (int(scope == 2), preedit, len(committed.encode('utf-16-le')) // 2, int(committed == 'aü')))
 
     def pointer_receipt(self, kind):
         clicks,wheels,scroll,(x,y,buttons) = self.value("""[

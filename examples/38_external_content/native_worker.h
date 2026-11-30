@@ -17,9 +17,7 @@
 #include "png_gallery.h"
 #include "pdf_detail.h"
 #include "pdf_export.h"
-#ifdef CONTENT_NATIVE_BROWSER
 #include "browser_frame.h"
-#endif
 #include "guest_frame.h"
 
 /* Private deterministic producer. Only copied requests cross this boundary;
@@ -100,7 +98,7 @@ typedef struct native_worker {
     native_job job;
     unsigned completed, publications, discarded;
     nx_result result;
-    nx_rect browser_caret;
+    content_browser_reply browser_reply;
     native_guest_report guest_report;
     native_png_source png_source;
     int pdf_file;
@@ -125,7 +123,7 @@ typedef struct native_worker_state {
     int working, pending, prepared;
     unsigned completed;
     nx_result result;
-    nx_rect browser_caret;
+    content_browser_reply browser_reply;
     native_guest_report guest_report;
 } native_worker_state;
 
@@ -424,7 +422,7 @@ static void *native_worker_entry(void *user) {
         void *data = NULL;
         native_png_source original={0};
         nx_result result;
-        nx_rect browser_caret={0};
+        content_browser_reply browser_reply={0};
 #ifdef CONTENT_NATIVE_GUEST
         if (worker->guest_socket)
             result=worker->guest_ax?
@@ -437,7 +435,7 @@ static void *native_worker_entry(void *user) {
             if (worker->browser_ax)
                 result=content_browser_ax_frame(worker->browser_socket,job.request,job.sequence,job.kind,job.ax_action,&data,&bytes);
             else if (job.edit.kind)
-                result=content_browser_edit_frame(worker->browser_socket,job.request,job.sequence,&job.edit,&data,&bytes,&browser_caret);
+                result=content_browser_edit_frame(worker->browser_socket,job.request,job.sequence,&job.edit,&data,&bytes,&browser_reply);
             else result=content_browser_frame(worker->browser_socket,job.request,job.sequence,job.kind,&data,&bytes);
         }
         else
@@ -474,7 +472,7 @@ static void *native_worker_entry(void *user) {
         if (result != NX_OK) free(data);
         pthread_mutex_lock(&worker->mutex);
         worker->prepared = 0; worker->working = 0; ++worker->completed; worker->result = result;
-        worker->browser_caret=browser_caret;
+        worker->browser_reply=browser_reply;
         if (result == NX_OK) ++worker->publications;
         if (result==NX_OK && original.bitmap.pixels) {
             free((void *)worker->png_source.bitmap.pixels);
@@ -544,7 +542,7 @@ static int native_worker_open(native_worker *worker, nx_snapshot_exchange *excha
 static native_worker_state native_state(native_worker *worker) {
     pthread_mutex_lock(&worker->mutex);
     native_worker_state state = {worker->working, worker->pending, worker->prepared, worker->completed,
-        worker->result,worker->browser_caret,worker->guest_report};
+        worker->result,worker->browser_reply,worker->guest_report};
     if (state.guest_report.kind==CONTENT_GUEST_CLIPBOARD_READ)
         worker->guest_report=(native_guest_report){0};
     pthread_mutex_unlock(&worker->mutex);

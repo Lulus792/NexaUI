@@ -24,6 +24,14 @@ typedef struct content_browser_edit {
     int key_repeat;
 } content_browser_edit;
 
+enum content_browser_focus {
+    CONTENT_BROWSER_FOCUS_OUTSIDE, CONTENT_BROWSER_FOCUS_CONTROL, CONTENT_BROWSER_FOCUS_EDITABLE
+};
+typedef struct content_browser_reply {
+    enum content_browser_focus focus;
+    nx_rect caret;
+} content_browser_reply;
+
 const char *content_browser_key_code(nx_key key,uint32_t modifiers);
 
 /* Request one complete CPU frame from the app's private browser service.
@@ -32,7 +40,7 @@ const char *content_browser_key_code(nx_key key,uint32_t modifiers);
 nx_result content_browser_frame(const char *socket_path,content_request request,
     uint64_t sequence,unsigned kind,void **out,size_t *bytes);
 nx_result content_browser_edit_frame(const char *socket_path,content_request request,
-    uint64_t sequence,const content_browser_edit *edit,void **out,size_t *bytes,nx_rect *caret);
+    uint64_t sequence,const content_browser_edit *edit,void **out,size_t *bytes,content_browser_reply *reply);
 nx_result content_browser_ax_frame(const char *socket_path,content_request request,
     uint64_t sequence,unsigned kind,content_ax_action action,void **out,size_t *bytes);
 

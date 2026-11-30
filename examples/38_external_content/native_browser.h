@@ -126,19 +126,42 @@ static int browser_append(content_browser_edit *text,uint32_t scalar) {
 
 /* Native transactions carry the editor identity and revision used to
    advertise context; physical keyboard text has neither. */
+static int browser_key_for_focus(nx_key key,int editable) {
+    return key==NX_KEY_TAB || (editable ? key!=NX_KEY_ENTER && key!=NX_KEY_SPACE :
+        key==NX_KEY_ENTER || key==NX_KEY_SPACE);
+}
+
+static void browser_discard_old_focus_edits(browser_editor *editor,int editable) {
+    unsigned kept=0;
+    for (unsigned i=0;i<editor->count;++i) {
+        content_browser_edit edit=editor->pending[i];
+        if ((!editable && (edit.kind==CONTENT_BROWSER_COMMIT || edit.kind==CONTENT_BROWSER_PREEDIT)) ||
+            (edit.kind==CONTENT_BROWSER_KEY && !browser_key_for_focus(edit.key,editable))) continue;
+        editor->pending[kept++]=edit;
+    }
+    editor->count=kept;
+    editor->receiving=0;
+    editor->commit=(content_browser_edit){0};
+}
+
 static int browser_edit_event(browser_editor *editor,nx_window *window,const nx_event *event) {
     if (editor->phase!=BROWSER_EDITING) return 1;
     int current=event->ime_target==BROWSER_EDITOR_ID && event->ime_revision==editor->revision;
     if (event->type==NX_EVENT_KEY_DOWN && content_browser_key_code(event->key,event->modifiers)) {
-        size_t preedit=0;
-        int32_t begin=0,end=0;
-        nx_result queried=nx_window_get_ime_preedit_for(window,BROWSER_EDITOR_ID,editor->revision,
-            NULL,0,&preedit,&begin,&end);
-        if (queried!=NX_OK && queried!=NX_ERROR_STATE) return 0;
-        if (editor->receiving || preedit) return 1;
+        if (!browser_key_for_focus(event->key,editor->enabled)) return 1;
+        if (editor->enabled) {
+            size_t preedit=0;
+            int32_t begin=0,end=0;
+            nx_result queried=nx_window_get_ime_preedit_for(window,BROWSER_EDITOR_ID,editor->revision,
+                NULL,0,&preedit,&begin,&end);
+            if (queried!=NX_OK && queried!=NX_ERROR_STATE) return 0;
+            if (editor->receiving || preedit) return 1;
+        }
         return browser_edit_queue(editor,(content_browser_edit){.kind=CONTENT_BROWSER_KEY,
             .key=event->key,.key_modifiers=event->modifiers,.key_repeat=event->repeat!=0});
-    } else if (event->type==NX_EVENT_IME_TRANSACTION_BEGIN) {
+    }
+    if (!editor->enabled) return 1;
+    if (event->type==NX_EVENT_IME_TRANSACTION_BEGIN) {
         editor->commit=(content_browser_edit){.kind=CONTENT_BROWSER_COMMIT};
         editor->receiving=current && event->ime_before==NX_IME_TRANSACTION_COMMIT;
     } else if (event->type==NX_EVENT_IME_TRANSACTION_END) {
@@ -224,6 +247,33 @@ static int browser_edit_stop(browser_editor *editor,nx_window *window) {
     return browser_ime_disable(editor,window);
 }
 
+static int browser_apply_focus(browser_editor *editor,nx_window *window,content_browser_reply reply,
+    nx_window_info info,nx_rect *out_caret) {
+    int editable=reply.focus==CONTENT_BROWSER_FOCUS_EDITABLE;
+    int changed=editable!=editor->enabled;
+    if (changed) browser_discard_old_focus_edits(editor,editable);
+    if (!editable) {
+        if (!browser_ime_disable(editor,window)) return 0;
+        if (changed) puts("BROWSER_FOCUS control ime=0");
+        return 1;
+    }
+    nx_rect caret=reply.caret;
+    if (caret.x+caret.width>info.width-32 || caret.y+caret.height>info.height-152) return 0;
+    caret.x+=16;caret.y+=136;
+    if (nx_window_set_ime_rect(window,caret)!=NX_OK) return 0;
+    if (changed || editor->operation==CONTENT_BROWSER_COMMIT || editor->operation==CONTENT_BROWSER_KEY) {
+        if (editor->revision==UINT64_MAX || nx_window_set_ime_surrounding_text(window,BROWSER_EDITOR_ID,
+            ++editor->revision,"",0,0,0)!=NX_OK) return 0;
+    }
+    if (changed) {
+        if (nx_window_set_ime_enabled(window,1)!=NX_OK) return 0;
+        editor->enabled=1;
+        puts("BROWSER_FOCUS editable ime=1");
+    }
+    *out_caret=caret;
+    return 1;
+}
+
 static int browser_edit_update(browser_editor *editor,native_worker *worker,native_worker_state state,
     content_surface_status surface,nx_window *window,nx_context *context,nx_window_info info,int *redraw) {
     if (editor->phase==BROWSER_HOST) return 1;
@@ -238,17 +288,13 @@ static int browser_edit_update(browser_editor *editor,native_worker *worker,nati
             *redraw=1;
             if (nx_focus_set(context,15)!=NX_OK) return 0;
             puts("BROWSER_IME released");
+        } else if (editor->phase!=BROWSER_LEAVING && state.browser_reply.focus==CONTENT_BROWSER_FOCUS_OUTSIDE) {
+            if (!browser_edit_leave(editor,window)) return 0;
+            puts("BROWSER_FOCUS outside");
+            *redraw=1;
         } else if (editor->phase!=BROWSER_LEAVING) {
-            nx_rect caret=state.browser_caret;
-            if (caret.x+caret.width>info.width-32 || caret.y+caret.height>info.height-152) return 0;
-            caret.x+=16;caret.y+=136;
-            if (nx_window_set_ime_rect(window,caret)!=NX_OK) return 0;
-            if (editor->operation==CONTENT_BROWSER_FOCUS || editor->operation==CONTENT_BROWSER_COMMIT ||
-                editor->operation==CONTENT_BROWSER_KEY) {
-                if (editor->revision==UINT64_MAX ||
-                    nx_window_set_ime_surrounding_text(window,BROWSER_EDITOR_ID,++editor->revision,"",0,0,0)!=NX_OK)
-                    return 0;
-            }
+            nx_rect caret={0};
+            if (!browser_apply_focus(editor,window,state.browser_reply,info,&caret)) return 0;
             if (editor->operation==CONTENT_BROWSER_KEY)
                 printf("BROWSER_KEY adopted revision=%llu\n",(unsigned long long)editor->revision);
             else if (editor->operation>=CONTENT_BROWSER_MOUSE_MOVE)
@@ -258,8 +304,6 @@ static int browser_edit_update(browser_editor *editor,native_worker *worker,nati
                     (unsigned long long)editor->revision,
                     (double)caret.x,(double)caret.y,(double)caret.width,(double)caret.height);
             if (editor->phase==BROWSER_ENTERING) {
-                if (nx_window_set_ime_enabled(window,1)!=NX_OK) return 0;
-                editor->enabled=1;
                 editor->phase=BROWSER_EDITING;
                 *redraw=1;
             }

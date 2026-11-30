@@ -198,6 +198,9 @@ static nx_result read_guest_clipboard(const uint8_t *wire,size_t bytes,
 const char *content_browser_key_code(nx_key key,uint32_t modifiers) {
     if (modifiers & ~(NX_MOD_SHIFT|NX_MOD_CONTROL)) return NULL;
     switch (key) {
+        case NX_KEY_TAB: return modifiers&NX_MOD_CONTROL?NULL:"Tab";
+        case NX_KEY_ENTER: return modifiers?NULL:"Enter";
+        case NX_KEY_SPACE: return modifiers?NULL:"Space";
         case NX_KEY_BACKSPACE: return "Backspace";
         case NX_KEY_DELETE: return modifiers&NX_MOD_SHIFT?NULL:"Delete";
         case NX_KEY_LEFT: return "ArrowLeft";
@@ -215,7 +218,7 @@ const char *content_browser_key_code(nx_key key,uint32_t modifiers) {
 
 static nx_result transfer(const char *socket_path,content_request request,uint64_t sequence,unsigned kind,
     const content_browser_edit *edit,int accessible,content_ax_action action,const content_guest_batch *input,
-    void **out,size_t *bytes,nx_rect *caret,void *guest_report,const uint8_t *operation,size_t operation_bytes) {
+    void **out,size_t *bytes,content_browser_reply *reply,void *guest_report,const uint8_t *operation,size_t operation_bytes) {
     struct sockaddr_un address={.sun_family=AF_UNIX};
     if (!socket_path || socket_path[0]!='/' || strlen(socket_path)>=sizeof(address.sun_path) ||
         !request.generation || !request.resize || !request.width || !request.height || !sequence ||
@@ -280,7 +283,7 @@ static nx_result transfer(const char *socket_path,content_request request,uint64
         if (getsockopt(fd,SOL_SOCKET,SO_ERROR,&error,&size) || error) goto done;
     }
     if (!send_request(fd,line,send_size,deadline)) goto done;
-    size_t prefix=edit?8u:0;
+    size_t prefix=edit?9u:0;
     int reset_action=kind==CONTENT_GUEST_RESET_APPLY||kind==CONTENT_GUEST_RESET_STATUS;
     int sharing=(kind>=CONTENT_GUEST_SHARING&&kind<=CONTENT_GUEST_GRANT_FILES)||
         (kind>=CONTENT_GUEST_GRANT_NETWORK&&kind<=CONTENT_GUEST_REVOKE_USB);
@@ -326,7 +329,7 @@ static nx_result transfer(const char *socket_path,content_request request,uint64
         }
         goto done;
     }
-    nx_rect candidate={0};
+    content_browser_reply candidate={0};
     content_ax_node ax[CONTENT_AX_NODE_LIMIT];
     uint32_t ax_count=0,epoch=0;
     if (result==NX_OK && accessible) {
@@ -339,11 +342,15 @@ static nx_result transfer(const char *socket_path,content_request request,uint64
     }
     if (result==NX_OK && size<=prefix) result=NX_ERROR_ARGUMENT;
     if (result==NX_OK && edit) {
-        uint32_t x=((uint32_t)encoded[0]<<8)|encoded[1],y=((uint32_t)encoded[2]<<8)|encoded[3];
-        uint32_t w=((uint32_t)encoded[4]<<8)|encoded[5],h=((uint32_t)encoded[6]<<8)|encoded[7];
-        if (kind==CONTENT_BROWSER_BLUR?x||y||w||h:
-            !w||!h||x+w>request.width||y+h>request.height) result=NX_ERROR_ARGUMENT;
-        candidate=(nx_rect){(float)x,(float)y,(float)w,(float)h};
+        uint32_t x=((uint32_t)encoded[1]<<8)|encoded[2],y=((uint32_t)encoded[3]<<8)|encoded[4];
+        uint32_t w=((uint32_t)encoded[5]<<8)|encoded[6],h=((uint32_t)encoded[7]<<8)|encoded[8];
+        unsigned focus=encoded[0];
+        if (focus>CONTENT_BROWSER_FOCUS_EDITABLE ||
+            (kind==CONTENT_BROWSER_BLUR && focus!=CONTENT_BROWSER_FOCUS_OUTSIDE) ||
+            (kind==CONTENT_BROWSER_FOCUS && focus!=CONTENT_BROWSER_FOCUS_EDITABLE) ||
+            (focus==CONTENT_BROWSER_FOCUS_EDITABLE?
+                !w||!h||x+w>request.width||y+h>request.height:x||y||w||h)) result=NX_ERROR_ARGUMENT;
+        candidate=(content_browser_reply){(enum content_browser_focus)focus,{(float)x,(float)y,(float)w,(float)h}};
     }
     if (result==NX_OK) result=content_png_bitmap(encoded+prefix,size-prefix,&bitmap);
     if (result==NX_OK) {
@@ -357,7 +364,7 @@ static nx_result transfer(const char *socket_path,content_request request,uint64
             else free(frame);
         }
     }
-    if (result==NX_OK && edit) *caret=candidate;
+    if (result==NX_OK && edit) *reply=candidate;
 done:
     free((void *)bitmap.pixels);
     free(encoded);
@@ -372,8 +379,8 @@ nx_result content_browser_frame(const char *socket_path,content_request request,
 }
 
 nx_result content_browser_edit_frame(const char *socket_path,content_request request,
-    uint64_t sequence,const content_browser_edit *edit,void **out,size_t *bytes,nx_rect *caret) {
-    if (!edit || !caret || edit->kind<CONTENT_BROWSER_FOCUS ||
+    uint64_t sequence,const content_browser_edit *edit,void **out,size_t *bytes,content_browser_reply *reply) {
+    if (!edit || !reply || edit->kind<CONTENT_BROWSER_FOCUS ||
         (edit->kind>CONTENT_BROWSER_MOUSE_CANCEL && edit->kind!=CONTENT_BROWSER_KEY) ||
         edit->length>CONTENT_BROWSER_TEXT_LIMIT ||
         (edit->length && (edit->kind==CONTENT_BROWSER_FOCUS || edit->kind==CONTENT_BROWSER_BLUR ||
@@ -397,7 +404,7 @@ nx_result content_browser_edit_frame(const char *socket_path,content_request req
     if (edit->kind==CONTENT_BROWSER_KEY && (edit->length || edit->begin || edit->end ||
         !content_browser_key_code(edit->key,edit->key_modifiers) ||
         (edit->key_repeat!=0 && edit->key_repeat!=1))) return NX_ERROR_ARGUMENT;
-    return transfer(socket_path,request,sequence,edit->kind,edit,0,(content_ax_action){0},NULL,out,bytes,caret,NULL,NULL,0);
+    return transfer(socket_path,request,sequence,edit->kind,edit,0,(content_ax_action){0},NULL,out,bytes,reply,NULL,NULL,0);
 }
 
 nx_result content_browser_ax_frame(const char *socket_path,content_request request,
