@@ -1,0 +1,2138 @@
+{
+  "base": "b9071f2768ac7f4958ae87792f856472308a664e",
+  "date": "2026-10-21",
+  "scope": "Message-aware Windows UIA test-host wait; unchanged production runtime/API and frozen SDK; focused tests, not full SDK acceptance",
+  "source_sha256": {
+    "tests/test_uia.c": "19f3bfae61fddd3ef8c798a2a9314f7ce20c428dbe92136e350110f1369e7d34",
+    "tests/uia_client.c": "190bf7839fe5ea2e97771207d1d4668b747ad03039b1dfa98ffa8837d04628b2",
+    "out/uia-selection-v2/regular-hosts/CMakeLists.txt": "c869872aa36f49c99e5aaedc5ea4201f2b96a565f0878fc409f00b5d54bc37e8",
+    "out/uia-selection-v2/message-host/test_uia.c": "1033d793fb8867d9b50bebaaed60d2c8ce5c53cd14049777bc67bb8b43869cc7"
+  },
+  "host_review": {
+    "only_change_reconstructs_head": true,
+    "old": "Sleep(1)",
+    "new": "MsgWaitForMultipleObjectsEx(1,&process.hProcess,1,QS_ALLINPUT,MWMO_INPUTAVAILABLE); CHECK(idle!=WAIT_FAILED)",
+    "unchanged": [
+      "3000ms client checks",
+      "90s host loop",
+      "120s/30s CTest limits",
+      "all existing assertions and native workflow",
+      "SDK binaries and production provider"
+    ],
+    "no_timer_resolution_or_global_settings": true
+  },
+  "immutable_inputs_verified": {
+    "out/uia-selection-v1/build/Debug/nexaui_uia_tests.exe": "94b4e804fe48f16215a5897ffebaba24208bc75b443496ed0dd88f58779327ef",
+    "out/uia-selection-v1/build/Debug/nexaui.dll": "88a03604b7f7c42f0f6162c778c1da8c7bd3684836da2ebebbbc7d602abed35a",
+    "out/uia-selection-v1/postdeadline/build/Debug/postdeadline_client.exe": "4e81e49118d99653a3127ed8daa17b623c09486f70f0b3d432cb2a4a7195462a",
+    "out/uia-selection-v1/etw/build/Debug/controller.exe": "92c33392f1aed148c03af2ae5df331b0ce6b15b617239a2f3e8962b1020ded4e",
+    "out/uia-selection-v1/etw/build/Debug/decode.exe": "eafe18680dbbcc4e9c3bd8c682e1a08a74c0a7dee426056e9402808e7822d39f",
+    "out\\uia-selection-v1\\build\\Debug\\nexaui_uia_client.exe": "862df56086a50ddd827232ec488d3affbe24fdb6cf583d5e168e196b8620dc07",
+    "out/text-buffer-cpu-v1/sdk-windows-static-asan/Debug/nexaui.lib": "1e3a66f1a78d9f59f9d6e51e43bb12aab762503b88fba6be25ae1980ab5df908",
+    "out/text-buffer-cpu-v1/sdk-windows-shared-asan/Debug/nexaui.lib": "e0362ddbce8ce89abf9193631fef8d5271c2019fb7a979e7b2f9e353dafa30a3",
+    "out/text-buffer-cpu-v1/sdk-windows-shared-asan/Debug/nexaui.dll": "68fa1f2ef40179aeb95a756948f19522d33a65ec9090b8175685408505549236"
+  },
+  "regular_tests": {
+    "commands": [
+      {
+        "name": "configure",
+        "command": [
+          "cmake",
+          "-S",
+          "D:\\NexaUI\\out\\uia-selection-v2\\regular-hosts",
+          "-B",
+          "D:\\NexaUI\\out\\uia-selection-v2\\regular-hosts\\build",
+          "-G",
+          "Visual Studio 17 2022",
+          "-A",
+          "x64",
+          "-T",
+          "v143,version=14.38.33130",
+          "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+          "-DCMAKE_C_FLAGS_DEBUG=/Zi /Od /Ob0 /fsanitize=address"
+        ],
+        "exit": 0,
+        "seconds": 0.34299999999348074
+      },
+      {
+        "name": "build",
+        "command": [
+          "cmake",
+          "--build",
+          "D:\\NexaUI\\out\\uia-selection-v2\\regular-hosts\\build",
+          "--config",
+          "Debug",
+          "--parallel",
+          "2"
+        ],
+        "exit": 0,
+        "seconds": 3.125
+      },
+      {
+        "name": "tests",
+        "command": [
+          "ctest",
+          "--test-dir",
+          "D:\\NexaUI\\out\\uia-selection-v2\\regular-hosts\\build",
+          "-C",
+          "Debug",
+          "--output-on-failure",
+          "--output-junit",
+          "D:\\NexaUI\\out\\uia-selection-v2\\regular-hosts\\tests.xml"
+        ],
+        "exit": 0,
+        "seconds": 22.875
+      }
+    ],
+    "cases": [
+      {
+        "name": "static_sta",
+        "seconds": 3.75609,
+        "status": "run"
+      },
+      {
+        "name": "static_mta",
+        "seconds": 3.14041,
+        "status": "run"
+      },
+      {
+        "name": "static_owned",
+        "seconds": 3.43013,
+        "status": "run"
+      },
+      {
+        "name": "static_design",
+        "seconds": 0.61597,
+        "status": "run"
+      },
+      {
+        "name": "shared_sta",
+        "seconds": 3.49351,
+        "status": "run"
+      },
+      {
+        "name": "shared_mta",
+        "seconds": 3.21597,
+        "status": "run"
+      },
+      {
+        "name": "shared_owned",
+        "seconds": 4.20297,
+        "status": "run"
+      },
+      {
+        "name": "shared_design",
+        "seconds": 0.779308,
+        "status": "run"
+      }
+    ],
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "C17 Windows x64 Debug ASan /Od /Ob0; static/shared STA/MTA/SDK-owned COM/design against exact frozen CPU candidate SDK"
+  },
+  "diagnostic_cases": {
+    "01-sta": {
+      "scope": "Only own diagnostic host/client, exact image/PID/birth guard, UIAutomationCore GUID, private V2; no kernel or global session/settings",
+      "host_image_sha256": "94b4e804fe48f16215a5897ffebaba24208bc75b443496ed0dd88f58779327ef",
+      "client_image_sha256": "4e81e49118d99653a3127ed8daa17b623c09486f70f0b3d432cb2a4a7195462a",
+      "host_exit": 0,
+      "controllers": [
+        {
+          "role": "host",
+          "pid": 10516,
+          "image": "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe",
+          "command": [
+            "D:\\NexaUI\\out\\uia-selection-v1\\etw\\build\\Debug\\controller.exe",
+            "10516",
+            "134370206878850926",
+            "D:\\NexaUI\\out\\uia-selection-v2\\01-sta\\host.etl",
+            "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe"
+          ],
+          "headers": [
+            {
+              "start": 0,
+              "target_pid": 10516,
+              "identity_guard": true,
+              "maximum_seconds": 30
+            },
+            {
+              "enable": 0
+            }
+          ],
+          "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+          "stderr": "",
+          "exit": 0,
+          "decode_exit": 0
+        },
+        {
+          "role": "client",
+          "pid": 33484,
+          "image": "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build\\Debug\\postdeadline_client.exe",
+          "command": [
+            "D:\\NexaUI\\out\\uia-selection-v1\\etw\\build\\Debug\\controller.exe",
+            "33484",
+            "134370206879986151",
+            "D:\\NexaUI\\out\\uia-selection-v2\\01-sta\\client.etl",
+            "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build\\Debug\\postdeadline_client.exe"
+          ],
+          "headers": [
+            {
+              "start": 0,
+              "target_pid": 33484,
+              "identity_guard": true,
+              "maximum_seconds": 30
+            },
+            {
+              "enable": 0
+            }
+          ],
+          "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+          "stderr": "",
+          "exit": 0,
+          "decode_exit": 0
+        }
+      ],
+      "seconds": 20.14100000000326,
+      "case_label": "01-sta",
+      "mode": "sta",
+      "original_selection_check_failed": false,
+      "postdeadline_observation_triggered": false,
+      "decode_summaries": {
+        "host": {
+          "count": 23158,
+          "other_provider_count": 2,
+          "foreign_pid_count": 0,
+          "metadata_errors": 0,
+          "process_trace": 0,
+          "close_trace": 0,
+          "frequency": 10000000,
+          "events_lost_header": 0,
+          "verified_properties": 53726
+        },
+        "client": {
+          "count": 20116,
+          "other_provider_count": 2,
+          "foreign_pid_count": 0,
+          "metadata_errors": 0,
+          "process_trace": 0,
+          "close_trace": 0,
+          "frequency": 10000000,
+          "events_lost_header": 0,
+          "verified_properties": 54462
+        }
+      },
+      "trace_validated": true
+    },
+    "02-mta": {
+      "scope": "Only own diagnostic host/client, exact image/PID/birth guard, UIAutomationCore GUID, private V2; no kernel or global session/settings",
+      "host_image_sha256": "94b4e804fe48f16215a5897ffebaba24208bc75b443496ed0dd88f58779327ef",
+      "client_image_sha256": "4e81e49118d99653a3127ed8daa17b623c09486f70f0b3d432cb2a4a7195462a",
+      "host_exit": 0,
+      "controllers": [
+        {
+          "role": "host",
+          "pid": 672,
+          "image": "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe",
+          "command": [
+            "D:\\NexaUI\\out\\uia-selection-v1\\etw\\build\\Debug\\controller.exe",
+            "672",
+            "134370207114426600",
+            "D:\\NexaUI\\out\\uia-selection-v2\\02-mta\\host.etl",
+            "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe"
+          ],
+          "headers": [
+            {
+              "start": 0,
+              "target_pid": 672,
+              "identity_guard": true,
+              "maximum_seconds": 30
+            },
+            {
+              "enable": 0
+            }
+          ],
+          "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+          "stderr": "",
+          "exit": 0,
+          "decode_exit": 0
+        },
+        {
+          "role": "client",
+          "pid": 4992,
+          "image": "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build\\Debug\\postdeadline_client.exe",
+          "command": [
+            "D:\\NexaUI\\out\\uia-selection-v1\\etw\\build\\Debug\\controller.exe",
+            "4992",
+            "134370207115212907",
+            "D:\\NexaUI\\out\\uia-selection-v2\\02-mta\\client.etl",
+            "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build\\Debug\\postdeadline_client.exe"
+          ],
+          "headers": [
+            {
+              "start": 0,
+              "target_pid": 4992,
+              "identity_guard": true,
+              "maximum_seconds": 30
+            },
+            {
+              "enable": 0
+            }
+          ],
+          "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+          "stderr": "",
+          "exit": 0,
+          "decode_exit": 0
+        }
+      ],
+      "seconds": 10.688000000023749,
+      "case_label": "02-mta",
+      "mode": "mta",
+      "original_selection_check_failed": false,
+      "postdeadline_observation_triggered": false,
+      "decode_summaries": {
+        "host": {
+          "count": 23139,
+          "other_provider_count": 2,
+          "foreign_pid_count": 0,
+          "metadata_errors": 0,
+          "process_trace": 0,
+          "close_trace": 0,
+          "frequency": 10000000,
+          "events_lost_header": 0,
+          "verified_properties": 53517
+        },
+        "client": {
+          "count": 19986,
+          "other_provider_count": 2,
+          "foreign_pid_count": 0,
+          "metadata_errors": 0,
+          "process_trace": 0,
+          "close_trace": 0,
+          "frequency": 10000000,
+          "events_lost_header": 0,
+          "verified_properties": 54127
+        }
+      },
+      "trace_validated": true
+    },
+    "03-sta": {
+      "scope": "Only own diagnostic host/client, exact image/PID/birth guard, UIAutomationCore GUID, private V2; no kernel or global session/settings",
+      "host_image_sha256": "94b4e804fe48f16215a5897ffebaba24208bc75b443496ed0dd88f58779327ef",
+      "client_image_sha256": "4e81e49118d99653a3127ed8daa17b623c09486f70f0b3d432cb2a4a7195462a",
+      "host_exit": 0,
+      "controllers": [
+        {
+          "role": "host",
+          "pid": 14636,
+          "image": "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe",
+          "command": [
+            "D:\\NexaUI\\out\\uia-selection-v1\\etw\\build\\Debug\\controller.exe",
+            "14636",
+            "134370207254394476",
+            "D:\\NexaUI\\out\\uia-selection-v2\\03-sta\\host.etl",
+            "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe"
+          ],
+          "headers": [
+            {
+              "start": 0,
+              "target_pid": 14636,
+              "identity_guard": true,
+              "maximum_seconds": 30
+            },
+            {
+              "enable": 0
+            }
+          ],
+          "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+          "stderr": "",
+          "exit": 0,
+          "decode_exit": 0
+        },
+        {
+          "role": "client",
+          "pid": 22260,
+          "image": "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build\\Debug\\postdeadline_client.exe",
+          "command": [
+            "D:\\NexaUI\\out\\uia-selection-v1\\etw\\build\\Debug\\controller.exe",
+            "22260",
+            "134370207255449577",
+            "D:\\NexaUI\\out\\uia-selection-v2\\03-sta\\client.etl",
+            "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build\\Debug\\postdeadline_client.exe"
+          ],
+          "headers": [
+            {
+              "start": 0,
+              "target_pid": 22260,
+              "identity_guard": true,
+              "maximum_seconds": 30
+            },
+            {
+              "enable": 0
+            }
+          ],
+          "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+          "stderr": "",
+          "exit": 0,
+          "decode_exit": 0
+        }
+      ],
+      "seconds": 20.03200000000652,
+      "case_label": "03-sta",
+      "mode": "sta",
+      "original_selection_check_failed": false,
+      "postdeadline_observation_triggered": false,
+      "decode_summaries": {
+        "host": {
+          "count": 23160,
+          "other_provider_count": 2,
+          "foreign_pid_count": 0,
+          "metadata_errors": 0,
+          "process_trace": 0,
+          "close_trace": 0,
+          "frequency": 10000000,
+          "events_lost_header": 0,
+          "verified_properties": 53728
+        },
+        "client": {
+          "count": 20140,
+          "other_provider_count": 2,
+          "foreign_pid_count": 0,
+          "metadata_errors": 0,
+          "process_trace": 0,
+          "close_trace": 0,
+          "frequency": 10000000,
+          "events_lost_header": 0,
+          "verified_properties": 54544
+        }
+      },
+      "trace_validated": true
+    },
+    "04-original-sta": {
+      "scope": "Only own diagnostic host/client, exact image/PID/birth guard, UIAutomationCore GUID, private V2; no kernel or global session/settings",
+      "host_image_sha256": "94b4e804fe48f16215a5897ffebaba24208bc75b443496ed0dd88f58779327ef",
+      "client_image_sha256": "862df56086a50ddd827232ec488d3affbe24fdb6cf583d5e168e196b8620dc07",
+      "controllers": [],
+      "seconds": 0.01600000000325963
+    },
+    "05-original-sta": {
+      "scope": "Exact previously failing full diagnostic client/host; private UIACore trace first30s only; unmodified3000ms selection check",
+      "host_image_sha256": "94b4e804fe48f16215a5897ffebaba24208bc75b443496ed0dd88f58779327ef",
+      "client_image_sha256": "862df56086a50ddd827232ec488d3affbe24fdb6cf583d5e168e196b8620dc07",
+      "host_exit": 0,
+      "controllers": [
+        {
+          "role": "host",
+          "pid": 18120,
+          "image": "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe",
+          "command": [
+            "D:\\NexaUI\\out\\uia-selection-v2\\original-controller\\build\\Debug\\controller.exe",
+            "18120",
+            "134370209673764461",
+            "D:\\NexaUI\\out\\uia-selection-v2\\05-original-sta\\host.etl",
+            "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe"
+          ],
+          "headers": [
+            {
+              "start": 0,
+              "target_pid": 18120,
+              "identity_guard": true,
+              "maximum_seconds": 30
+            },
+            {
+              "enable": 0
+            }
+          ],
+          "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":164,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+          "stderr": "",
+          "exit": 0,
+          "decode_exit": 0
+        },
+        {
+          "role": "client",
+          "pid": 12096,
+          "image": "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_client.exe",
+          "command": [
+            "D:\\NexaUI\\out\\uia-selection-v2\\original-controller\\build\\Debug\\controller.exe",
+            "12096",
+            "134370209674724760",
+            "D:\\NexaUI\\out\\uia-selection-v2\\05-original-sta\\client.etl",
+            "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_client.exe"
+          ],
+          "headers": [
+            {
+              "start": 0,
+              "target_pid": 12096,
+              "identity_guard": true,
+              "maximum_seconds": 30
+            },
+            {
+              "enable": 0
+            }
+          ],
+          "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":111,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+          "stderr": "",
+          "exit": 0,
+          "decode_exit": 0
+        }
+      ],
+      "seconds": 62.03100000001723,
+      "selection_failure": false,
+      "decode_summaries": {
+        "host": {
+          "count": 37281,
+          "other_provider_count": 2,
+          "foreign_pid_count": 0,
+          "metadata_errors": 0,
+          "process_trace": 0,
+          "close_trace": 0,
+          "frequency": 10000000,
+          "events_lost_header": 0,
+          "verified_properties": 83063
+        },
+        "client": {
+          "count": 25224,
+          "other_provider_count": 2,
+          "foreign_pid_count": 0,
+          "metadata_errors": 0,
+          "process_trace": 0,
+          "close_trace": 0,
+          "frequency": 10000000,
+          "events_lost_header": 0,
+          "verified_properties": 73661
+        }
+      }
+    },
+    "06-message-sta": {
+      "scope": "Same full frozen diagnostic client/DLL; message-aware host idle wait only; private UIACore trace first30s only; unmodified3000ms selection check",
+      "host_image_sha256": "c96936d10fd4b0cfb6bbfd79572f26b860e3df4b3fe6a3fb822ad3c9736e663f",
+      "client_image_sha256": "862df56086a50ddd827232ec488d3affbe24fdb6cf583d5e168e196b8620dc07",
+      "loaded_sdk_module": {
+        "path": "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui.dll",
+        "sha256": "88a03604b7f7c42f0f6162c778c1da8c7bd3684836da2ebebbbc7d602abed35a"
+      },
+      "host_exit": 1,
+      "controllers": [
+        {
+          "role": "host",
+          "pid": 20600,
+          "image": "D:\\NexaUI\\out\\uia-selection-v2\\message-host\\build\\Debug\\message_host.exe",
+          "command": [
+            "D:\\NexaUI\\out\\uia-selection-v2\\message-controller\\build\\Debug\\controller.exe",
+            "20600",
+            "134370211660157417",
+            "D:\\NexaUI\\out\\uia-selection-v2\\06-message-sta\\host.etl",
+            "D:\\NexaUI\\out\\uia-selection-v2\\message-host\\build\\Debug\\message_host.exe"
+          ],
+          "headers": [
+            {
+              "start": 0,
+              "target_pid": 20600,
+              "identity_guard": true,
+              "maximum_seconds": 30
+            },
+            {
+              "enable": 0
+            }
+          ],
+          "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+          "stderr": "",
+          "exit": 0,
+          "decode_exit": 0
+        },
+        {
+          "role": "client",
+          "pid": 12868,
+          "image": "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_client.exe",
+          "command": [
+            "D:\\NexaUI\\out\\uia-selection-v2\\message-controller\\build\\Debug\\controller.exe",
+            "12868",
+            "134370211661578066",
+            "D:\\NexaUI\\out\\uia-selection-v2\\06-message-sta\\client.etl",
+            "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_client.exe"
+          ],
+          "headers": [
+            {
+              "start": 0,
+              "target_pid": 12868,
+              "identity_guard": true,
+              "maximum_seconds": 30
+            },
+            {
+              "enable": 87
+            }
+          ],
+          "tail": "{\"disable\":87,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+          "stderr": "",
+          "exit": 6
+        }
+      ],
+      "seconds": 10.98399999999674,
+      "selection_failure": false,
+      "decode_summaries": {
+        "host": {
+          "count": 57761,
+          "other_provider_count": 2,
+          "foreign_pid_count": 0,
+          "metadata_errors": 0,
+          "process_trace": 0,
+          "close_trace": 0,
+          "frequency": 10000000,
+          "events_lost_header": 0
+        }
+      }
+    },
+    "07-message-registered-sta": {
+      "scope": "Same full frozen diagnostic client/DLL; message-aware host idle wait only; private UIACore trace first30s only; unmodified3000ms selection check",
+      "host_image_sha256": "c96936d10fd4b0cfb6bbfd79572f26b860e3df4b3fe6a3fb822ad3c9736e663f",
+      "client_image_sha256": "862df56086a50ddd827232ec488d3affbe24fdb6cf583d5e168e196b8620dc07",
+      "loaded_sdk_module": {
+        "path": "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui.dll",
+        "sha256": "88a03604b7f7c42f0f6162c778c1da8c7bd3684836da2ebebbbc7d602abed35a"
+      },
+      "client_registration_before_controller": {
+        "rows": [
+          {
+            "pid": 2172,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "last_error": null,
+        "seconds": 0.125,
+        "guard": "Presence only; zero kernel enabled-session count is not an enable guard"
+      },
+      "host_exit": 0,
+      "controllers": [
+        {
+          "role": "host",
+          "pid": 34988,
+          "image": "D:\\NexaUI\\out\\uia-selection-v2\\message-host\\build\\Debug\\message_host.exe",
+          "command": [
+            "D:\\NexaUI\\out\\uia-selection-v2\\message-controller\\build\\Debug\\controller.exe",
+            "34988",
+            "134370213600679619",
+            "D:\\NexaUI\\out\\uia-selection-v2\\07-message-registered-sta\\host.etl",
+            "D:\\NexaUI\\out\\uia-selection-v2\\message-host\\build\\Debug\\message_host.exe"
+          ],
+          "headers": [
+            {
+              "start": 0,
+              "target_pid": 34988,
+              "identity_guard": true,
+              "maximum_seconds": 30
+            },
+            {
+              "enable": 0
+            }
+          ],
+          "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+          "stderr": "",
+          "exit": 0,
+          "decode_exit": 0
+        },
+        {
+          "role": "client",
+          "pid": 2172,
+          "image": "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_client.exe",
+          "command": [
+            "D:\\NexaUI\\out\\uia-selection-v2\\message-controller\\build\\Debug\\controller.exe",
+            "2172",
+            "134370213602414939",
+            "D:\\NexaUI\\out\\uia-selection-v2\\07-message-registered-sta\\client.etl",
+            "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_client.exe"
+          ],
+          "headers": [
+            {
+              "start": 0,
+              "target_pid": 2172,
+              "identity_guard": true,
+              "maximum_seconds": 30
+            },
+            {
+              "enable": 0
+            }
+          ],
+          "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+          "stderr": "",
+          "exit": 0,
+          "decode_exit": 0
+        }
+      ],
+      "seconds": 8.688000000023749,
+      "selection_failure": false,
+      "decode_summaries": {
+        "host": {
+          "count": 57836,
+          "other_provider_count": 2,
+          "foreign_pid_count": 0,
+          "metadata_errors": 0,
+          "process_trace": 0,
+          "close_trace": 0,
+          "frequency": 10000000,
+          "events_lost_header": 0,
+          "verified_properties": 132852
+        },
+        "client": {
+          "count": 48706,
+          "other_provider_count": 2,
+          "foreign_pid_count": 0,
+          "metadata_errors": 0,
+          "process_trace": 0,
+          "close_trace": 0,
+          "frequency": 10000000,
+          "events_lost_header": 0,
+          "verified_properties": 146564
+        }
+      }
+    }
+  },
+  "context_pairing": {
+    "D:\\NexaUI\\out\\uia-selection-v1\\etw\\sta": {
+      "records": 23162,
+      "context_pairs": 2478,
+      "unique_instance_pairs": true,
+      "unmatched": [],
+      "cross_thread_pairs": 714,
+      "cross_thread_median_ms": 14.625399999999999,
+      "cross_thread_max_ms": 40.3499,
+      "longest_cross_thread_pairs": [
+        {
+          "instance_hex": "ac090000",
+          "start_tid": 30948,
+          "stop_tid": 24656,
+          "start_qpc": 4962340545517,
+          "stop_qpc": 4962340949016,
+          "duration_ms": 40.3499,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "8e060000",
+          "start_tid": 30948,
+          "stop_tid": 24656,
+          "start_qpc": 4962285159986,
+          "stop_qpc": 4962285321613,
+          "duration_ms": 16.1627,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "59000000",
+          "start_tid": 30948,
+          "stop_tid": 24656,
+          "start_qpc": 4962168006517,
+          "stop_qpc": 4962168167167,
+          "duration_ms": 16.065,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "81080000",
+          "start_tid": 30948,
+          "stop_tid": 24656,
+          "start_qpc": 4962320039533,
+          "stop_qpc": 4962320199015,
+          "duration_ms": 15.9482,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "51010000",
+          "start_tid": 30948,
+          "stop_tid": 24656,
+          "start_qpc": 4962192963223,
+          "stop_qpc": 4962193122524,
+          "duration_ms": 15.9301,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "5c000000",
+          "start_tid": 30948,
+          "stop_tid": 24656,
+          "start_qpc": 4962168476314,
+          "stop_qpc": 4962168635556,
+          "duration_ms": 15.9242,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "8f030000",
+          "start_tid": 30948,
+          "stop_tid": 24656,
+          "start_qpc": 4962238338463,
+          "stop_qpc": 4962238497418,
+          "duration_ms": 15.8955,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "35070000",
+          "start_tid": 30948,
+          "stop_tid": 24656,
+          "start_qpc": 4962296914847,
+          "stop_qpc": 4962297073782,
+          "duration_ms": 15.8935,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "f0040000",
+          "start_tid": 30948,
+          "stop_tid": 24656,
+          "start_qpc": 4962256096641,
+          "stop_qpc": 4962256255426,
+          "duration_ms": 15.8785,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "59020000",
+          "start_tid": 30948,
+          "stop_tid": 24656,
+          "start_qpc": 4962215462786,
+          "stop_qpc": 4962215621110,
+          "duration_ms": 15.8324,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "99040000",
+          "start_tid": 30948,
+          "stop_tid": 24656,
+          "start_qpc": 4962249049100,
+          "stop_qpc": 4962249207392,
+          "duration_ms": 15.8292,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "08000000",
+          "start_tid": 30948,
+          "stop_tid": 24656,
+          "start_qpc": 4962150907676,
+          "stop_qpc": 4962151065940,
+          "duration_ms": 15.8264,
+          "cross_thread": true
+        }
+      ],
+      "scope": "Pair by actual PID and explicit InstanceId, requiring exactly one start/stop; durations are wall intervals, not scheduler/CPU causality"
+    },
+    "D:\\NexaUI\\out\\uia-selection-v2\\01-sta": {
+      "records": 23158,
+      "context_pairs": 2476,
+      "unique_instance_pairs": true,
+      "unmatched": [],
+      "cross_thread_pairs": 712,
+      "cross_thread_median_ms": 14.8076,
+      "cross_thread_max_ms": 39.8867,
+      "longest_cross_thread_pairs": [
+        {
+          "instance_hex": "39010000",
+          "start_tid": 1584,
+          "stop_tid": 10080,
+          "start_qpc": 4969407724732,
+          "stop_qpc": 4969408123599,
+          "duration_ms": 39.8867,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "aa090000",
+          "start_tid": 1584,
+          "stop_tid": 10080,
+          "start_qpc": 4969559209764,
+          "stop_qpc": 4969559591493,
+          "duration_ms": 38.1729,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "53080000",
+          "start_tid": 1584,
+          "stop_tid": 10080,
+          "start_qpc": 4969535162785,
+          "stop_qpc": 4969535328520,
+          "duration_ms": 16.5735,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "7b090000",
+          "start_tid": 1584,
+          "stop_tid": 10080,
+          "start_qpc": 4969555111553,
+          "stop_qpc": 4969555271558,
+          "duration_ms": 16.0005,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "11050000",
+          "start_tid": 1584,
+          "stop_tid": 10080,
+          "start_qpc": 4969476376927,
+          "stop_qpc": 4969476536867,
+          "duration_ms": 15.994,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "7e080000",
+          "start_tid": 1584,
+          "stop_tid": 10080,
+          "start_qpc": 4969538306225,
+          "stop_qpc": 4969538465882,
+          "duration_ms": 15.9657,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "7b070000",
+          "start_tid": 1584,
+          "stop_tid": 10080,
+          "start_qpc": 4969520943071,
+          "stop_qpc": 4969521102582,
+          "duration_ms": 15.9511,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "f1030000",
+          "start_tid": 1584,
+          "stop_tid": 10080,
+          "start_qpc": 4969461728334,
+          "stop_qpc": 4969461887791,
+          "duration_ms": 15.9457,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "c1050000",
+          "start_tid": 1584,
+          "stop_tid": 10080,
+          "start_qpc": 4969489100461,
+          "stop_qpc": 4969489259886,
+          "duration_ms": 15.9425,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "0d080000",
+          "start_tid": 1584,
+          "stop_tid": 10080,
+          "start_qpc": 4969529609214,
+          "stop_qpc": 4969529768480,
+          "duration_ms": 15.9266,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "7f080000",
+          "start_tid": 1584,
+          "stop_tid": 10080,
+          "start_qpc": 4969538467962,
+          "stop_qpc": 4969538626994,
+          "duration_ms": 15.9032,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "2b080000",
+          "start_tid": 1584,
+          "stop_tid": 10080,
+          "start_qpc": 4969531830882,
+          "stop_qpc": 4969531989888,
+          "duration_ms": 15.9006,
+          "cross_thread": true
+        }
+      ],
+      "scope": "Pair by actual PID and explicit InstanceId, requiring exactly one start/stop; durations are wall intervals, not scheduler/CPU causality"
+    },
+    "D:\\NexaUI\\out\\uia-selection-v2\\02-mta": {
+      "records": 23139,
+      "context_pairs": 2520,
+      "unique_instance_pairs": true,
+      "unmatched": [],
+      "cross_thread_pairs": 114,
+      "cross_thread_median_ms": 14.55645,
+      "cross_thread_max_ms": 15.9673,
+      "longest_cross_thread_pairs": [
+        {
+          "instance_hex": "0c070000",
+          "start_tid": 25520,
+          "stop_tid": 32492,
+          "start_qpc": 4969686536085,
+          "stop_qpc": 4969686695758,
+          "duration_ms": 15.9673,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "f2050000",
+          "start_tid": 25520,
+          "stop_tid": 32492,
+          "start_qpc": 4969681783491,
+          "stop_qpc": 4969681940795,
+          "duration_ms": 15.7304,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "1b060000",
+          "start_tid": 25520,
+          "stop_tid": 32492,
+          "start_qpc": 4969682564654,
+          "stop_qpc": 4969682721907,
+          "duration_ms": 15.7253,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "7a000000",
+          "start_tid": 25520,
+          "stop_tid": 32492,
+          "start_qpc": 4969621115479,
+          "stop_qpc": 4969621272677,
+          "duration_ms": 15.7198,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "2a010000",
+          "start_tid": 25520,
+          "stop_tid": 32492,
+          "start_qpc": 4969631783509,
+          "stop_qpc": 4969631940220,
+          "duration_ms": 15.6711,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "e3060000",
+          "start_tid": 25520,
+          "stop_tid": 32492,
+          "start_qpc": 4969686033986,
+          "stop_qpc": 4969686190653,
+          "duration_ms": 15.6667,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "94040000",
+          "start_tid": 25520,
+          "stop_tid": 32492,
+          "start_qpc": 4969675143220,
+          "stop_qpc": 4969675299854,
+          "duration_ms": 15.6634,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "83070000",
+          "start_tid": 25520,
+          "stop_tid": 32492,
+          "start_qpc": 4969688741298,
+          "stop_qpc": 4969688897625,
+          "duration_ms": 15.6327,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "01050000",
+          "start_tid": 25520,
+          "stop_tid": 32492,
+          "start_qpc": 4969676904366,
+          "stop_qpc": 4969677060683,
+          "duration_ms": 15.6317,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "1e000000",
+          "start_tid": 25520,
+          "stop_tid": 32492,
+          "start_qpc": 4969607558422,
+          "stop_qpc": 4969607714534,
+          "duration_ms": 15.6112,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "b6040000",
+          "start_tid": 25520,
+          "stop_tid": 32492,
+          "start_qpc": 4969675773625,
+          "stop_qpc": 4969675929449,
+          "duration_ms": 15.5824,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "45050000",
+          "start_tid": 25520,
+          "stop_tid": 32492,
+          "start_qpc": 4969678144270,
+          "stop_qpc": 4969678300033,
+          "duration_ms": 15.5763,
+          "cross_thread": true
+        }
+      ],
+      "scope": "Pair by actual PID and explicit InstanceId, requiring exactly one start/stop; durations are wall intervals, not scheduler/CPU causality"
+    },
+    "D:\\NexaUI\\out\\uia-selection-v2\\03-sta": {
+      "records": 23160,
+      "context_pairs": 2476,
+      "unique_instance_pairs": true,
+      "unmatched": [],
+      "cross_thread_pairs": 712,
+      "cross_thread_median_ms": 14.7216,
+      "cross_thread_max_ms": 35.9716,
+      "longest_cross_thread_pairs": [
+        {
+          "instance_hex": "aa090000",
+          "start_tid": 13108,
+          "stop_tid": 30420,
+          "start_qpc": 4969933873441,
+          "stop_qpc": 4969934233157,
+          "duration_ms": 35.9716,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "39010000",
+          "start_tid": 13108,
+          "stop_tid": 30420,
+          "start_qpc": 4969782688886,
+          "stop_qpc": 4969782947895,
+          "duration_ms": 25.9009,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "3c070000",
+          "start_tid": 13108,
+          "stop_tid": 30420,
+          "start_qpc": 4969889994717,
+          "stop_qpc": 4969890173284,
+          "duration_ms": 17.8567,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "4b090000",
+          "start_tid": 13108,
+          "stop_tid": 30420,
+          "start_qpc": 4969925817951,
+          "stop_qpc": 4969925979436,
+          "duration_ms": 16.1485,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "45090000",
+          "start_tid": 13108,
+          "stop_tid": 30420,
+          "start_qpc": 4969925608854,
+          "stop_qpc": 4969925769906,
+          "duration_ms": 16.1052,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "87050000",
+          "start_tid": 13108,
+          "stop_tid": 30420,
+          "start_qpc": 4969857905350,
+          "stop_qpc": 4969858066317,
+          "duration_ms": 16.0967,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "59020000",
+          "start_tid": 13108,
+          "stop_tid": 30420,
+          "start_qpc": 4969807441192,
+          "stop_qpc": 4969807601195,
+          "duration_ms": 16.0003,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "6b060000",
+          "start_tid": 13108,
+          "stop_tid": 30420,
+          "start_qpc": 4969875480165,
+          "stop_qpc": 4969875639977,
+          "duration_ms": 15.9812,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "7b090000",
+          "start_tid": 13108,
+          "stop_tid": 30420,
+          "start_qpc": 4969929741437,
+          "stop_qpc": 4969929901190,
+          "duration_ms": 15.9753,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "98020000",
+          "start_tid": 13108,
+          "stop_tid": 30420,
+          "start_qpc": 4969813003854,
+          "stop_qpc": 4969813162993,
+          "duration_ms": 15.9139,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "53050000",
+          "start_tid": 13108,
+          "stop_tid": 30420,
+          "start_qpc": 4969856181253,
+          "stop_qpc": 4969856340373,
+          "duration_ms": 15.912,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "bb070000",
+          "start_tid": 13108,
+          "stop_tid": 30420,
+          "start_qpc": 4969900598538,
+          "stop_qpc": 4969900757546,
+          "duration_ms": 15.9008,
+          "cross_thread": true
+        }
+      ],
+      "scope": "Pair by actual PID and explicit InstanceId, requiring exactly one start/stop; durations are wall intervals, not scheduler/CPU causality"
+    },
+    "D:\\NexaUI\\out\\uia-selection-v2\\05-original-sta": {
+      "records": 37281,
+      "context_pairs": 3828,
+      "unique_instance_pairs": true,
+      "unmatched": [
+        {
+          "key": [
+            18120,
+            "f50e0000"
+          ],
+          "starts": 1,
+          "stops": 0
+        }
+      ],
+      "cross_thread_pairs": 1333,
+      "cross_thread_median_ms": 14.7791,
+      "cross_thread_max_ms": 33.54,
+      "longest_cross_thread_pairs": [
+        {
+          "instance_hex": "39010000",
+          "start_tid": 2448,
+          "stop_tid": 33292,
+          "start_qpc": 4972202322782,
+          "stop_qpc": 4972202658182,
+          "duration_ms": 33.54,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "5a080000",
+          "start_tid": 2448,
+          "stop_tid": 33292,
+          "start_qpc": 4972329509739,
+          "stop_qpc": 4972329698168,
+          "duration_ms": 18.8429,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "46090000",
+          "start_tid": 2448,
+          "stop_tid": 33292,
+          "start_qpc": 4972344817879,
+          "stop_qpc": 4972344986624,
+          "duration_ms": 16.8745,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "b2000000",
+          "start_tid": 2448,
+          "stop_tid": 33292,
+          "start_qpc": 4972191553208,
+          "stop_qpc": 4972191713920,
+          "duration_ms": 16.0712,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "da020000",
+          "start_tid": 2448,
+          "stop_tid": 33292,
+          "start_qpc": 4972237894265,
+          "stop_qpc": 4972238054688,
+          "duration_ms": 16.0423,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "910d0000",
+          "start_tid": 2448,
+          "stop_tid": 33292,
+          "start_qpc": 4972431849858,
+          "stop_qpc": 4972432010275,
+          "duration_ms": 16.0417,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "720c0000",
+          "start_tid": 2448,
+          "stop_tid": 33292,
+          "start_qpc": 4972408786472,
+          "stop_qpc": 4972408946105,
+          "duration_ms": 15.9633,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "040e0000",
+          "start_tid": 2448,
+          "stop_tid": 33292,
+          "start_qpc": 4972441169476,
+          "stop_qpc": 4972441328976,
+          "duration_ms": 15.95,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "da0e0000",
+          "start_tid": 2448,
+          "stop_tid": 33292,
+          "start_qpc": 4972458333583,
+          "stop_qpc": 4972458493034,
+          "duration_ms": 15.9451,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "3c080000",
+          "start_tid": 2448,
+          "stop_tid": 33292,
+          "start_qpc": 4972327148495,
+          "stop_qpc": 4972327307931,
+          "duration_ms": 15.9436,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "99080000",
+          "start_tid": 2448,
+          "stop_tid": 33292,
+          "start_qpc": 4972333944708,
+          "stop_qpc": 4972334104126,
+          "duration_ms": 15.9418,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "be050000",
+          "start_tid": 2448,
+          "stop_tid": 33292,
+          "start_qpc": 4972282373899,
+          "stop_qpc": 4972282533212,
+          "duration_ms": 15.9313,
+          "cross_thread": true
+        }
+      ],
+      "scope": "Pair by actual PID and explicit InstanceId, requiring exactly one start/stop; durations are wall intervals, not scheduler/CPU causality"
+    },
+    "D:\\NexaUI\\out\\uia-selection-v2\\06-message-sta": {
+      "records": 57761,
+      "context_pairs": 6047,
+      "unique_instance_pairs": true,
+      "unmatched": [
+        {
+          "key": [
+            20600,
+            "8d170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "90170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "92170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "93170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "94170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "97170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "99170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "9d170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "9f170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "a4170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "a6170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "a7170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "a8170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "a9170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "ab170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "ac170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "af170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "b1170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "b2170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            20600,
+            "b3170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        }
+      ],
+      "cross_thread_pairs": 2124,
+      "cross_thread_median_ms": 0.17775000000000002,
+      "cross_thread_max_ms": 33.6957,
+      "longest_cross_thread_pairs": [
+        {
+          "instance_hex": "30010000",
+          "start_tid": 2664,
+          "stop_tid": 34136,
+          "start_qpc": 4974167184389,
+          "stop_qpc": 4974167521346,
+          "duration_ms": 33.6957,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "dc070000",
+          "start_tid": 2664,
+          "stop_tid": 34136,
+          "start_qpc": 4974192755644,
+          "stop_qpc": 4974192911269,
+          "duration_ms": 15.5625,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "9c0f0000",
+          "start_tid": 2664,
+          "stop_tid": 34136,
+          "start_qpc": 4974206774280,
+          "stop_qpc": 4974206867716,
+          "duration_ms": 9.3436,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "ef090000",
+          "start_tid": 2664,
+          "stop_tid": 34136,
+          "start_qpc": 4974196299463,
+          "stop_qpc": 4974196360219,
+          "duration_ms": 6.0756,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "4a090000",
+          "start_tid": 2664,
+          "stop_tid": 34136,
+          "start_qpc": 4974194967596,
+          "stop_qpc": 4974195003569,
+          "duration_ms": 3.5973,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "5c080000",
+          "start_tid": 2664,
+          "stop_tid": 34136,
+          "start_qpc": 4974193479282,
+          "stop_qpc": 4974193512681,
+          "duration_ms": 3.3399,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "32010000",
+          "start_tid": 2664,
+          "stop_tid": 34136,
+          "start_qpc": 4974167548538,
+          "stop_qpc": 4974167578712,
+          "duration_ms": 3.0174,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "4c080000",
+          "start_tid": 2664,
+          "stop_tid": 34136,
+          "start_qpc": 4974193387320,
+          "stop_qpc": 4974193408027,
+          "duration_ms": 2.0707,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "960f0000",
+          "start_tid": 2664,
+          "stop_tid": 34136,
+          "start_qpc": 4974206655565,
+          "stop_qpc": 4974206676107,
+          "duration_ms": 2.0542,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "b00c0000",
+          "start_tid": 2664,
+          "stop_tid": 34136,
+          "start_qpc": 4974201286374,
+          "stop_qpc": 4974201302377,
+          "duration_ms": 1.6003,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "520b0000",
+          "start_tid": 2664,
+          "stop_tid": 34136,
+          "start_qpc": 4974198809850,
+          "stop_qpc": 4974198825040,
+          "duration_ms": 1.519,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "9e0f0000",
+          "start_tid": 2664,
+          "stop_tid": 34136,
+          "start_qpc": 4974206878699,
+          "stop_qpc": 4974206892207,
+          "duration_ms": 1.3508,
+          "cross_thread": true
+        }
+      ],
+      "scope": "Pair by actual PID and explicit InstanceId, requiring exactly one start/stop; durations are wall intervals, not scheduler/CPU causality"
+    },
+    "D:\\NexaUI\\out\\uia-selection-v2\\07-message-registered-sta": {
+      "records": 57836,
+      "context_pairs": 6148,
+      "unique_instance_pairs": true,
+      "unmatched": [
+        {
+          "key": [
+            34988,
+            "d3170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "d7170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "d9170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "de170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "e0170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "e1170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "e2170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "e3170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "e4170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "e6170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "e7170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "ea170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "ec170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "ed170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "ee170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "f1170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "f3170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "f7170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "f9170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "fe170000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "00180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "01180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "02180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "03180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "04180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "06180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "07180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "0a180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "0c180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "0d180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "0e180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "11180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "13180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "17180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "19180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "1e180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "20180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "21180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "22180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "23180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "24180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "26180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "27180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "2a180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "2c180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "2d180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "2e180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "31180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        },
+        {
+          "key": [
+            34988,
+            "33180000"
+          ],
+          "starts": 0,
+          "stops": 1
+        }
+      ],
+      "cross_thread_pairs": 2227,
+      "cross_thread_median_ms": 0.1943,
+      "cross_thread_max_ms": 39.435,
+      "longest_cross_thread_pairs": [
+        {
+          "instance_hex": "2d010000",
+          "start_tid": 28684,
+          "stop_tid": 2312,
+          "start_qpc": 4976096837132,
+          "stop_qpc": 4976097231482,
+          "duration_ms": 39.435,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "e4070000",
+          "start_tid": 28684,
+          "stop_tid": 2312,
+          "start_qpc": 4976112932801,
+          "stop_qpc": 4976113091387,
+          "duration_ms": 15.8586,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "65090000",
+          "start_tid": 28684,
+          "stop_tid": 2312,
+          "start_qpc": 4976115885805,
+          "stop_qpc": 4976115947322,
+          "duration_ms": 6.1517,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "f7090000",
+          "start_tid": 28684,
+          "stop_tid": 2312,
+          "start_qpc": 4976117232308,
+          "stop_qpc": 4976117289309,
+          "duration_ms": 5.7001,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "3a120000",
+          "start_tid": 28684,
+          "stop_tid": 2312,
+          "start_qpc": 4976135043035,
+          "stop_qpc": 4976135090521,
+          "duration_ms": 4.7486,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "39150000",
+          "start_tid": 28684,
+          "stop_tid": 2312,
+          "start_qpc": 4976143939304,
+          "stop_qpc": 4976143982151,
+          "duration_ms": 4.2847,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "e5080000",
+          "start_tid": 28684,
+          "stop_tid": 2312,
+          "start_qpc": 4976114660377,
+          "stop_qpc": 4976114701961,
+          "duration_ms": 4.1584,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "c30f0000",
+          "start_tid": 28684,
+          "stop_tid": 2312,
+          "start_qpc": 4976130677343,
+          "stop_qpc": 4976130716096,
+          "duration_ms": 3.8753,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "4e090000",
+          "start_tid": 28684,
+          "stop_tid": 2312,
+          "start_qpc": 4976115655749,
+          "stop_qpc": 4976115694182,
+          "duration_ms": 3.8433,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "bb050000",
+          "start_tid": 28684,
+          "stop_tid": 2312,
+          "start_qpc": 4976107904352,
+          "stop_qpc": 4976107941036,
+          "duration_ms": 3.6684,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "a90a0000",
+          "start_tid": 28684,
+          "stop_tid": 2312,
+          "start_qpc": 4976118812284,
+          "stop_qpc": 4976118846399,
+          "duration_ms": 3.4115,
+          "cross_thread": true
+        },
+        {
+          "instance_hex": "30010000",
+          "start_tid": 28684,
+          "stop_tid": 2312,
+          "start_qpc": 4976097278159,
+          "stop_qpc": 4976097312228,
+          "duration_ms": 3.4069,
+          "cross_thread": true
+        }
+      ],
+      "scope": "Pair by actual PID and explicit InstanceId, requiring exactly one start/stop; durations are wall intervals, not scheduler/CPU causality"
+    }
+  },
+  "setup_failures": [
+    {
+      "case": "04-original-sta",
+      "error": "Controller exe launched before successful build completion (FileNotFoundError WinError2); no trace; same live host observed to terminal0 without restart",
+      "terminal": {
+        "pid": 10224,
+        "scope": "Authoritative wait on same own already-running full diagnostic host after collector setup failure; no restart or termination",
+        "image": "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe",
+        "wait_status": 0,
+        "exit": 0,
+        "seconds": 7.7189999999827705,
+        "state": "terminal"
+      }
+    },
+    {
+      "case": "regular-hosts initial helper build",
+      "error": "Standalone static import omitted shell32/imm32 native link dependencies; only helper linkage corrected to match project; original failed logs retained under incomplete-static-import-*"
+    }
+  ],
+  "negative_evidence": [
+    "Original full Windows shared CPU candidate remains116/118; previous diagnostic selected-event failure remains unrepaired/unexplained",
+    "06 message-host full native workflow failed later StructureChanged check; client Enable/Disable87/controller6 means one-sided trace only; retained despite07 success",
+    "05 private trace ends30s while full successful process lasts62.031s; no whole-process trace claim",
+    "07 successful whole workflow8.688s and context median0.1943ms are single-case observations, not general SDK/application benchmark",
+    "Context task pairs use actual PID and explicit InstanceId with exactly one nonnegative start/stop interval; unmatched boundary records retained; wall intervals are not CPU/kernel causality",
+    "No internal failed original3000ms selection trace captured by bounded new campaign; no proof of late vs lost callback",
+    "8 targeted passing cases do not erase06 or replace full118 suite/macOS/CI/physical IME or assistive acceptance"
+  ],
+  "priorities": [
+    "CPU measured candidate delivered with ASCII5.32-6.38x and Greek+2.075% scope preserved",
+    "Continue bounded platform gaps; capture actual native event failure with existing private observability before choosing product fix",
+    "R01 only with a new suitable authorized visible/interactive READY measurement path"
+  ],
+  "no_changes": [
+    "NexaCloud source/pin",
+    "commits/push/publication",
+    "global OS/driver/WSLg/security/cache settings"
+  ],
+  "primary_sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-msgwaitformultipleobjectsex",
+    "https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-sleep",
+    "https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-threading"
+  ]
+}

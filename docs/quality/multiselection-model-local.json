@@ -1,0 +1,657 @@
+{
+  "at": "2026-10-22T19:31:57.093342+00:00",
+  "base": "5ede5706f71278d8279c9dd0a620a965635dd283",
+  "worktree": "C:\\Users\\angel\\.codex\\worktrees\\nexaui-edit-value\\NexaUI",
+  "branch": "codex/multiselection",
+  "sources": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "5731fa55d9c3ff48c69ac6c3627cf80347e13387b92176aa7135c07d7966d0b2"
+    },
+    {
+      "path": "include/nexaui/nexaui.h",
+      "sha256": "db4cd81b0428c07565beb87d57f19ff1dea946bbf5720bd096c04049876949df"
+    },
+    {
+      "path": "src/selection_model.c",
+      "sha256": "1b3101b9dfda71c0801c6cb60f95d95845f2fa77d2f101145a115e1e26ae6579"
+    },
+    {
+      "path": "src/selection_model.h",
+      "sha256": "ba57161043a28f606602a260738fb8ef0541fdd5325bda6d84b5080374857458"
+    },
+    {
+      "path": "tests/test_selection_model.c",
+      "sha256": "ed8353ded32cb95add8c4eb19f8ac82c124f1d793f2b13c3f232c7cf9b202c54"
+    },
+    {
+      "path": "docs/concepts/multiselection.md",
+      "sha256": "fbec6119365612d326eabbf838b322bc335351e2b2c23744083eb0a1f087ce1b"
+    }
+  ],
+  "windows": [
+    {
+      "mode": "shared-asan",
+      "cases": [
+        {
+          "name": "nexaui_table",
+          "classname": "nexaui_table",
+          "time": "0.144711",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_semantics",
+          "classname": "nexaui_semantics",
+          "time": "0.101877",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_selection_model",
+          "classname": "nexaui_selection_model",
+          "time": "0.145859",
+          "status": "run"
+        }
+      ],
+      "skips": 0
+    },
+    {
+      "mode": "static-release",
+      "cases": [
+        {
+          "name": "nexaui_table",
+          "classname": "nexaui_table",
+          "time": "0.0686582",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_semantics",
+          "classname": "nexaui_semantics",
+          "time": "0.0972801",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_selection_model",
+          "classname": "nexaui_selection_model",
+          "time": "0.29872",
+          "status": "run"
+        }
+      ],
+      "skips": 0
+    }
+  ],
+  "mac": {
+    "source_manifest_sha256": "c0b5d4af4778e5d030275f33e1e3049e1d40b713b33a995f86b31e8b4b3dbbc1",
+    "source_files_verified": 739,
+    "base": "5ede5706f71278d8279c9dd0a620a965635dd283",
+    "scope": "Only new model and existing headless semantics/table regression; no native windows, input or settings",
+    "steps": [
+      {
+        "name": "shared-release-compiler",
+        "command": [
+          "/usr/bin/clang",
+          "--version"
+        ],
+        "started_unix": 1792697246.630157,
+        "pid": 1945,
+        "birth": "Thu Oct 22 21:27:26 2026",
+        "exit": 0,
+        "seconds": 0.014093160629272461
+      },
+      {
+        "name": "shared-release-configure",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "-S",
+          "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source",
+          "-B",
+          "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/shared-release",
+          "-G",
+          "Unix Makefiles",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_SHARED_LIBS=ON",
+          "-DNEXAUI_BUILD_TESTS=ON",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_C_COMPILER=/usr/bin/clang",
+          "-DCMAKE_OBJC_COMPILER=/usr/bin/clang",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+        ],
+        "started_unix": 1792697246.644413,
+        "pid": 1949,
+        "birth": "Thu Oct 22 21:27:26 2026",
+        "exit": 0,
+        "seconds": 0.5619208812713623
+      },
+      {
+        "name": "shared-release-build",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "--build",
+          "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/shared-release",
+          "--parallel",
+          "2",
+          "--target",
+          "nexaui_selection_model_tests",
+          "nexaui_semantics_tests",
+          "nexaui_table_tests"
+        ],
+        "started_unix": 1792697247.2065668,
+        "pid": 2050,
+        "birth": "Thu Oct 22 21:27:27 2026",
+        "exit": 0,
+        "seconds": 2.347424030303955
+      },
+      {
+        "name": "shared-release-test",
+        "command": [
+          "/opt/homebrew/bin/ctest",
+          "--test-dir",
+          "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/shared-release",
+          "-R",
+          "^nexaui_(selection_model|semantics|table)$",
+          "--no-tests=error",
+          "--output-on-failure",
+          "--output-junit",
+          "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/shared-release/focused.xml"
+        ],
+        "started_unix": 1792697249.554261,
+        "pid": 2282,
+        "birth": "Thu Oct 22 21:27:29 2026",
+        "exit": 0,
+        "seconds": 1.4143738746643066
+      },
+      {
+        "name": "static-asan-compiler",
+        "command": [
+          "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang",
+          "--version"
+        ],
+        "started_unix": 1792697251.520889,
+        "pid": 2304,
+        "birth": "Thu Oct 22 21:27:31 2026",
+        "exit": 0,
+        "seconds": 0.04843282699584961
+      },
+      {
+        "name": "static-asan-configure",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "-S",
+          "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source",
+          "-B",
+          "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/static-asan",
+          "-G",
+          "Unix Makefiles",
+          "-DCMAKE_BUILD_TYPE=Debug",
+          "-DBUILD_SHARED_LIBS=OFF",
+          "-DNEXAUI_BUILD_TESTS=ON",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_C_COMPILER=/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang",
+          "-DCMAKE_OBJC_COMPILER=/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+          "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-DCMAKE_OBJC_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer"
+        ],
+        "started_unix": 1792697251.5696902,
+        "pid": 2306,
+        "birth": "Thu Oct 22 21:27:31 2026",
+        "exit": 0,
+        "seconds": 1.5001835823059082
+      },
+      {
+        "name": "static-asan-build",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "--build",
+          "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/static-asan",
+          "--parallel",
+          "2",
+          "--target",
+          "nexaui_selection_model_tests",
+          "nexaui_semantics_tests",
+          "nexaui_table_tests"
+        ],
+        "started_unix": 1792697253.070225,
+        "pid": 2418,
+        "birth": "Thu Oct 22 21:27:33 2026",
+        "exit": 0,
+        "seconds": 2.150675058364868
+      },
+      {
+        "name": "static-asan-test",
+        "command": [
+          "/opt/homebrew/bin/ctest",
+          "--test-dir",
+          "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/static-asan",
+          "-R",
+          "^nexaui_(selection_model|semantics|table)$",
+          "--no-tests=error",
+          "--output-on-failure",
+          "--output-junit",
+          "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/static-asan/focused.xml"
+        ],
+        "started_unix": 1792697255.221267,
+        "pid": 2585,
+        "birth": "Thu Oct 22 21:27:35 2026",
+        "exit": 0,
+        "seconds": 1.3166379928588867
+      }
+    ],
+    "terminal": true,
+    "cases": [
+      {
+        "mode": "shared-release",
+        "cases": [
+          {
+            "name": "nexaui_table",
+            "classname": "nexaui_table",
+            "time": "0.789961",
+            "status": "run"
+          },
+          {
+            "name": "nexaui_semantics",
+            "classname": "nexaui_semantics",
+            "time": "0.312122",
+            "status": "run"
+          },
+          {
+            "name": "nexaui_selection_model",
+            "classname": "nexaui_selection_model",
+            "time": "0.288735",
+            "status": "run"
+          }
+        ],
+        "skips": 0
+      },
+      {
+        "mode": "static-asan",
+        "cases": [
+          {
+            "name": "nexaui_table",
+            "classname": "nexaui_table",
+            "time": "0.442053",
+            "status": "run"
+          },
+          {
+            "name": "nexaui_semantics",
+            "classname": "nexaui_semantics",
+            "time": "0.406032",
+            "status": "run"
+          },
+          {
+            "name": "nexaui_selection_model",
+            "classname": "nexaui_selection_model",
+            "time": "0.401278",
+            "status": "run"
+          }
+        ],
+        "skips": 0
+      }
+    ],
+    "compiler_commands": [
+      {
+        "mode": "shared-release",
+        "commands": [
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/shared-release",
+            "command": "/usr/bin/clang -DNEXAUI_BUILDING_SHARED -DNEXAUI_SHARED -Dnexaui_EXPORTS -I/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/platform/common -I/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/src -I/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/include -O3 -DNDEBUG -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -fPIC -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui.dir/src/selection_model.c.o -c /Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/src/selection_model.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/src/selection_model.c",
+            "output": "CMakeFiles/nexaui.dir/src/selection_model.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/shared-release",
+            "command": "/usr/bin/clang -DNEXAUI_SHARED -I/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/include -O3 -DNDEBUG -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_selection_model_tests.dir/tests/test_selection_model.c.o -c /Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/tests/test_selection_model.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/tests/test_selection_model.c",
+            "output": "CMakeFiles/nexaui_selection_model_tests.dir/tests/test_selection_model.c.o"
+          }
+        ]
+      },
+      {
+        "mode": "static-asan",
+        "commands": [
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/static-asan",
+            "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/platform/common -I/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/src -I/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/include -fsanitize=address,undefined -fno-omit-frame-pointer -g -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui.dir/src/selection_model.c.o -c /Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/src/selection_model.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/src/selection_model.c",
+            "output": "CMakeFiles/nexaui.dir/src/selection_model.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/static-asan",
+            "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/include -fsanitize=address,undefined -fno-omit-frame-pointer -g -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_selection_model_tests.dir/tests/test_selection_model.c.o -c /Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/tests/test_selection_model.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/source/tests/test_selection_model.c",
+            "output": "CMakeFiles/nexaui_selection_model_tests.dir/tests/test_selection_model.c.o"
+          }
+        ]
+      }
+    ],
+    "programs": [
+      {
+        "mode": "shared-release",
+        "path": "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/shared-release/nexaui_selection_model_tests",
+        "sha256": "8c17cf6f5c013c2e611650d7c98922f5295e398922bd67b333c4e19800d47ca7",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/shared-release/nexaui_selection_model_tests:\n\t@rpath/libnexaui.0.dylib (compatibility version 0.0.0, current version 0.1.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n"
+      },
+      {
+        "mode": "static-asan",
+        "path": "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/static-asan/nexaui_selection_model_tests",
+        "sha256": "6d73a189d40852c7106f35fae16d8410d9af4ea3f241fe97fe2d2c9116cf97f2",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-multiselection-model-b7f7904e1c35/static-asan/nexaui_selection_model_tests:\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t@rpath/libclang_rt.asan_osx_dynamic.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n"
+      }
+    ],
+    "success": true
+  },
+  "mac_xml": [
+    {
+      "path": "static-asan/focused.xml",
+      "cases": [
+        {
+          "name": "nexaui_table",
+          "classname": "nexaui_table",
+          "time": "0.442053",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_semantics",
+          "classname": "nexaui_semantics",
+          "time": "0.406032",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_selection_model",
+          "classname": "nexaui_selection_model",
+          "time": "0.401278",
+          "status": "run"
+        }
+      ]
+    },
+    {
+      "path": "shared-release/focused.xml",
+      "cases": [
+        {
+          "name": "nexaui_table",
+          "classname": "nexaui_table",
+          "time": "0.789961",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_semantics",
+          "classname": "nexaui_semantics",
+          "time": "0.312122",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_selection_model",
+          "classname": "nexaui_selection_model",
+          "time": "0.288735",
+          "status": "run"
+        }
+      ]
+    }
+  ],
+  "mac_archive_sha256": "0ecc164f0b09ab04ad83125f08ee7e303e0633d1c59b4c31e86857c49592116c",
+  "source_archive_sha256": "b7f7904e1c353d9a1d675a71bb280cf079197c009559925e3676ae8a3dabcc94",
+  "source_manifest_sha256": "c0b5d4af4778e5d030275f33e1e3049e1d40b713b33a995f86b31e8b4b3dbbc1",
+  "negative_controls": [
+    {
+      "control": "exclusive-select",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-model-v2\\negative-exclusive-select\\run\\nexaui_selection_model_tests.exe"
+      ],
+      "exit": 1,
+      "seconds": 0.18700000003445894,
+      "source_before_sha256": "1b3101b9dfda71c0801c6cb60f95d95845f2fa77d2f101145a115e1e26ae6579",
+      "source_after_sha256": "d0090de821145e8ee1917aeb7caf50514c4a93a6e8227c7c25265623432e6dd6",
+      "identical_final_exe_pdb": true,
+      "expected_check": "nx_selection_model_apply(m, &choose, 1, 0, &changed) == NX_OK && changed == 1",
+      "check_observed": true,
+      "dll_sha256": "851b33e66d9204337182eb52c809ab02da2c7b1bbe7b8e799dfcd5bde4c87ee2",
+      "original_expected_check": "selection(m, one, 1, 20) == 0",
+      "reused_original_execution": true
+    },
+    {
+      "control": "oom-state",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-model-v2\\negative-oom-state\\run\\nexaui_selection_model_tests.exe"
+      ],
+      "exit": 1,
+      "seconds": 0.25,
+      "source_before_sha256": "1b3101b9dfda71c0801c6cb60f95d95845f2fa77d2f101145a115e1e26ae6579",
+      "source_after_sha256": "fb5f28cfd3c2f1b6f5716f671b01455727c83351e681fbc0db251841103d996a",
+      "identical_final_exe_pdb": true,
+      "expected_check": "selection(m, initial, 1, 2) == 0 && t.live == 2",
+      "check_observed": true,
+      "dll_sha256": "c6f942ecc1f34c06146fbd52bf70390989d149b6f98be7c0e6651ec361484707"
+    }
+  ],
+  "installed_consumers": [
+    {
+      "mode": "shared-asan",
+      "stage": "install",
+      "command": [
+        "cmake",
+        "--install",
+        "D:\\NexaUI\\out\\multiselection-model-v2\\shared-asan",
+        "--config",
+        "Debug",
+        "--prefix",
+        "D:\\NexaUI\\out\\multiselection-model-v2\\shared-asan-install"
+      ],
+      "exit": 0,
+      "seconds": 0.31299999996554106
+    },
+    {
+      "mode": "shared-asan",
+      "stage": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "D:\\NexaUI\\out\\multiselection-model-v2\\installed-consumer",
+        "-B",
+        "D:\\NexaUI\\out\\multiselection-model-v2\\shared-asan-consumer",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-T",
+        "v143,version=14.38.33130",
+        "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+        "-DCMAKE_PREFIX_PATH=D:\\NexaUI\\out\\multiselection-model-v2\\shared-asan-install",
+        "-DCMAKE_C_FLAGS=/fsanitize=address",
+        "-DCMAKE_C_FLAGS_DEBUG=/Zi /Ob0 /Od"
+      ],
+      "exit": 0,
+      "seconds": 5.672000000020489
+    },
+    {
+      "mode": "shared-asan",
+      "stage": "build",
+      "command": [
+        "cmake",
+        "--build",
+        "D:\\NexaUI\\out\\multiselection-model-v2\\shared-asan-consumer",
+        "--config",
+        "Debug",
+        "--parallel",
+        "2"
+      ],
+      "exit": 0,
+      "seconds": 4.031000000075437
+    },
+    {
+      "mode": "shared-asan",
+      "stage": "run",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-model-v2\\shared-asan-consumer\\Debug\\consumer.exe"
+      ],
+      "exit": 0,
+      "seconds": 0.1869999999180436
+    },
+    {
+      "mode": "static-release",
+      "stage": "install",
+      "command": [
+        "cmake",
+        "--install",
+        "D:\\NexaUI\\out\\multiselection-model-v2\\static-release",
+        "--config",
+        "Release",
+        "--prefix",
+        "D:\\NexaUI\\out\\multiselection-model-v2\\static-release-install"
+      ],
+      "exit": 0,
+      "seconds": 0.125
+    },
+    {
+      "mode": "static-release",
+      "stage": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "D:\\NexaUI\\out\\multiselection-model-v2\\installed-consumer",
+        "-B",
+        "D:\\NexaUI\\out\\multiselection-model-v2\\static-release-consumer",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-T",
+        "v143,version=14.38.33130",
+        "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+        "-DCMAKE_PREFIX_PATH=D:\\NexaUI\\out\\multiselection-model-v2\\static-release-install"
+      ],
+      "exit": 0,
+      "seconds": 4.625
+    },
+    {
+      "mode": "static-release",
+      "stage": "build",
+      "command": [
+        "cmake",
+        "--build",
+        "D:\\NexaUI\\out\\multiselection-model-v2\\static-release-consumer",
+        "--config",
+        "Release",
+        "--parallel",
+        "2"
+      ],
+      "exit": 0,
+      "seconds": 2.422000000020489
+    },
+    {
+      "mode": "static-release",
+      "stage": "run",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-model-v2\\static-release-consumer\\Debug\\consumer.exe"
+      ],
+      "exit": 0,
+      "seconds": 0.0779999999795109
+    }
+  ],
+  "compiler_tlogs": [
+    {
+      "path": "shared-asan/nexaui.dir/Debug/nexaui.tlog/CL.command.1.tlog",
+      "sha256": "86710bc63db793e45f3d1e7d44274b7c3547807d6c21d458113047daad347aab",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "path": "shared-asan/nexaui_selection_model_tests.dir/Debug/nexaui_s.CC60DD87.tlog/CL.command.1.tlog",
+      "sha256": "dfe036d45994b687713313dc69870c77e759b4253c22f7268416ae771573c05a",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "path": "static-release/nexaui.dir/Release/nexaui.tlog/CL.command.1.tlog",
+      "sha256": "ef384df7fa2e13534c1ba3e30fedd0ace3c3edc83846ad0de20056444592b1cc",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "path": "static-release/nexaui_selection_model_tests.dir/Release/nexaui_s.6AC54132.tlog/CL.command.1.tlog",
+      "sha256": "7ab7956490038253434169dce76a2fcc25061294c29043f5dc91e109523b1f80",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    }
+  ],
+  "program_pdb_pairs": [
+    {
+      "path": "shared-asan/Debug/nexaui_selection_model_tests.exe",
+      "sha256": "1113ad2dda500e098eb5aa139e172199d3981323942b1c705c5c7ced41818db5",
+      "pdb": "shared-asan/Debug/nexaui_selection_model_tests.pdb",
+      "pdb_sha256": "100de1de5fee8561ba9b1bd2d987bec41aeab2762fa462f94e50681d7d356b9d"
+    },
+    {
+      "path": "shared-asan/Debug/nexaui_semantics_tests.exe",
+      "sha256": "160151f695a7d91fbf31acbaf4ae0609e598c198273053b9ba1c23b790578f5a",
+      "pdb": "shared-asan/Debug/nexaui_semantics_tests.pdb",
+      "pdb_sha256": "0bb0eda61146d0d6da43bae6df903296d33681ea78dabc9caeb562213c4ea94d"
+    },
+    {
+      "path": "shared-asan/Debug/nexaui_table_tests.exe",
+      "sha256": "27b4e1999cf08c4d7840faf6909ad4389e64b79f06f7a2b037a71e7b121964af",
+      "pdb": "shared-asan/Debug/nexaui_table_tests.pdb",
+      "pdb_sha256": "285d3e3705ea25fffd0ac4b24c1b90cf601fa65d383838aa500a0a583ca3fd1f"
+    },
+    {
+      "path": "shared-asan-consumer/Debug/consumer.exe",
+      "sha256": "25ead9d08f9f0590116abb55baefa55b7fd5d5154ce82f7b7b097a0dbafb8cf1",
+      "pdb": "shared-asan-consumer/Debug/consumer.pdb",
+      "pdb_sha256": "6ebbbf9d8c5c1567b6914d2fdb56c3992b56d28ba3afbf27602939575e9caf8f"
+    },
+    {
+      "path": "static-release/Release/nexaui_selection_model_tests.exe",
+      "sha256": "fd58737d9afa524d9f55bf19d9064aeda5b983073f8cd11c25cc2bd14d7e5d7e",
+      "pdb": "static-release/Release/nexaui_selection_model_tests.pdb",
+      "pdb_sha256": "d2278996cdf9f5c915cd82cac90e7235206963596b891c4f7c703a7e7dc2764c"
+    },
+    {
+      "path": "static-release/Release/nexaui_semantics_tests.exe",
+      "sha256": "b2a0b035b8a3ce56ab7c691e02f8891fac67a58f93b52a34ae295543b8540bc8",
+      "pdb": "static-release/Release/nexaui_semantics_tests.pdb",
+      "pdb_sha256": "1a253e19fbca72bc84023d7b0d6783581b238f42d607e1a53532bbbe38f20759"
+    },
+    {
+      "path": "static-release/Release/nexaui_table_tests.exe",
+      "sha256": "e522882f58d3ebfeaf6c34538cb69676831fc171c08b0b797d69c7e7def42598",
+      "pdb": "static-release/Release/nexaui_table_tests.pdb",
+      "pdb_sha256": "b92d4dfce4db6a613c0c46196e7614a07228e73430739ec457ad6a9dcf86af66"
+    },
+    {
+      "path": "static-release-consumer/Debug/consumer.exe",
+      "sha256": "6662ef6619c1f349e919fa6b9712e7397cade46670b13cd6051b3e761ec14d27",
+      "pdb": "static-release-consumer/Debug/consumer.pdb",
+      "pdb_sha256": "2ed553bfaab72d2a2383a6e591bd2ff38b886960d0cbbba3c56629490527fc82"
+    }
+  ],
+  "abi": {
+    "public_prior_structs_unchanged": 95,
+    "new_structs": [
+      "nx_selection_change",
+      "nx_selection_item",
+      "nx_selection_view"
+    ],
+    "prior_exports": 286,
+    "current_exports": 293,
+    "added_exports": [
+      "nx_selection_model_apply",
+      "nx_selection_model_create",
+      "nx_selection_model_destroy",
+      "nx_selection_model_get",
+      "nx_selection_model_set_active",
+      "nx_selection_model_set_items",
+      "nx_selection_model_set_selected"
+    ],
+    "removed_exports": []
+  },
+  "scope": "Portable model foundation only; no native multiselection/owner binding/publication acceptance",
+  "limits": [
+    "No native COM selected-set provider or owner queue yet",
+    "No independent review/full candidate CI yet",
+    "No manual/physical/IME/MixedDPI/AX acceptance",
+    "Original v1 Mac release tests passed but strict test C17 verification failed; fixed by explicit strict C17 target, v2 validated",
+    "First negative harness expected a later selection assertion; original run failed earlier changed-flag check, retained and attributed without rerun"
+  ]
+}

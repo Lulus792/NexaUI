@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-21",
+  "reviewer": "independent_sdk_review",
+  "kind": "Separate user-authorized read-only agent; no human review claimed or added as a new required gate",
+  "initial": {
+    "packet": "v1",
+    "outcome": "Changes required",
+    "finding": "P2: NDEBUG removes comparisons and side-effecting preparation in2new tests",
+    "files": [
+      "tests/test_unicode_lookup.c:9",
+      "tests/test_text_buffer_alloc.c:89"
+    ]
+  },
+  "followup": {
+    "packet": "v2",
+    "outcome": "InitialP2resolved, no new actionable source findings in scope",
+    "all11file_source_identity_checked": true,
+    "all11files_reviewed_initially": true,
+    "changed2tests_re_reviewed": true,
+    "evidence": "Six focused SDK selections2/2each,18controls with originalfalsegreens and correctspecific failures, mutationpairsourceidentity, Macarchivehash and4savedoriginalbinaries checked",
+    "manifest_sha256": "10ad0b5540112cd4025c69e2a2465d2828835464024863328ddadc020183c40d",
+    "patch_sha256": "846b5c8aa438223d81f5773cba6f3a9d3ca54197462d9e2fb40f614dd7ca873a",
+    "zip_sha256": "b2317bb6ba716605d641ed16fde62796ef96b72c083a88f30e999b55a8ee67a1"
+  },
+  "limits": [
+    "Review itself executed no builds/tests/nativeprograms or writes",
+    "No universalFMA/geometry proof beyond finite compiler/corpus evidence",
+    "Targeted suites do not replace full newSDK/CI; historicMacRelease2tests vacuous, originalWindows118/119 remains historical",
+    "AXskip/physicalIME/MixedDPI/Assistive, historicalUIA, WSLg/R01 and separate NexaCloud adoption remain open"
+  ]
+}

@@ -1,0 +1,2656 @@
+{
+  "date": "2026-10-21",
+  "basis": "b9071f2 plus separately frozen CPU candidate; current root adds failure-only UIA test diagnostic",
+  "diagnostic_cases": {
+    "55": {
+      "wait": {
+        "tick": 495652765,
+        "elapsed_ms": 3000,
+        "selected_wait": 0,
+        "invalidated_wait": 0,
+        "selected_before": 0,
+        "selected_after": 0,
+        "invalidated_before": 0,
+        "invalidated_after": 1
+      },
+      "first_selection_raises": [
+        {
+          "tick": 495649750,
+          "tid": 26156,
+          "id": 50,
+          "incarnation": 9,
+          "event": 20013,
+          "frame": 2
+        },
+        {
+          "tick": 495649750,
+          "tid": 26156,
+          "id": 51,
+          "incarnation": 10,
+          "event": 20011,
+          "frame": 2
+        },
+        {
+          "tick": 495649750,
+          "tid": 26156,
+          "id": 52,
+          "incarnation": 11,
+          "event": 20012,
+          "frame": 2
+        }
+      ],
+      "first_selection_callbacks": [
+        {
+          "tick": 495652375,
+          "tid": 28192,
+          "event": 20013
+        },
+        {
+          "tick": 495652578,
+          "tid": 28192,
+          "event": 20011
+        }
+      ],
+      "raise_end_nonzero_hresult": []
+    },
+    "56": {
+      "wait": {
+        "tick": 495661265,
+        "elapsed_ms": 265,
+        "selected_wait": 1,
+        "invalidated_wait": 1,
+        "selected_before": 0,
+        "selected_after": 1,
+        "invalidated_before": 0,
+        "invalidated_after": 1
+      },
+      "first_selection_raises": [
+        {
+          "tick": 495660984,
+          "tid": 37248,
+          "id": 50,
+          "incarnation": 9,
+          "event": 20013,
+          "frame": 2
+        },
+        {
+          "tick": 495660984,
+          "tid": 37248,
+          "id": 51,
+          "incarnation": 10,
+          "event": 20011,
+          "frame": 2
+        },
+        {
+          "tick": 495661000,
+          "tid": 37248,
+          "id": 52,
+          "incarnation": 11,
+          "event": 20012,
+          "frame": 2
+        }
+      ],
+      "first_selection_callbacks": [
+        {
+          "tick": 495661109,
+          "tid": 22856,
+          "event": 20013
+        },
+        {
+          "tick": 495661187,
+          "tid": 22856,
+          "event": 20011
+        },
+        {
+          "tick": 495661265,
+          "tid": 22856,
+          "event": 20012
+        }
+      ],
+      "raise_end_nonzero_hresult": []
+    },
+    "57": {
+      "wait": {
+        "tick": 495689296,
+        "elapsed_ms": 671,
+        "selected_wait": 1,
+        "invalidated_wait": 1,
+        "selected_before": 0,
+        "selected_after": 1,
+        "invalidated_before": 0,
+        "invalidated_after": 1
+      },
+      "first_selection_raises": [
+        {
+          "tick": 495688609,
+          "tid": 17336,
+          "id": 50,
+          "incarnation": 9,
+          "event": 20013,
+          "frame": 2
+        },
+        {
+          "tick": 495688609,
+          "tid": 17336,
+          "id": 51,
+          "incarnation": 10,
+          "event": 20011,
+          "frame": 2
+        },
+        {
+          "tick": 495688609,
+          "tid": 17336,
+          "id": 52,
+          "incarnation": 11,
+          "event": 20012,
+          "frame": 2
+        }
+      ],
+      "first_selection_callbacks": [
+        {
+          "tick": 495688828,
+          "tid": 37956,
+          "event": 20013
+        },
+        {
+          "tick": 495689078,
+          "tid": 37956,
+          "event": 20011
+        },
+        {
+          "tick": 495689250,
+          "tid": 37956,
+          "event": 20012
+        }
+      ],
+      "raise_end_nonzero_hresult": []
+    }
+  },
+  "diagnostic_run": {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "D:\\NexaUI\\out\\uia-selection-v1\\build",
+      "-C",
+      "Debug",
+      "--verbose",
+      "-R",
+      "^(nexaui_uia|nexaui_uia_mta|nexaui_uia_owned_com)$",
+      "--output-junit",
+      "D:\\NexaUI\\out\\uia-selection-v1\\diagnostic.xml"
+    ],
+    "exit": 8,
+    "seconds": 101.03100000001723,
+    "scope": "Three real external-client tests with own diagnostic-copy tracing; original checks/deadlines preserved; no product patch"
+  },
+  "postdeadline_sta": [
+    {
+      "name": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline",
+        "-B",
+        "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-T",
+        "v143,version=14.38.33130",
+        "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+        "-DCMAKE_C_FLAGS_DEBUG=/Zi /Od /Ob0 /fsanitize=address"
+      ],
+      "exit": 0,
+      "seconds": 6.704000000027008
+    },
+    {
+      "name": "build",
+      "command": [
+        "cmake",
+        "--build",
+        "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build",
+        "--config",
+        "Debug",
+        "--parallel",
+        "2"
+      ],
+      "exit": 0,
+      "seconds": 2.952999999979511
+    },
+    {
+      "name": "sta",
+      "command": [
+        "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe",
+        "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build\\Debug\\postdeadline_client.exe"
+      ],
+      "exit": 0,
+      "seconds": 18.82799999997951
+    }
+  ],
+  "postdeadline_mta": {
+    "command": [
+      "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe",
+      "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build\\Debug\\postdeadline_client.exe",
+      "mta"
+    ],
+    "exit": 0,
+    "seconds": 9.85899999999674,
+    "scope": "Original MTA failing variant, selection prefix only, failed3000ms result remains failure during2000ms postdeadline observation"
+  },
+  "regular_client": {
+    "client_sha256": "190bf7839fe5ea2e97771207d1d4668b747ad03039b1dfa98ffa8837d04628b2",
+    "host_sha256": "4ff02bb07e0e0ba8034f0d297e450b2b66dd2e85ae0832739b8f29acc6d40e8a",
+    "dll_sha256": "68fa1f2ef40179aeb95a756948f19522d33a65ec9090b8175685408505549236",
+    "scope": "New failure-only diagnostic client, original frozen uninstrumented ASan shared SDK/host; same three complete UIA tests and original host/client deadlines",
+    "steps": [
+      {
+        "name": "configure",
+        "command": [
+          "cmake",
+          "-S",
+          "D:\\NexaUI\\out\\uia-selection-v1\\regular-client",
+          "-B",
+          "D:\\NexaUI\\out\\uia-selection-v1\\regular-client\\build",
+          "-G",
+          "Visual Studio 17 2022",
+          "-A",
+          "x64",
+          "-T",
+          "v143,version=14.38.33130",
+          "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+          "-DCMAKE_C_FLAGS_DEBUG=/Zi /Od /Ob0 /fsanitize=address"
+        ],
+        "exit": 0,
+        "seconds": 5.579000000027008
+      },
+      {
+        "name": "build",
+        "command": [
+          "cmake",
+          "--build",
+          "D:\\NexaUI\\out\\uia-selection-v1\\regular-client\\build",
+          "--config",
+          "Debug",
+          "--parallel",
+          "2"
+        ],
+        "exit": 0,
+        "seconds": 2.952999999979511
+      },
+      {
+        "name": "sta",
+        "command": [
+          "D:\\NexaUI\\out\\text-buffer-cpu-v1\\sdk-windows-shared-asan\\Debug\\nexaui_uia_tests.exe",
+          "D:\\NexaUI\\out\\uia-selection-v1\\regular-client\\build\\Debug\\regular_client.exe"
+        ],
+        "exit": 0,
+        "seconds": 60.78100000001723
+      },
+      {
+        "name": "mta",
+        "command": [
+          "D:\\NexaUI\\out\\text-buffer-cpu-v1\\sdk-windows-shared-asan\\Debug\\nexaui_uia_tests.exe",
+          "D:\\NexaUI\\out\\uia-selection-v1\\regular-client\\build\\Debug\\regular_client.exe",
+          "mta"
+        ],
+        "exit": 0,
+        "seconds": 23.70299999997951
+      },
+      {
+        "name": "owned",
+        "command": [
+          "D:\\NexaUI\\out\\text-buffer-cpu-v1\\sdk-windows-shared-asan\\Debug\\nexaui_uia_tests.exe",
+          "D:\\NexaUI\\out\\uia-selection-v1\\regular-client\\build\\Debug\\regular_client.exe",
+          "owned"
+        ],
+        "exit": 0,
+        "seconds": 60.39100000000326
+      }
+    ]
+  },
+  "etw_run": {
+    "scope": "Only own diagnostic host/client, exact image/PID/birth guard, UIAutomationCore GUID, private V2; no kernel or global session/settings",
+    "host_image_sha256": "94b4e804fe48f16215a5897ffebaba24208bc75b443496ed0dd88f58779327ef",
+    "client_image_sha256": "4e81e49118d99653a3127ed8daa17b623c09486f70f0b3d432cb2a4a7195462a",
+    "host_exit": 0,
+    "controllers": [
+      {
+        "role": "host",
+        "pid": 32056,
+        "image": "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe",
+        "command": [
+          "D:\\NexaUI\\out\\uia-selection-v1\\etw\\build\\Debug\\controller.exe",
+          "32056",
+          "134370199661413216",
+          "D:\\NexaUI\\out\\uia-selection-v1\\etw\\sta\\host.etl",
+          "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe"
+        ],
+        "headers": [
+          {
+            "start": 0,
+            "target_pid": 32056,
+            "identity_guard": true,
+            "maximum_seconds": 30
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+        "stderr": "",
+        "exit": 0,
+        "decode_exit": 0
+      },
+      {
+        "role": "client",
+        "pid": 28744,
+        "image": "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build\\Debug\\postdeadline_client.exe",
+        "command": [
+          "D:\\NexaUI\\out\\uia-selection-v1\\etw\\build\\Debug\\controller.exe",
+          "28744",
+          "134370199662738735",
+          "D:\\NexaUI\\out\\uia-selection-v1\\etw\\sta\\client.etl",
+          "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build\\Debug\\postdeadline_client.exe"
+        ],
+        "headers": [
+          {
+            "start": 0,
+            "target_pid": 28744,
+            "identity_guard": true,
+            "maximum_seconds": 30
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+        "stderr": "",
+        "exit": 0,
+        "decode_exit": 0
+      }
+    ],
+    "seconds": 20.01500000001397
+  },
+  "etw": {
+    "host": {
+      "summary": {
+        "count": 23162,
+        "other_provider_count": 2,
+        "foreign_pid_count": 0,
+        "metadata_errors": 0,
+        "process_trace": 0,
+        "close_trace": 0,
+        "frequency": 10000000,
+        "events_lost_header": 0
+      },
+      "tasks": {
+        "UIAutomationCoreAPI_UiaDisconnectProvider": 4,
+        "UiaProviderCallout": 14046,
+        "ProcessIncomingRequest_ContextChange": 4956,
+        "UIAutomationCoreAPI_UiaReturnRawElementProvider": 200,
+        "Error_ProviderErrors": 2,
+        "UIAutomationCoreAPI_UiaClientsAreListening": 28,
+        "UIAutomationCoreAPI_UiaRaiseEvent": 82,
+        "UIAutomationCoreAPI_UiaHostProviderFromHwnd": 1706,
+        "ServerConnection_ResponseWritten": 442,
+        "ServerConnection_RequestReceived": 728,
+        "ProcessIncomingRequest": 834,
+        "EventManager_DoCalldowns_Universal": 12,
+        "EventManager_CollectNodesToAdvise": 12,
+        "ReleaseCollection_ReleaseObjects": 68,
+        "ReleaseCollection_IncompatibleContext": 42
+      },
+      "matched_pairs": 10226,
+      "property_decode_errors": 0,
+      "unmatched_starts": 714,
+      "unmatched_stops": [
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526,
+        526
+      ],
+      "longest_pairs": [
+        {
+          "task": "ProcessIncomingRequest",
+          "tid": 30948,
+          "start_id": 523,
+          "stop_id": 524,
+          "start_qpc": 4962189937224,
+          "stop_qpc": 4962190617764,
+          "duration_ms": 68.054,
+          "stop_properties": [
+            {
+              "name": "MethodName",
+              "type": 1,
+              "error": 0,
+              "bytes": 34,
+              "method": "UiaNode_SetFocus",
+              "owned_marker": false
+            },
+            {
+              "name": "ObjectReference",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "0f000000"
+            },
+            {
+              "name": "RequestId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "a8000000"
+            }
+          ]
+        },
+        {
+          "task": "ProcessIncomingRequest",
+          "tid": 30948,
+          "start_id": 523,
+          "stop_id": 524,
+          "start_qpc": 4962328896756,
+          "stop_qpc": 4962329450914,
+          "duration_ms": 55.4158,
+          "stop_properties": [
+            {
+              "name": "MethodName",
+              "type": 1,
+              "error": 0,
+              "bytes": 74,
+              "method": "Static_GetNodeFromProviderEntryPoint",
+              "owned_marker": false
+            },
+            {
+              "name": "ObjectReference",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "RequestId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "d9020000"
+            }
+          ]
+        },
+        {
+          "task": "ProcessIncomingRequest",
+          "tid": 30948,
+          "start_id": 523,
+          "stop_id": 524,
+          "start_qpc": 4962267945815,
+          "stop_qpc": 4962268425608,
+          "duration_ms": 47.9793,
+          "stop_properties": [
+            {
+              "name": "MethodName",
+              "type": 1,
+              "error": 0,
+              "bytes": 74,
+              "method": "Static_GetNodeFromProviderEntryPoint",
+              "owned_marker": false
+            },
+            {
+              "name": "ObjectReference",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "RequestId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "7a010000"
+            }
+          ]
+        },
+        {
+          "task": "ProcessIncomingRequest",
+          "tid": 30948,
+          "start_id": 523,
+          "stop_id": 524,
+          "start_qpc": 4962316301255,
+          "stop_qpc": 4962316775399,
+          "duration_ms": 47.4144,
+          "stop_properties": [
+            {
+              "name": "MethodName",
+              "type": 1,
+              "error": 0,
+              "bytes": 74,
+              "method": "Static_GetNodeFromProviderEntryPoint",
+              "owned_marker": false
+            },
+            {
+              "name": "ObjectReference",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "RequestId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "91020000"
+            }
+          ]
+        },
+        {
+          "task": "ProcessIncomingRequest",
+          "tid": 30948,
+          "start_id": 523,
+          "stop_id": 524,
+          "start_qpc": 4962320999832,
+          "stop_qpc": 4962321473597,
+          "duration_ms": 47.3765,
+          "stop_properties": [
+            {
+              "name": "MethodName",
+              "type": 1,
+              "error": 0,
+              "bytes": 74,
+              "method": "Static_GetNodeFromProviderEntryPoint",
+              "owned_marker": false
+            },
+            {
+              "name": "ObjectReference",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "RequestId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "af020000"
+            }
+          ]
+        },
+        {
+          "task": "ProcessIncomingRequest",
+          "tid": 30948,
+          "start_id": 523,
+          "stop_id": 524,
+          "start_qpc": 4962310857242,
+          "stop_qpc": 4962311330790,
+          "duration_ms": 47.3548,
+          "stop_properties": [
+            {
+              "name": "MethodName",
+              "type": 1,
+              "error": 0,
+              "bytes": 74,
+              "method": "Static_GetNodeFromProviderEntryPoint",
+              "owned_marker": false
+            },
+            {
+              "name": "ObjectReference",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "RequestId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "6f020000"
+            }
+          ]
+        },
+        {
+          "task": "ProcessIncomingRequest",
+          "tid": 30948,
+          "start_id": 523,
+          "stop_id": 524,
+          "start_qpc": 4962297695363,
+          "stop_qpc": 4962298166886,
+          "duration_ms": 47.1523,
+          "stop_properties": [
+            {
+              "name": "MethodName",
+              "type": 1,
+              "error": 0,
+              "bytes": 74,
+              "method": "Static_GetNodeFromProviderEntryPoint",
+              "owned_marker": false
+            },
+            {
+              "name": "ObjectReference",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "RequestId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "26020000"
+            }
+          ]
+        },
+        {
+          "task": "ProcessIncomingRequest",
+          "tid": 30948,
+          "start_id": 523,
+          "stop_id": 524,
+          "start_qpc": 4962324242251,
+          "stop_qpc": 4962324713515,
+          "duration_ms": 47.1264,
+          "stop_properties": [
+            {
+              "name": "MethodName",
+              "type": 1,
+              "error": 0,
+              "bytes": 74,
+              "method": "Static_GetNodeFromProviderEntryPoint",
+              "owned_marker": false
+            },
+            {
+              "name": "ObjectReference",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "RequestId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "c1020000"
+            }
+          ]
+        },
+        {
+          "task": "ProcessIncomingRequest",
+          "tid": 30948,
+          "start_id": 523,
+          "stop_id": 524,
+          "start_qpc": 4962338955215,
+          "stop_qpc": 4962339426293,
+          "duration_ms": 47.1078,
+          "stop_properties": [
+            {
+              "name": "MethodName",
+              "type": 1,
+              "error": 0,
+              "bytes": 74,
+              "method": "Static_GetNodeFromProviderEntryPoint",
+              "owned_marker": false
+            },
+            {
+              "name": "ObjectReference",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "RequestId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "28030000"
+            }
+          ]
+        },
+        {
+          "task": "ProcessIncomingRequest",
+          "tid": 30948,
+          "start_id": 523,
+          "stop_id": 524,
+          "start_qpc": 4962334468705,
+          "stop_qpc": 4962334936914,
+          "duration_ms": 46.8209,
+          "stop_properties": [
+            {
+              "name": "MethodName",
+              "type": 1,
+              "error": 0,
+              "bytes": 74,
+              "method": "Static_GetNodeFromProviderEntryPoint",
+              "owned_marker": false
+            },
+            {
+              "name": "ObjectReference",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "RequestId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "fb020000"
+            }
+          ]
+        },
+        {
+          "task": "ProcessIncomingRequest",
+          "tid": 30948,
+          "start_id": 523,
+          "stop_id": 524,
+          "start_qpc": 4962318642078,
+          "stop_qpc": 4962319108826,
+          "duration_ms": 46.6748,
+          "stop_properties": [
+            {
+              "name": "MethodName",
+              "type": 1,
+              "error": 0,
+              "bytes": 74,
+              "method": "Static_GetNodeFromProviderEntryPoint",
+              "owned_marker": false
+            },
+            {
+              "name": "ObjectReference",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "RequestId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "9f020000"
+            }
+          ]
+        },
+        {
+          "task": "ProcessIncomingRequest",
+          "tid": 30948,
+          "start_id": 523,
+          "stop_id": 524,
+          "start_qpc": 4962269980137,
+          "stop_qpc": 4962270444769,
+          "duration_ms": 46.4632,
+          "stop_properties": [
+            {
+              "name": "MethodName",
+              "type": 1,
+              "error": 0,
+              "bytes": 74,
+              "method": "Static_GetNodeFromProviderEntryPoint",
+              "owned_marker": false
+            },
+            {
+              "name": "ObjectReference",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "RequestId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "84010000"
+            }
+          ]
+        }
+      ],
+      "raise_event_samples": [
+        {
+          "pid": 32056,
+          "qpc": 4962148972181,
+          "event_id": 119,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 24656,
+          "opcode": 1,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+          "properties": []
+        },
+        {
+          "pid": 32056,
+          "qpc": 4962148983478,
+          "event_id": 120,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 24656,
+          "opcode": 2,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+          "properties": []
+        },
+        {
+          "pid": 32056,
+          "qpc": 4962148984596,
+          "event_id": 119,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 24656,
+          "opcode": 1,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+          "properties": []
+        },
+        {
+          "pid": 32056,
+          "qpc": 4962148997709,
+          "event_id": 120,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 24656,
+          "opcode": 2,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+          "properties": []
+        },
+        {
+          "pid": 32056,
+          "qpc": 4962148999062,
+          "event_id": 119,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 24656,
+          "opcode": 1,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+          "properties": []
+        },
+        {
+          "pid": 32056,
+          "qpc": 4962148999662,
+          "event_id": 120,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 24656,
+          "opcode": 2,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+          "properties": []
+        },
+        {
+          "pid": 32056,
+          "qpc": 4962149000575,
+          "event_id": 119,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 24656,
+          "opcode": 1,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+          "properties": []
+        },
+        {
+          "pid": 32056,
+          "qpc": 4962149013349,
+          "event_id": 120,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 24656,
+          "opcode": 2,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+          "properties": []
+        }
+      ],
+      "max_raise_event_duration_ms": 7.0877
+    },
+    "client": {
+      "summary": {
+        "count": 20176,
+        "other_provider_count": 2,
+        "foreign_pid_count": 0,
+        "metadata_errors": 0,
+        "process_trace": 0,
+        "close_trace": 0,
+        "frequency": 10000000,
+        "events_lost_header": 0
+      },
+      "tasks": {
+        "CUIAutomation_ElementFromHandle": 2,
+        "ClientConnection_RequestWritten": 770,
+        "ClientConnection_ResponseReceived": 464,
+        "ClientConnection_CallWithReturn": 1528,
+        "ClientConnection_DispatchToProvider": 1528,
+        "UiaProviderCallout": 6012,
+        "CAutomationElement_GetCurrentPropertyValue": 326,
+        "CUIAutomation_CreateCondition": 44,
+        "CAutomationElement_FindFirst": 30,
+        "MsaaProviderCallout": 7380,
+        "ProcessIncomingRequest_ContextChange": 1534,
+        "UIAutomationCoreAPI_UiaHostProviderFromHwnd": 210,
+        "CUIAutomation_AddEventHandler": 10,
+        "CUIAutomation_CreateCacheRequest": 10,
+        "CAutomationElement_GetRuntimeId": 10,
+        "EventManager_DoCalldowns_ClientSideOptimized": 14,
+        "EventManager_CollectClientSideItemsToAdvise": 14,
+        "CUIAutomation_GetRootElement": 2,
+        "CAutomationElement_GetCurrentPatternAs": 20,
+        "CTreeWalker_Navigate": 128,
+        "CAutomationElement_SetFocus": 38,
+        "HandleWinEvent": 20,
+        "CSelectionPattern_GetCurrentSelection": 18,
+        "Error_ProcessErrors": 3,
+        "Error_ProviderErrors": 3,
+        "IsProcessFrozenCheck": 56,
+        "CUIAutomation_RemoveEventHandler": 2
+      },
+      "matched_pairs": 9468,
+      "property_decode_errors": 0,
+      "unmatched_starts": 0,
+      "unmatched_stops": [],
+      "longest_pairs": [
+        {
+          "task": "CAutomationElement_FindFirst",
+          "tid": 30024,
+          "start_id": 307,
+          "stop_id": 308,
+          "start_qpc": 4962204393962,
+          "stop_qpc": 4962210283747,
+          "duration_ms": 588.9785,
+          "stop_properties": []
+        },
+        {
+          "task": "CAutomationElement_FindFirst",
+          "tid": 30024,
+          "start_id": 307,
+          "stop_id": 308,
+          "start_qpc": 4962238883068,
+          "stop_qpc": 4962244708191,
+          "duration_ms": 582.5123,
+          "stop_properties": []
+        },
+        {
+          "task": "CAutomationElement_FindFirst",
+          "tid": 30024,
+          "start_id": 307,
+          "stop_id": 308,
+          "start_qpc": 4962227315832,
+          "stop_qpc": 4962233109310,
+          "duration_ms": 579.3478,
+          "stop_properties": []
+        },
+        {
+          "task": "CAutomationElement_FindFirst",
+          "tid": 30024,
+          "start_id": 307,
+          "stop_id": 308,
+          "start_qpc": 4962221537986,
+          "stop_qpc": 4962227314806,
+          "duration_ms": 577.682,
+          "stop_properties": []
+        },
+        {
+          "task": "CAutomationElement_FindFirst",
+          "tid": 30024,
+          "start_id": 307,
+          "stop_id": 308,
+          "start_qpc": 4962233110652,
+          "stop_qpc": 4962238881687,
+          "duration_ms": 577.1035,
+          "stop_properties": []
+        },
+        {
+          "task": "HandleWinEvent",
+          "tid": 12552,
+          "start_id": 513,
+          "stop_id": 514,
+          "start_qpc": 4962332582047,
+          "stop_qpc": 4962338346853,
+          "duration_ms": 576.4806,
+          "stop_properties": [
+            {
+              "name": "Method",
+              "type": 1,
+              "error": 0,
+              "bytes": 110,
+              "owned_marker": false
+            },
+            {
+              "name": "HWND",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "dc0b8e01"
+            },
+            {
+              "name": "WindowClassName",
+              "type": 1,
+              "error": 0,
+              "bytes": 36,
+              "owned_marker": false
+            },
+            {
+              "name": "EventId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "02800000"
+            },
+            {
+              "name": "ObjectId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "ChildId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            }
+          ]
+        },
+        {
+          "task": "CAutomationElement_FindFirst",
+          "tid": 30024,
+          "start_id": 307,
+          "stop_id": 308,
+          "start_qpc": 4962198661133,
+          "stop_qpc": 4962204392618,
+          "duration_ms": 573.1485,
+          "stop_properties": []
+        },
+        {
+          "task": "CAutomationElement_FindFirst",
+          "tid": 30024,
+          "start_id": 307,
+          "stop_id": 308,
+          "start_qpc": 4962157549575,
+          "stop_qpc": 4962163273994,
+          "duration_ms": 572.4419,
+          "stop_properties": []
+        },
+        {
+          "task": "CAutomationElement_FindFirst",
+          "tid": 30024,
+          "start_id": 307,
+          "stop_id": 308,
+          "start_qpc": 4962215904760,
+          "stop_qpc": 4962221536677,
+          "duration_ms": 563.1917,
+          "stop_properties": []
+        },
+        {
+          "task": "CAutomationElement_FindFirst",
+          "tid": 30024,
+          "start_id": 307,
+          "stop_id": 308,
+          "start_qpc": 4962210285028,
+          "stop_qpc": 4962215903689,
+          "duration_ms": 561.8661,
+          "stop_properties": []
+        },
+        {
+          "task": "CAutomationElement_FindFirst",
+          "tid": 30024,
+          "start_id": 307,
+          "stop_id": 308,
+          "start_qpc": 4962174254532,
+          "stop_qpc": 4962179858366,
+          "duration_ms": 560.3834,
+          "stop_properties": []
+        },
+        {
+          "task": "CAutomationElement_FindFirst",
+          "tid": 30024,
+          "start_id": 307,
+          "stop_id": 308,
+          "start_qpc": 4962179859714,
+          "stop_qpc": 4962185440253,
+          "duration_ms": 558.0539,
+          "stop_properties": []
+        }
+      ],
+      "raise_event_samples": [],
+      "max_raise_event_duration_ms": null
+    }
+  },
+  "runtime_registration": {
+    "scope": "Read-only current registrations for two own live diagnostic process PIDs; no trace session or global changes",
+    "command": [
+      "D:\\NexaUI\\out\\uia-selection-v1\\build\\Debug\\nexaui_uia_tests.exe",
+      "D:\\NexaUI\\out\\uia-selection-v1\\postdeadline\\build\\Debug\\postdeadline_client.exe"
+    ],
+    "host_pid": 36184,
+    "client_pid": 20772,
+    "provider_queries": 2578,
+    "query_errors": [],
+    "own_registrations": [
+      {
+        "guid": "16a1adc1-9b7f-4cd9-94b3-d8296ab1b130",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "ebadf775-48aa-4bf3-8f8e-ec68d113c98e",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "f1ef270a-0d32-4352-ba52-dbab41e1d859",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "f1ef270a-0d32-4352-ba52-dbab41e1d859",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "6c6c766d-3846-4e6a-a4fb-5b530bd0f3fa",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "6c6c766d-3846-4e6a-a4fb-5b530bd0f3fa",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "820a42d8-38c4-465d-b64e-d7d56ea1d612",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "820a42d8-38c4-465d-b64e-d7d56ea1d612",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "32980f26-c8f5-5767-6b26-635b3fa83c61",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "32980f26-c8f5-5767-6b26-635b3fa83c61",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "cec2553a-8961-4d34-92ca-ab2ecef646c5",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "cec2553a-8961-4d34-92ca-ab2ecef646c5",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "922cdcf3-6123-42da-a877-1a24f23e39c5",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "a86f8471-c31d-4fbc-a035-665d06047b03",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "a86f8471-c31d-4fbc-a035-665d06047b03",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "fc65ddd8-d6ef-4962-83d5-6e5cfe9ce148",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "fc65ddd8-d6ef-4962-83d5-6e5cfe9ce148",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "3f33d6fb-4246-4e07-98ba-3bf368cf77c9",
+        "pid": 20772,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "3f33d6fb-4246-4e07-98ba-3bf368cf77c9",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "f0cd5b06-08c0-5ce4-09c2-17ba421985a0",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "f0cd5b06-08c0-5ce4-09c2-17ba421985a0",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "c2f36562-a1e4-4bc3-a6f6-01a7adb643e8",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "c2f36562-a1e4-4bc3-a6f6-01a7adb643e8",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "a323cdc2-81b0-48b2-80c8-b749a221478a",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "a323cdc2-81b0-48b2-80c8-b749a221478a",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "5fe982db-5db8-4dc7-9814-2b3ceb277f7e",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "5fe982db-5db8-4dc7-9814-2b3ceb277f7e",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "e0910e25-6fcc-4f32-8f5e-a42cf7acc5c3",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "e0910e25-6fcc-4f32-8f5e-a42cf7acc5c3",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "4d2092fb-50b4-53f3-e719-fdc87a62fdd0",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "4d2092fb-50b4-53f3-e719-fdc87a62fdd0",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "6e65c8fc-3cfe-412a-b793-d36d2185a831",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "6e65c8fc-3cfe-412a-b793-d36d2185a831",
+        "pid": 20772,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "6e65c8fc-3cfe-412a-b793-d36d2185a831",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "6e65c8fc-3cfe-412a-b793-d36d2185a831",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "2955e23c-4e0b-45ca-a181-6ee442ca1fc0",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "2955e23c-4e0b-45ca-a181-6ee442ca1fc0",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "4e7add1a-6945-435a-82b6-612688ba9f57",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "7913ac64-a5cd-40cd-b096-4e8c4028eaab",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "6ca52a90-42a0-5808-ebbf-a179c2a38f33",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "504665a2-31f7-4b2f-bf1b-9635312e8088",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "a2a3a1d0-ac4c-4a8f-bcd3-db69fba5affc",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "f25bcd2e-2690-55dc-3bc4-07b65b1b41c9",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "f25bcd2e-2690-55dc-3bc4-07b65b1b41c9",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "703fcc13-b66f-5868-ddd9-e2db7f381ffb",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "703fcc13-b66f-5868-ddd9-e2db7f381ffb",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "703fcc13-b66f-5868-ddd9-e2db7f381ffb",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "703fcc13-b66f-5868-ddd9-e2db7f381ffb",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "901d2afa-4ff6-46d7-8d0e-53645e1a47f5",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "901d2afa-4ff6-46d7-8d0e-53645e1a47f5",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "dcef5411-1f98-5ee7-238b-5abd0e078e97",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "dcef5411-1f98-5ee7-238b-5abd0e078e97",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "f3a71a4b-6118-4257-8ccb-39a33ba059d4",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "f3a71a4b-6118-4257-8ccb-39a33ba059d4",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "012616ab-ff6d-4503-a6f0-effd0523ace6",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "012616ab-ff6d-4503-a6f0-effd0523ace6",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "f4aed7c7-a898-4627-b053-44a7caa12fcd",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "f4aed7c7-a898-4627-b053-44a7caa12fcd",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "2957313d-fcaa-5d4a-2f69-32ce5f0ac44e",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "2957313d-fcaa-5d4a-2f69-32ce5f0ac44e",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "1aff6089-e863-4d36-bdfd-3581f07440be",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "1aff6089-e863-4d36-bdfd-3581f07440be",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "1aff6089-e863-4d36-bdfd-3581f07440be",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "1aff6089-e863-4d36-bdfd-3581f07440be",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "bda92ae8-9f11-4d49-ba1d-a4c2abca692e",
+        "pid": 20772,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "bda92ae8-9f11-4d49-ba1d-a4c2abca692e",
+        "pid": 20772,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "bda92ae8-9f11-4d49-ba1d-a4c2abca692e",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "bda92ae8-9f11-4d49-ba1d-a4c2abca692e",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "ca967c75-04bf-40b5-9a16-98b5f9332a92",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "ca967c75-04bf-40b5-9a16-98b5f9332a92",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "5fb75eac-9f0b-550c-339f-fc21fde966cd",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "5fb75eac-9f0b-550c-339f-fc21fde966cd",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "097d1686-4038-46be-b551-10fda0387165",
+        "pid": 20772,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "097d1686-4038-46be-b551-10fda0387165",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "329cc1e5-3d02-4c6f-b411-0299be591cd7",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "422088e6-cd0c-4f99-bd0b-6985fa290bdf",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "422088e6-cd0c-4f99-bd0b-6985fa290bdf",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "daf2c08d-5ac9-5066-ff0b-2d3d95275779",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "daf2c08d-5ac9-5066-ff0b-2d3d95275779",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "daf2c08d-5ac9-5066-ff0b-2d3d95275779",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "daf2c08d-5ac9-5066-ff0b-2d3d95275779",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "b749553b-d950-5e03-6282-3145a61b1002",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "b749553b-d950-5e03-6282-3145a61b1002",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "3c74afb9-8d82-44e3-b52c-365dbf48382a",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "3c74afb9-8d82-44e3-b52c-365dbf48382a",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "292a52c4-fa27-4461-b526-54a46430bd54",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "a40b455c-253c-4311-ac6d-6e667edccefc",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "c1376338-0984-48b8-b933-9c7d779fd84d",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "c1376338-0984-48b8-b933-9c7d779fd84d",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "bf30465b-e93c-46fd-9cdf-f41c8904a01f",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "bf30465b-e93c-46fd-9cdf-f41c8904a01f",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "b8d6861b-d20f-4eec-bbae-87e0dd80602b",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "b8d6861b-d20f-4eec-bbae-87e0dd80602b",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "f0558438-f56a-5987-47da-040ca75aef05",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "f0558438-f56a-5987-47da-040ca75aef05",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "f0558438-f56a-5987-47da-040ca75aef05",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "f0558438-f56a-5987-47da-040ca75aef05",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "4fba1227-f606-4e5f-b9e8-fab9ab5740f3",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "d1d7d72d-00d5-4e56-8bac-23fac0f9ed4e",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "d1d7d72d-00d5-4e56-8bac-23fac0f9ed4e",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "305fc87b-002a-5e26-d297-60223012ca9c",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "305fc87b-002a-5e26-d297-60223012ca9c",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "1784e331-f62f-5d7f-c19a-32f5ebbe59f0",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "1784e331-f62f-5d7f-c19a-32f5ebbe59f0",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "83ed54f0-4d48-4e45-b16e-726ffd1fa4af",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "83ed54f0-4d48-4e45-b16e-726ffd1fa4af",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "83ed54f0-4d48-4e45-b16e-726ffd1fa4af",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "83ed54f0-4d48-4e45-b16e-726ffd1fa4af",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "a3a7b70d-a430-4f3e-ac8b-32dc24e12d7e",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "a3a7b70d-a430-4f3e-ac8b-32dc24e12d7e",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "c7e09e2a-c663-5399-af79-2fccd321d19a",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "c7e09e2a-c663-5399-af79-2fccd321d19a",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "a74efe00-14be-4ef9-9da9-1484d5473302",
+        "pid": 20772,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "a74efe00-14be-4ef9-9da9-1484d5473302",
+        "pid": 36184,
+        "flags": 1,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "19d2c934-ee9b-49e5-aaeb-9cce721d2c65",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "b9da9fe6-ae5f-4f3e-b2fa-8e623c11dc75",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "19a4c69a-28eb-4d4b-8d94-5f19055a1b5c",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "19a4c69a-28eb-4d4b-8d94-5f19055a1b5c",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "b6fd710b-f783-4b1c-ab9c-c68099dcc0c7",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "b6fd710b-f783-4b1c-ab9c-c68099dcc0c7",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "6ad52b32-d609-4be9-ae07-ce8dae937e39",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "6ad52b32-d609-4be9-ae07-ce8dae937e39",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "8939299f-2315-4c5c-9b91-abb86aa0627d",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 1
+      },
+      {
+        "guid": "30336ed4-e327-447c-9de0-51b652c86108",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 4
+      },
+      {
+        "guid": "30336ed4-e327-447c-9de0-51b652c86108",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 4
+      },
+      {
+        "guid": "30336ed4-e327-447c-9de0-51b652c86108",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 4
+      },
+      {
+        "guid": "05f95efe-7f75-49c7-a994-60a55cc09571",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "05f95efe-7f75-49c7-a994-60a55cc09571",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      }
+    ],
+    "target_guid_registrations": [
+      {
+        "guid": "820a42d8-38c4-465d-b64e-d7d56ea1d612",
+        "pid": 20772,
+        "flags": 0,
+        "enabled_sessions": 0
+      },
+      {
+        "guid": "820a42d8-38c4-465d-b64e-d7d56ea1d612",
+        "pid": 36184,
+        "flags": 0,
+        "enabled_sessions": 0
+      }
+    ],
+    "host_live_after_read": true,
+    "host_exit": 0,
+    "seconds": 19.40700000000652
+  },
+  "root_review": {
+    "reconstructed_original_client_matches_head": true,
+    "wait_helpers_and_short_circuit_order_unchanged": true,
+    "only_failure_output_added": true,
+    "client_sha256": "190bf7839fe5ea2e97771207d1d4668b747ad03039b1dfa98ffa8837d04628b2",
+    "provider_unchanged_from_initial_source": true,
+    "regular_host_and_dll_match_frozen_cpu_manifest": true
+  },
+  "limitations": [
+    "Failure original observed in owned diagnostic copy; no failing internal ETW trace yet",
+    "Postdeadline observation never triggered in two passing natural prefix probes; no late-versus-lost conclusion",
+    "Trace uses diagnostic-copy host/client; whole SDK/physical/IME/screenreader acceptance not claimed",
+    "Controller buffers_written0 is retained despite positive decoded records; no negative inference from that field",
+    "Only validated bounded ASCII MethodName identifiers are exposed; other payload strings redacted. Task+tid+opcode pairing has partial boundaries and no exact ActivityId join"
+  ],
+  "next": "Use existing successful PID/birth/image guarded private UIACore trace to capture rare failing original3000ms path; correlate Raise/event-manager/RPC with same own sender identity before a production fix"
+}

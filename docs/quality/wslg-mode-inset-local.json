@@ -1,0 +1,2648 @@
+{
+  "date": "2026-10-21T14:59:16.779060+00:00",
+  "framework_head": "4b3bcb433672e3bd6a15375eba48c82906554a20",
+  "weston_source": "04d436c7d9a0cd55fa64b6612c7fa678d6fcd077",
+  "server_freerdp_source": "c4030980b29322a9cb2190711a5fadeeeb8b6a33",
+  "client": "FreeRDP3.32.1 SDL3.4.10 on ownXvfb107",
+  "scope": "New private full-compositor mode-size and valid-workarea integration; not global WSLg/physical acceptance",
+  "real_output_sequence": [
+    [
+      1600,
+      1200
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1600,
+      1200
+    ]
+  ],
+  "real_wire_initial_workarea": [
+    0,
+    0,
+    1600,
+    1160
+  ],
+  "original": {
+    "adapter_hashes": {
+      "owned-window-level.so": "6eae063de321584ac4f5c4895b42b9051912b84df6ed176ffb905f43c5ab77e2",
+      "owned-inset-client-v2.so": "bdfd4bb4af717dc7f5bb805ede9e8ae94a9aae4bd7b9592ea806c550afeb6081",
+      "owned-mode-inset-v2.so": "63452f28ea7737d6f9c644d7f8211e934e8283ed3b08abdab17fb407164cf89f"
+    },
+    "variant": "original",
+    "processes": [
+      {
+        "name": "xvfb",
+        "pid": 747,
+        "command": [
+          "/usr/bin/Xvfb",
+          ":107",
+          "-screen",
+          "0",
+          "1600x1200x24",
+          "-nolisten",
+          "tcp",
+          "-nolisten",
+          "unix"
+        ]
+      },
+      {
+        "name": "weston",
+        "pid": 748,
+        "command": [
+          "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/install-original/bin/weston",
+          "--config=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-runtime-original-v3/weston.ini",
+          "--idle-time=0",
+          "--socket=nexaui-owned",
+          "--backend=rdp-backend.so",
+          "--shell=rdprail-shell.so",
+          "--address=127.0.0.1",
+          "--port=37027",
+          "--rdp-tls-cert=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.crt",
+          "--rdp-tls-key=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.key",
+          "--modules=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/owned-mode-inset-v2.so",
+          "--debug",
+          "--logger-scopes=log,rdp-backend,rdprail-shell"
+        ]
+      },
+      {
+        "name": "xfreerdp",
+        "pid": 751,
+        "command": [
+          "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/client/usr/bin/sdl-freerdp3",
+          "/v:127.0.0.1:37027",
+          "/u:NexaUIOwnedTest",
+          "/p:",
+          "/sec:tls",
+          "/cert:ignore",
+          "/app:program:/bin/true,hidef:on",
+          "/size:1600x1200",
+          "/gfx",
+          "+clipboard",
+          "/audio-mode:2",
+          "/log-level:DEBUG"
+        ]
+      }
+    ],
+    "display": ":107",
+    "port": 37027,
+    "frames": [
+      {
+        "phase": "inset",
+        "mode": "normal",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE normal\nTOP_CONFIGURE width=0 height=0\nTOP_CONFIGURE width=0 height=0\nSHM_FRAME configured=2 done=1 released=0 seconds=0.011082 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097178,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            171,
+            233,
+            128,
+            96
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              32,
+              24
+            ],
+            [
+              32,
+              48
+            ],
+            [
+              32,
+              72
+            ],
+            [
+              64,
+              24
+            ],
+            [
+              64,
+              48
+            ],
+            [
+              64,
+              72
+            ],
+            [
+              96,
+              24
+            ],
+            [
+              96,
+              48
+            ],
+            [
+              96,
+              72
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "expected_configure": null,
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "inset",
+        "mode": "maximized",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE maximized\nTOP_CONFIGURE width=1600 height=1160\nTOP_CONFIGURE width=1600 height=1160\nSHM_FRAME configured=2 done=1 released=0 seconds=0.064354 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097182,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1600,
+            1160
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              400,
+              290
+            ],
+            [
+              400,
+              580
+            ],
+            [
+              400,
+              870
+            ],
+            [
+              800,
+              290
+            ],
+            [
+              800,
+              580
+            ],
+            [
+              800,
+              870
+            ],
+            [
+              1200,
+              290
+            ],
+            [
+              1200,
+              580
+            ],
+            [
+              1200,
+              870
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1600,
+            1160
+          ],
+          [
+            1600,
+            1160
+          ]
+        ],
+        "expected_configure": [
+          1600,
+          1160
+        ],
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "inset",
+        "mode": "fullscreen",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE fullscreen\nTOP_CONFIGURE width=1600 height=1200\nTOP_CONFIGURE width=1600 height=1200\nSHM_FRAME configured=2 done=1 released=0 seconds=0.053220 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097186,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1600,
+            1200
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              400,
+              300
+            ],
+            [
+              400,
+              600
+            ],
+            [
+              400,
+              900
+            ],
+            [
+              800,
+              300
+            ],
+            [
+              800,
+              600
+            ],
+            [
+              800,
+              900
+            ],
+            [
+              1200,
+              300
+            ],
+            [
+              1200,
+              600
+            ],
+            [
+              1200,
+              900
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1600,
+            1200
+          ],
+          [
+            1600,
+            1200
+          ]
+        ],
+        "expected_configure": [
+          1600,
+          1200
+        ],
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "shrink",
+        "mode": "normal",
+        "exit": 2,
+        "stdout": "PLACEMENT_MODE normal\nTOP_CONFIGURE width=0 height=0\nTOP_CONFIGURE width=0 height=0\nSHM_FRAME configured=2 done=0 released=0 seconds=5.020451 result=2\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "all_nine_blue": false,
+          "ascii_title_match": false,
+          "timeout_seconds": 2.2,
+          "seen_owned_virtual_windows": {
+            "543": {
+              "title": "",
+              "mapped": 2,
+              "geometry": [
+                0,
+                0,
+                1600,
+                1200
+              ]
+            },
+            "2097165": {
+              "title": "",
+              "mapped": 0,
+              "geometry": [
+                -10,
+                -10,
+                1,
+                1
+              ]
+            },
+            "2097171": {
+              "title": "FreeRDP: 127.0.0.1:37027",
+              "mapped": 0,
+              "geometry": [
+                0,
+                0,
+                1600,
+                1200
+              ]
+            }
+          }
+        },
+        "configured": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "expected_configure": null,
+        "old_out_of_bounds_control": true,
+        "matches_expected": true
+      },
+      {
+        "phase": "shrink",
+        "mode": "maximized",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE maximized\nTOP_CONFIGURE width=1600 height=1160\nTOP_CONFIGURE width=1600 height=1160\nSHM_FRAME configured=2 done=1 released=0 seconds=0.057670 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097190,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1600,
+            1160
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              400,
+              290
+            ],
+            [
+              400,
+              580
+            ],
+            [
+              400,
+              870
+            ],
+            [
+              800,
+              290
+            ],
+            [
+              800,
+              580
+            ],
+            [
+              800,
+              870
+            ],
+            [
+              1200,
+              290
+            ],
+            [
+              1200,
+              580
+            ],
+            [
+              1200,
+              870
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1600,
+            1160
+          ],
+          [
+            1600,
+            1160
+          ]
+        ],
+        "expected_configure": [
+          1600,
+          1160
+        ],
+        "old_out_of_bounds_control": true,
+        "matches_expected": true
+      },
+      {
+        "phase": "shrink",
+        "mode": "fullscreen",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE fullscreen\nTOP_CONFIGURE width=1280 height=720\nTOP_CONFIGURE width=1280 height=720\nSHM_FRAME configured=2 done=1 released=0 seconds=0.030000 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097194,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              320,
+              180
+            ],
+            [
+              320,
+              360
+            ],
+            [
+              320,
+              540
+            ],
+            [
+              640,
+              180
+            ],
+            [
+              640,
+              360
+            ],
+            [
+              640,
+              540
+            ],
+            [
+              960,
+              180
+            ],
+            [
+              960,
+              360
+            ],
+            [
+              960,
+              540
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1280,
+            720
+          ],
+          [
+            1280,
+            720
+          ]
+        ],
+        "expected_configure": [
+          1280,
+          720
+        ],
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "restore",
+        "mode": "normal",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE normal\nTOP_CONFIGURE width=0 height=0\nTOP_CONFIGURE width=0 height=0\nSHM_FRAME configured=2 done=1 released=0 seconds=0.010157 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097198,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            213,
+            217,
+            128,
+            96
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              32,
+              24
+            ],
+            [
+              32,
+              48
+            ],
+            [
+              32,
+              72
+            ],
+            [
+              64,
+              24
+            ],
+            [
+              64,
+              48
+            ],
+            [
+              64,
+              72
+            ],
+            [
+              96,
+              24
+            ],
+            [
+              96,
+              48
+            ],
+            [
+              96,
+              72
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "expected_configure": null,
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "restore",
+        "mode": "maximized",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE maximized\nTOP_CONFIGURE width=1600 height=1160\nTOP_CONFIGURE width=1600 height=1160\nSHM_FRAME configured=2 done=1 released=0 seconds=0.044687 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097202,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1600,
+            1160
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              400,
+              290
+            ],
+            [
+              400,
+              580
+            ],
+            [
+              400,
+              870
+            ],
+            [
+              800,
+              290
+            ],
+            [
+              800,
+              580
+            ],
+            [
+              800,
+              870
+            ],
+            [
+              1200,
+              290
+            ],
+            [
+              1200,
+              580
+            ],
+            [
+              1200,
+              870
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1600,
+            1160
+          ],
+          [
+            1600,
+            1160
+          ]
+        ],
+        "expected_configure": [
+          1600,
+          1160
+        ],
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "restore",
+        "mode": "fullscreen",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE fullscreen\nTOP_CONFIGURE width=1600 height=1200\nTOP_CONFIGURE width=1600 height=1200\nSHM_FRAME configured=2 done=1 released=0 seconds=0.045719 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097206,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1600,
+            1200
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              400,
+              300
+            ],
+            [
+              400,
+              600
+            ],
+            [
+              400,
+              900
+            ],
+            [
+              800,
+              300
+            ],
+            [
+              800,
+              600
+            ],
+            [
+              800,
+              900
+            ],
+            [
+              1200,
+              300
+            ],
+            [
+              1200,
+              600
+            ],
+            [
+              1200,
+              900
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1600,
+            1200
+          ],
+          [
+            1600,
+            1200
+          ]
+        ],
+        "expected_configure": [
+          1600,
+          1200
+        ],
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      }
+    ],
+    "transitions": [
+      {
+        "phase": 0,
+        "result": 0,
+        "before": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "after": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "mode": [
+          1600,
+          1200
+        ],
+        "scale": 1,
+        "cache_direct_write": false,
+        "inset_setter_api": false,
+        "inset_source_client_wire": true
+      },
+      {
+        "phase": 1,
+        "result": 0,
+        "before": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "after": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "mode": [
+          1280,
+          720
+        ],
+        "scale": 1,
+        "cache_direct_write": false,
+        "inset_setter_api": false,
+        "inset_source_client_wire": true
+      },
+      {
+        "phase": 2,
+        "result": 0,
+        "before": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "after": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "mode": [
+          1600,
+          1200
+        ],
+        "scale": 1,
+        "cache_direct_write": false,
+        "inset_setter_api": false,
+        "inset_source_client_wire": true
+      }
+    ],
+    "actual_owned_module_loaded": true,
+    "before_cleanup": {
+      "xvfb": null,
+      "weston": null,
+      "xfreerdp": null
+    },
+    "final_exit": {
+      "weston": 0,
+      "xfreerdp": 131,
+      "xvfb": 0
+    }
+  },
+  "guarded": {
+    "adapter_hashes": {
+      "owned-window-level.so": "6eae063de321584ac4f5c4895b42b9051912b84df6ed176ffb905f43c5ab77e2",
+      "owned-inset-client-v2.so": "bdfd4bb4af717dc7f5bb805ede9e8ae94a9aae4bd7b9592ea806c550afeb6081",
+      "owned-mode-inset-v2.so": "63452f28ea7737d6f9c644d7f8211e934e8283ed3b08abdab17fb407164cf89f"
+    },
+    "variant": "guarded",
+    "processes": [
+      {
+        "name": "xvfb",
+        "pid": 858,
+        "command": [
+          "/usr/bin/Xvfb",
+          ":107",
+          "-screen",
+          "0",
+          "1600x1200x24",
+          "-nolisten",
+          "tcp",
+          "-nolisten",
+          "unix"
+        ]
+      },
+      {
+        "name": "weston",
+        "pid": 860,
+        "command": [
+          "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/install-guarded/bin/weston",
+          "--config=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-runtime-guarded-v3/weston.ini",
+          "--idle-time=0",
+          "--socket=nexaui-owned",
+          "--backend=rdp-backend.so",
+          "--shell=rdprail-shell.so",
+          "--address=127.0.0.1",
+          "--port=52595",
+          "--rdp-tls-cert=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.crt",
+          "--rdp-tls-key=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.key",
+          "--modules=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/owned-mode-inset-v2.so",
+          "--debug",
+          "--logger-scopes=log,rdp-backend,rdprail-shell"
+        ]
+      },
+      {
+        "name": "xfreerdp",
+        "pid": 863,
+        "command": [
+          "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/client/usr/bin/sdl-freerdp3",
+          "/v:127.0.0.1:52595",
+          "/u:NexaUIOwnedTest",
+          "/p:",
+          "/sec:tls",
+          "/cert:ignore",
+          "/app:program:/bin/true,hidef:on",
+          "/size:1600x1200",
+          "/gfx",
+          "+clipboard",
+          "/audio-mode:2",
+          "/log-level:DEBUG"
+        ]
+      }
+    ],
+    "display": ":107",
+    "port": 52595,
+    "frames": [
+      {
+        "phase": "inset",
+        "mode": "normal",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE normal\nTOP_CONFIGURE width=0 height=0\nTOP_CONFIGURE width=0 height=0\nSHM_FRAME configured=2 done=1 released=0 seconds=0.010427 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097178,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            171,
+            233,
+            128,
+            96
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              32,
+              24
+            ],
+            [
+              32,
+              48
+            ],
+            [
+              32,
+              72
+            ],
+            [
+              64,
+              24
+            ],
+            [
+              64,
+              48
+            ],
+            [
+              64,
+              72
+            ],
+            [
+              96,
+              24
+            ],
+            [
+              96,
+              48
+            ],
+            [
+              96,
+              72
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "expected_configure": null,
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "inset",
+        "mode": "maximized",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE maximized\nTOP_CONFIGURE width=1600 height=1160\nTOP_CONFIGURE width=1600 height=1160\nSHM_FRAME configured=2 done=1 released=0 seconds=0.046519 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097182,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1600,
+            1160
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              400,
+              290
+            ],
+            [
+              400,
+              580
+            ],
+            [
+              400,
+              870
+            ],
+            [
+              800,
+              290
+            ],
+            [
+              800,
+              580
+            ],
+            [
+              800,
+              870
+            ],
+            [
+              1200,
+              290
+            ],
+            [
+              1200,
+              580
+            ],
+            [
+              1200,
+              870
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1600,
+            1160
+          ],
+          [
+            1600,
+            1160
+          ]
+        ],
+        "expected_configure": [
+          1600,
+          1160
+        ],
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "inset",
+        "mode": "fullscreen",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE fullscreen\nTOP_CONFIGURE width=1600 height=1200\nTOP_CONFIGURE width=1600 height=1200\nSHM_FRAME configured=2 done=1 released=0 seconds=0.040300 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097186,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1600,
+            1200
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              400,
+              300
+            ],
+            [
+              400,
+              600
+            ],
+            [
+              400,
+              900
+            ],
+            [
+              800,
+              300
+            ],
+            [
+              800,
+              600
+            ],
+            [
+              800,
+              900
+            ],
+            [
+              1200,
+              300
+            ],
+            [
+              1200,
+              600
+            ],
+            [
+              1200,
+              900
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1600,
+            1200
+          ],
+          [
+            1600,
+            1200
+          ]
+        ],
+        "expected_configure": [
+          1600,
+          1200
+        ],
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "shrink",
+        "mode": "normal",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE normal\nTOP_CONFIGURE width=0 height=0\nTOP_CONFIGURE width=0 height=0\nSHM_FRAME configured=2 done=1 released=0 seconds=0.010020 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097190,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            509,
+            535,
+            128,
+            96
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              32,
+              24
+            ],
+            [
+              32,
+              48
+            ],
+            [
+              32,
+              72
+            ],
+            [
+              64,
+              24
+            ],
+            [
+              64,
+              48
+            ],
+            [
+              64,
+              72
+            ],
+            [
+              96,
+              24
+            ],
+            [
+              96,
+              48
+            ],
+            [
+              96,
+              72
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "expected_configure": null,
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "shrink",
+        "mode": "maximized",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE maximized\nTOP_CONFIGURE width=1280 height=720\nTOP_CONFIGURE width=1280 height=720\nSHM_FRAME configured=2 done=1 released=0 seconds=0.032178 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097194,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              320,
+              180
+            ],
+            [
+              320,
+              360
+            ],
+            [
+              320,
+              540
+            ],
+            [
+              640,
+              180
+            ],
+            [
+              640,
+              360
+            ],
+            [
+              640,
+              540
+            ],
+            [
+              960,
+              180
+            ],
+            [
+              960,
+              360
+            ],
+            [
+              960,
+              540
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1280,
+            720
+          ],
+          [
+            1280,
+            720
+          ]
+        ],
+        "expected_configure": [
+          1280,
+          720
+        ],
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "shrink",
+        "mode": "fullscreen",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE fullscreen\nTOP_CONFIGURE width=1280 height=720\nTOP_CONFIGURE width=1280 height=720\nSHM_FRAME configured=2 done=1 released=0 seconds=0.027258 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097198,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              320,
+              180
+            ],
+            [
+              320,
+              360
+            ],
+            [
+              320,
+              540
+            ],
+            [
+              640,
+              180
+            ],
+            [
+              640,
+              360
+            ],
+            [
+              640,
+              540
+            ],
+            [
+              960,
+              180
+            ],
+            [
+              960,
+              360
+            ],
+            [
+              960,
+              540
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1280,
+            720
+          ],
+          [
+            1280,
+            720
+          ]
+        ],
+        "expected_configure": [
+          1280,
+          720
+        ],
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "restore",
+        "mode": "normal",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE normal\nTOP_CONFIGURE width=0 height=0\nTOP_CONFIGURE width=0 height=0\nSHM_FRAME configured=2 done=1 released=0 seconds=0.010083 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097202,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            213,
+            449,
+            128,
+            96
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              32,
+              24
+            ],
+            [
+              32,
+              48
+            ],
+            [
+              32,
+              72
+            ],
+            [
+              64,
+              24
+            ],
+            [
+              64,
+              48
+            ],
+            [
+              64,
+              72
+            ],
+            [
+              96,
+              24
+            ],
+            [
+              96,
+              48
+            ],
+            [
+              96,
+              72
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "expected_configure": null,
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "restore",
+        "mode": "maximized",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE maximized\nTOP_CONFIGURE width=1280 height=720\nTOP_CONFIGURE width=1280 height=720\nSHM_FRAME configured=2 done=1 released=0 seconds=0.028957 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097206,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              320,
+              180
+            ],
+            [
+              320,
+              360
+            ],
+            [
+              320,
+              540
+            ],
+            [
+              640,
+              180
+            ],
+            [
+              640,
+              360
+            ],
+            [
+              640,
+              540
+            ],
+            [
+              960,
+              180
+            ],
+            [
+              960,
+              360
+            ],
+            [
+              960,
+              540
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1280,
+            720
+          ],
+          [
+            1280,
+            720
+          ]
+        ],
+        "expected_configure": [
+          1600,
+          1160
+        ],
+        "old_out_of_bounds_control": false,
+        "matches_expected": false
+      }
+    ],
+    "transitions": [
+      {
+        "phase": 0,
+        "result": 0,
+        "before": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "after": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "mode": [
+          1600,
+          1200
+        ],
+        "scale": 1,
+        "cache_direct_write": false,
+        "inset_setter_api": false,
+        "inset_source_client_wire": true
+      },
+      {
+        "phase": 1,
+        "result": 0,
+        "before": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "after": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "mode": [
+          1280,
+          720
+        ],
+        "scale": 1,
+        "cache_direct_write": false,
+        "inset_setter_api": false,
+        "inset_source_client_wire": true
+      },
+      {
+        "phase": 2,
+        "result": 0,
+        "before": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "after": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "mode": [
+          1600,
+          1200
+        ],
+        "scale": 1,
+        "cache_direct_write": false,
+        "inset_setter_api": false,
+        "inset_source_client_wire": true
+      }
+    ],
+    "actual_owned_module_loaded": true,
+    "error": "Unexpected result for restore/maximized",
+    "error_traceback": "Traceback (most recent call last):\n  File \"/mnt/d/NexaUI/out/wslg-mode-inset-v1/probe-v3.py\", line 95, in <module>\n    assert actual_ok,'Unexpected result for '+phase+'/'+mode\n           ^^^^^^^^^\nAssertionError: Unexpected result for restore/maximized\n",
+    "final_exit": {
+      "weston": 0,
+      "xfreerdp": 131,
+      "xvfb": 0
+    }
+  },
+  "focused": {
+    "adapter_hashes": {
+      "owned-window-level.so": "6eae063de321584ac4f5c4895b42b9051912b84df6ed176ffb905f43c5ab77e2",
+      "owned-inset-client-v2.so": "bdfd4bb4af717dc7f5bb805ede9e8ae94a9aae4bd7b9592ea806c550afeb6081",
+      "owned-mode-inset-v2.so": "63452f28ea7737d6f9c644d7f8211e934e8283ed3b08abdab17fb407164cf89f"
+    },
+    "variant": "guarded",
+    "processes": [
+      {
+        "name": "xvfb",
+        "pid": 14,
+        "command": [
+          "/usr/bin/Xvfb",
+          ":107",
+          "-screen",
+          "0",
+          "1600x1200x24",
+          "-nolisten",
+          "tcp",
+          "-nolisten",
+          "unix"
+        ]
+      },
+      {
+        "name": "weston",
+        "pid": 16,
+        "command": [
+          "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/install-guarded/bin/weston",
+          "--config=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-runtime-guarded-focus-v1/weston.ini",
+          "--idle-time=0",
+          "--socket=nexaui-owned",
+          "--backend=rdp-backend.so",
+          "--shell=rdprail-shell.so",
+          "--address=127.0.0.1",
+          "--port=57945",
+          "--rdp-tls-cert=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.crt",
+          "--rdp-tls-key=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.key",
+          "--modules=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/owned-mode-inset-v2.so",
+          "--debug",
+          "--logger-scopes=log,rdp-backend,rdprail-shell"
+        ]
+      },
+      {
+        "name": "xfreerdp",
+        "pid": 18,
+        "command": [
+          "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/client/usr/bin/sdl-freerdp3",
+          "/v:127.0.0.1:57945",
+          "/u:NexaUIOwnedTest",
+          "/p:",
+          "/sec:tls",
+          "/cert:ignore",
+          "/app:program:/bin/true,hidef:on",
+          "/size:1600x1200",
+          "/gfx",
+          "+clipboard",
+          "/audio-mode:2",
+          "/log-level:DEBUG"
+        ]
+      }
+    ],
+    "display": ":107",
+    "port": 57945,
+    "frames": [
+      {
+        "phase": "inset",
+        "mode": "normal",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE normal\nTOP_CONFIGURE width=0 height=0\nTOP_CONFIGURE width=0 height=0\nSHM_FRAME configured=2 done=1 released=0 seconds=0.010605 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097178,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            171,
+            233,
+            128,
+            96
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              32,
+              24
+            ],
+            [
+              32,
+              48
+            ],
+            [
+              32,
+              72
+            ],
+            [
+              64,
+              24
+            ],
+            [
+              64,
+              48
+            ],
+            [
+              64,
+              72
+            ],
+            [
+              96,
+              24
+            ],
+            [
+              96,
+              48
+            ],
+            [
+              96,
+              72
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "expected_configure": null,
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "shrink",
+        "mode": "maximized",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE maximized\nTOP_CONFIGURE width=1280 height=720\nTOP_CONFIGURE width=1280 height=720\nSHM_FRAME configured=2 done=1 released=0 seconds=0.053307 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097182,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              320,
+              180
+            ],
+            [
+              320,
+              360
+            ],
+            [
+              320,
+              540
+            ],
+            [
+              640,
+              180
+            ],
+            [
+              640,
+              360
+            ],
+            [
+              640,
+              540
+            ],
+            [
+              960,
+              180
+            ],
+            [
+              960,
+              360
+            ],
+            [
+              960,
+              540
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1280,
+            720
+          ],
+          [
+            1280,
+            720
+          ]
+        ],
+        "expected_configure": [
+          1280,
+          720
+        ],
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      },
+      {
+        "phase": "restore",
+        "mode": "fullscreen",
+        "exit": 0,
+        "stdout": "PLACEMENT_MODE fullscreen\nTOP_CONFIGURE width=1600 height=1200\nTOP_CONFIGURE width=1600 height=1200\nSHM_FRAME configured=2 done=1 released=0 seconds=0.090474 result=0\n",
+        "stderr": "",
+        "pixels": {
+          "display": ":107",
+          "window": 2097186,
+          "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+          "mapped": true,
+          "geometry": [
+            0,
+            0,
+            1600,
+            1200
+          ],
+          "depth": 24,
+          "sample_positions": [
+            [
+              400,
+              300
+            ],
+            [
+              400,
+              600
+            ],
+            [
+              400,
+              900
+            ],
+            [
+              800,
+              300
+            ],
+            [
+              800,
+              600
+            ],
+            [
+              800,
+              900
+            ],
+            [
+              1200,
+              300
+            ],
+            [
+              1200,
+              600
+            ],
+            [
+              1200,
+              900
+            ]
+          ],
+          "sample_pixels": [
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633,
+            1266633
+          ],
+          "all_nine_blue": true,
+          "ascii_title_match": true
+        },
+        "configured": [
+          [
+            1600,
+            1200
+          ],
+          [
+            1600,
+            1200
+          ]
+        ],
+        "expected_configure": [
+          1600,
+          1200
+        ],
+        "old_out_of_bounds_control": false,
+        "matches_expected": true
+      }
+    ],
+    "transitions": [
+      {
+        "phase": 0,
+        "result": 0,
+        "before": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "after": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "mode": [
+          1600,
+          1200
+        ],
+        "scale": 1,
+        "cache_direct_write": false,
+        "inset_setter_api": false,
+        "inset_source_client_wire": true
+      },
+      {
+        "phase": 1,
+        "result": 0,
+        "before": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "after": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "mode": [
+          1280,
+          720
+        ],
+        "scale": 1,
+        "cache_direct_write": false,
+        "inset_setter_api": false,
+        "inset_source_client_wire": true
+      },
+      {
+        "phase": 2,
+        "result": 0,
+        "before": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "after": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "mode": [
+          1600,
+          1200
+        ],
+        "scale": 1,
+        "cache_direct_write": false,
+        "inset_setter_api": false,
+        "inset_source_client_wire": true
+      }
+    ],
+    "actual_owned_module_loaded": true,
+    "purpose": "Only previously unexecuted restored-fullscreen target; two controls establish genuine client/systemparam and shrink state, not a repeat whole nine-case acceptance",
+    "before_cleanup": {
+      "xvfb": null,
+      "weston": null,
+      "xfreerdp": null
+    },
+    "final_exit": {
+      "weston": 0,
+      "xfreerdp": 131,
+      "xvfb": 0
+    }
+  },
+  "final_control_executions": 20,
+  "positive_client_pixel_controls": 19,
+  "color_samples": 171,
+  "old_hanging_normal_control": 1,
+  "original_maximized_outside_output": true,
+  "guarded_shrink_max_correct": true,
+  "valid_inset_preserved_initially": true,
+  "restore_max_harness_assertion": {
+    "status": "Original failed assertion retained; interpretation corrected from actual preceding client wire input, not reclassified as full-suite pass",
+    "latest_actual_client_workarea": "[16:51:16.765] Client: ClientSysparam: workArea:(left:0, top:0, right:1280, bottom:720)",
+    "observed_configure": [
+      1280,
+      720
+    ],
+    "reason": "Client changed its own declared workarea after the correctly sized maximized window. After output grows this remains valid inside it; guard must preserve it."
+  },
+  "restored_fullscreen_target_executed_separately": true,
+  "native_verification": {
+    "paired_source_install_hashes_verified": 1068,
+    "paired_unchanged": true,
+    "apk_database_after": {
+      "/lib/apk/db/installed": "815dc09130c7e8d1c62d3bfb145b41c7add98a6a53cb2c23c9a1ae8747820ccb",
+      "/etc/apk/world": "ce97304beb6b49a414fd815f3340b66f51bcb81e40b123d36382bf221178570b",
+      "/etc/apk/repositories": "7b8b3e6fe030eeb4ee7619b42c9419aa846bff1c632442d3f00ed9fb97c6fa36"
+    },
+    "apk_unchanged": true,
+    "own_processes_remaining": [],
+    "native_artifacts": [
+      {
+        "path": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/owned-mode-inset-v1.so",
+        "bytes": 17728,
+        "sha256": "9f8ad3f73ccc013fda6f3aa45677a0d4e2a3f323df3f00cabcff87bef208380a",
+        "local_copy": "native-artifacts/owned-mode-inset-v1.so"
+      },
+      {
+        "path": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/owned-mode-inset-v2.so",
+        "bytes": 17728,
+        "sha256": "63452f28ea7737d6f9c644d7f8211e934e8283ed3b08abdab17fb407164cf89f",
+        "local_copy": "native-artifacts/owned-mode-inset-v2.so"
+      },
+      {
+        "path": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/owned-inset-client-v2.so",
+        "bytes": 17232,
+        "sha256": "bdfd4bb4af717dc7f5bb805ede9e8ae94a9aae4bd7b9592ea806c550afeb6081",
+        "local_copy": "native-artifacts/owned-inset-client-v2.so"
+      }
+    ],
+    "transfers": [
+      {
+        "native": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-logs-original-v3",
+        "local": "mode-inset-original-v3",
+        "files_verified": 25
+      },
+      {
+        "native": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-logs-guarded-v3",
+        "local": "mode-inset-guarded-v3",
+        "files_verified": 23
+      },
+      {
+        "native": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-logs-guarded-focus-v1",
+        "local": "restore-focus-guarded-v1",
+        "files_verified": 13
+      }
+    ],
+    "removed": [
+      {
+        "path": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-logs-original-v3",
+        "logical_bytes": 180755,
+        "reason": "terminal logs transferred and verified locally"
+      },
+      {
+        "path": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-logs-guarded-v3",
+        "logical_bytes": 178117,
+        "reason": "terminal logs transferred and verified locally"
+      },
+      {
+        "path": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-logs-guarded-focus-v1",
+        "logical_bytes": 112499,
+        "reason": "terminal logs transferred and verified locally"
+      },
+      {
+        "path": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-runtime-guarded-focus-v1",
+        "logical_bytes": 573,
+        "reason": "terminal sockets/config/transition duplicates secured locally"
+      },
+      {
+        "path": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-runtime-guarded-v3",
+        "logical_bytes": 573,
+        "reason": "terminal sockets/config/transition duplicates secured locally"
+      },
+      {
+        "path": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-runtime-original-v1",
+        "logical_bytes": 173,
+        "reason": "terminal sockets/config/transition duplicates secured locally"
+      },
+      {
+        "path": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-runtime-original-v2",
+        "logical_bytes": 21,
+        "reason": "terminal sockets/config/transition duplicates secured locally"
+      },
+      {
+        "path": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-runtime-original-v3",
+        "logical_bytes": 573,
+        "reason": "terminal sockets/config/transition duplicates secured locally"
+      },
+      {
+        "path": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/owned-mode-inset-v1.so",
+        "logical_bytes": 17728,
+        "reason": "superseded v1 adapter secured locally; v2 modules retained for next test"
+      }
+    ],
+    "removed_logical_bytes": 491012,
+    "retained_modules": [
+      "owned-mode-inset-v2.so",
+      "owned-inset-client-v2.so"
+    ],
+    "global_wslg_modified": false
+  },
+  "setup_failures": [
+    {
+      "case": "mode-inset-original-v1",
+      "reason": "Direct shell inset overwritten by later actual client default sysparams; not a guard failure",
+      "raw_result": {
+        "adapter_hashes": {
+          "owned-window-level.so": "6eae063de321584ac4f5c4895b42b9051912b84df6ed176ffb905f43c5ab77e2",
+          "owned-early-client-status.so": "837490e122dcf5c7baaa0bb7a2e953c7b314e53a0843191ecf915479a76c228a",
+          "owned-mode-inset-v1.so": "9f8ad3f73ccc013fda6f3aa45677a0d4e2a3f323df3f00cabcff87bef208380a"
+        },
+        "variant": "original",
+        "processes": [
+          {
+            "name": "xvfb",
+            "pid": 11,
+            "command": [
+              "/usr/bin/Xvfb",
+              ":107",
+              "-screen",
+              "0",
+              "1600x1200x24",
+              "-nolisten",
+              "tcp",
+              "-nolisten",
+              "unix"
+            ]
+          },
+          {
+            "name": "weston",
+            "pid": 12,
+            "command": [
+              "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/install-original/bin/weston",
+              "--config=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-runtime-original-v1/weston.ini",
+              "--idle-time=0",
+              "--socket=nexaui-owned",
+              "--backend=rdp-backend.so",
+              "--shell=rdprail-shell.so",
+              "--address=127.0.0.1",
+              "--port=36147",
+              "--rdp-tls-cert=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.crt",
+              "--rdp-tls-key=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.key",
+              "--modules=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/owned-mode-inset-v1.so",
+              "--debug",
+              "--logger-scopes=log,rdp-backend,rdprail-shell"
+            ]
+          },
+          {
+            "name": "xfreerdp",
+            "pid": 15,
+            "command": [
+              "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/client/usr/bin/sdl-freerdp3",
+              "/v:127.0.0.1:36147",
+              "/u:NexaUIOwnedTest",
+              "/p:",
+              "/sec:tls",
+              "/cert:ignore",
+              "/app:program:/bin/true,hidef:on",
+              "/size:1600x1200",
+              "/gfx",
+              "+clipboard",
+              "/audio-mode:2",
+              "/log-level:DEBUG"
+            ]
+          }
+        ],
+        "display": ":107",
+        "port": 36147,
+        "frames": [
+          {
+            "phase": "inset",
+            "mode": "normal",
+            "exit": 0,
+            "stdout": "PLACEMENT_MODE normal\nTOP_CONFIGURE width=0 height=0\nTOP_CONFIGURE width=0 height=0\nSHM_FRAME configured=2 done=1 released=0 seconds=0.030044 result=0\n",
+            "stderr": "",
+            "pixels": {
+              "display": ":107",
+              "window": 2097178,
+              "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+              "mapped": true,
+              "geometry": [
+                1003,
+                465,
+                128,
+                96
+              ],
+              "depth": 24,
+              "sample_positions": [
+                [
+                  32,
+                  24
+                ],
+                [
+                  32,
+                  48
+                ],
+                [
+                  32,
+                  72
+                ],
+                [
+                  64,
+                  24
+                ],
+                [
+                  64,
+                  48
+                ],
+                [
+                  64,
+                  72
+                ],
+                [
+                  96,
+                  24
+                ],
+                [
+                  96,
+                  48
+                ],
+                [
+                  96,
+                  72
+                ]
+              ],
+              "sample_pixels": [
+                1266633,
+                1266633,
+                1266633,
+                1266633,
+                1266633,
+                1266633,
+                1266633,
+                1266633,
+                1266633
+              ],
+              "all_nine_blue": true,
+              "ascii_title_match": true
+            },
+            "configured": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "expected_configure": null,
+            "old_out_of_bounds_control": false,
+            "matches_expected": true
+          },
+          {
+            "phase": "inset",
+            "mode": "maximized",
+            "exit": 0,
+            "stdout": "PLACEMENT_MODE maximized\nTOP_CONFIGURE width=1600 height=1200\nTOP_CONFIGURE width=1600 height=1200\nSHM_FRAME configured=2 done=1 released=0 seconds=0.068977 result=0\n",
+            "stderr": "",
+            "pixels": {
+              "display": ":107",
+              "window": 2097182,
+              "title": "[WARN:COPY MODE] NexaUI independent SHM frame control (Linux)",
+              "mapped": true,
+              "geometry": [
+                0,
+                0,
+                1600,
+                1200
+              ],
+              "depth": 24,
+              "sample_positions": [
+                [
+                  400,
+                  300
+                ],
+                [
+                  400,
+                  600
+                ],
+                [
+                  400,
+                  900
+                ],
+                [
+                  800,
+                  300
+                ],
+                [
+                  800,
+                  600
+                ],
+                [
+                  800,
+                  900
+                ],
+                [
+                  1200,
+                  300
+                ],
+                [
+                  1200,
+                  600
+                ],
+                [
+                  1200,
+                  900
+                ]
+              ],
+              "sample_pixels": [
+                1266633,
+                1266633,
+                1266633,
+                1266633,
+                1266633,
+                1266633,
+                1266633,
+                1266633,
+                1266633
+              ],
+              "all_nine_blue": true,
+              "ascii_title_match": true
+            },
+            "configured": [
+              [
+                1600,
+                1200
+              ],
+              [
+                1600,
+                1200
+              ]
+            ],
+            "expected_configure": [
+              1600,
+              1160
+            ],
+            "old_out_of_bounds_control": false,
+            "matches_expected": false
+          }
+        ],
+        "transitions": [
+          {
+            "phase": 0,
+            "result": 0,
+            "before": [
+              0,
+              0,
+              1600,
+              1200
+            ],
+            "after": [
+              0,
+              0,
+              1600,
+              1200
+            ],
+            "mode": [
+              1600,
+              1200
+            ],
+            "scale": 1,
+            "cache_direct_write": false,
+            "inset_setter_api": true
+          }
+        ],
+        "actual_owned_module_loaded": true,
+        "error": "Unexpected result for inset/maximized",
+        "final_exit": {
+          "weston": 0,
+          "xfreerdp": 131,
+          "xvfb": 0
+        }
+      }
+    },
+    {
+      "case": "mode-inset-original-v2",
+      "reason": "ENODATA before frame controls, no traceback in original capture. Lower IO cause unproved; native Linux live logs and terminal verified copy used in v3",
+      "raw_result": {
+        "adapter_hashes": {
+          "owned-window-level.so": "6eae063de321584ac4f5c4895b42b9051912b84df6ed176ffb905f43c5ab77e2",
+          "owned-inset-client-v2.so": "bdfd4bb4af717dc7f5bb805ede9e8ae94a9aae4bd7b9592ea806c550afeb6081",
+          "owned-mode-inset-v2.so": "63452f28ea7737d6f9c644d7f8211e934e8283ed3b08abdab17fb407164cf89f"
+        },
+        "variant": "original",
+        "processes": [
+          {
+            "name": "xvfb",
+            "pid": 618,
+            "command": [
+              "/usr/bin/Xvfb",
+              ":107",
+              "-screen",
+              "0",
+              "1600x1200x24",
+              "-nolisten",
+              "tcp",
+              "-nolisten",
+              "unix"
+            ]
+          },
+          {
+            "name": "weston",
+            "pid": 620,
+            "command": [
+              "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/install-original/bin/weston",
+              "--config=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/mode-inset-runtime-original-v2/weston.ini",
+              "--idle-time=0",
+              "--socket=nexaui-owned",
+              "--backend=rdp-backend.so",
+              "--shell=rdprail-shell.so",
+              "--address=127.0.0.1",
+              "--port=43309",
+              "--rdp-tls-cert=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.crt",
+              "--rdp-tls-key=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.key",
+              "--modules=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/owned-mode-inset-v2.so",
+              "--debug",
+              "--logger-scopes=log,rdp-backend,rdprail-shell"
+            ]
+          },
+          {
+            "name": "xfreerdp",
+            "pid": 622,
+            "command": [
+              "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/client/usr/bin/sdl-freerdp3",
+              "/v:127.0.0.1:43309",
+              "/u:NexaUIOwnedTest",
+              "/p:",
+              "/sec:tls",
+              "/cert:ignore",
+              "/app:program:/bin/true,hidef:on",
+              "/size:1600x1200",
+              "/gfx",
+              "+clipboard",
+              "/audio-mode:2",
+              "/log-level:DEBUG"
+            ]
+          }
+        ],
+        "display": ":107",
+        "port": 43309,
+        "error": "[Errno 61] No data available",
+        "final_exit": {
+          "weston": 0,
+          "xfreerdp": 131,
+          "xvfb": 0
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Guarded v3 original harness exit1 at its invalid fixed restore expectation; no claim of a new complete9/9campaign",
+    "Focused restored-fullscreen adds only missing target plus2necessary state-establishing controls",
+    "Scale1 throughout; real monitor/Mixed-DPI/IME/assistive and live WSLg surface/cache join remain open",
+    "Only SHM control has ASan/UBSan; no whole-compositor sanitizer claim",
+    "SDL131 follows deliberate server stop; no client shutdown success claim",
+    "Framework/App/driver/globalWSLg unchanged; existing local example fix preserved, no commit/push",
+    "Manual Windows testing remains paused by user"
+  ]
+}

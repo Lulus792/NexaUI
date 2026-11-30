@@ -1,0 +1,3503 @@
+{
+  "base": "b9071f2768ac7f4958ae87792f856472308a664e",
+  "date": "2026-10-21",
+  "status": "Controlled own-window WM_GETOBJECT delay overlaps first Selected confirmation; native full tests pass; slow Show handling alone not sufficient in this fixture; original rare failures remain open; no product fix",
+  "root_sources_unchanged": {
+    "CMakeLists.txt": "19f15373ce9b58d4533bf83dd726b76b0d744c08efc5a327ad365749e8c92200",
+    "tools/generate_unicode.py": "4f96d251e18ceaaeabcf3de27368cf17684207cd85ecdc0af1c25f1fa3489e91",
+    "src/unicode_data.c": "92625182bf70509b7530484a67f1c688ffadea43bca0f52e8c1a08c84677bf79",
+    "src/unicode_data.h": "e0a086d149d1d945cad59b718e26d29aa38fd29a92fd417801833487a9ee0efa",
+    "tests/test_unicode_lookup.c": "09f54c4e087390191d16907253a4664942cd4c2be215acd087ad4b941c7f5ed7",
+    "tests/test_text_buffer_alloc.c": "e92d212bda79bdabb0d16bcc4af39d5c66d6623e9a583d64bc05c77fec10b18c",
+    "src/text_buffer.c": "d49fe02f5b010ba0d7a4587b5bd5ce7c29a6a927b94647828867f6a156f57430",
+    "src/grapheme.c": "75bb15d84edd0c0ed25551515bbc0ae766565322ce357bd7bff5584ee509ce44",
+    "src/word.c": "a30b7b989e5c379f6c99b2be2efa419f04a5cfdaa032b50fc8545edca02fb5d0",
+    "src/utf8.c": "5817dec51c1bdffd032fad4acc3a14d24dfee89413b5e0506e55ed0129f3091d",
+    "tests/test_uia.c": "19f3bfae61fddd3ef8c798a2a9314f7ce20c428dbe92136e350110f1369e7d34",
+    "tests/uia_client.c": "190bf7839fe5ea2e97771207d1d4668b747ad03039b1dfa98ffa8837d04628b2"
+  },
+  "immutable_inputs_verified": {
+    "out/uia-structure-v3/build/Debug/nexaui_uia_tests.exe": "8d6a4ec5625bf802db09b6961edbfd1ac40a1c556073bb9c7d38d4ab682e5467",
+    "out/uia-structure-v3/build/Debug/nexaui_uia_client.exe": "b5a1768e6a430a9259a165c8493f25dbcf624a30f2b23007f44ea2c96a964940",
+    "out/uia-structure-v3/build/Debug/nexaui.dll": "5b50f94fdee5a1edd187dc3c5ea888fe15589cdcf59fe4fd14c983514a474c9c",
+    "out/uia-structure-v3/controller/build/Debug/controller.exe": "42263fc747dc649649c7960026e10b9ad71f9b5eab5d529235e3b139f82dcffa",
+    "out/uia-structure-v3/decoder/build/Debug/decode.exe": "34ef95c7922424ffd4e66efeb66d45c1c2c5d4149007c5b31704219e693f5c15",
+    "out/uia-structure-v3/run-case.py": "30d6e49a1a0d92bfdaaa125e3dbf89dd2ba876c0192e924aba8463bca639ae39"
+  },
+  "helper_source_sha256": "342e7ee5fa18cbd15e51167a1db4270f8cbb2f7df1f7d6e337eedef830909a50",
+  "build": [
+    {
+      "name": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "D:\\NexaUI\\out\\uia-interference-v4\\helper",
+        "-B",
+        "D:\\NexaUI\\out\\uia-interference-v4\\helper\\build",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-T",
+        "v143,version=14.38.33130",
+        "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+        "-DCMAKE_C_FLAGS_DEBUG=/Zi /Od /Ob0 /fsanitize=address"
+      ],
+      "exit": 0,
+      "seconds": 4.39100000000326
+    },
+    {
+      "name": "build",
+      "command": [
+        "cmake",
+        "--build",
+        "D:\\NexaUI\\out\\uia-interference-v4\\helper\\build",
+        "--config",
+        "Debug",
+        "--parallel",
+        "2"
+      ],
+      "exit": 0,
+      "seconds": 2.7030000000377186
+    }
+  ],
+  "first_plan": {
+    "scope": "Exactly two controlled auxiliary-window native cases; full frozen original-Sleep STA host/client/DLL from v3, original selected3000ms/native checks",
+    "cases": [
+      {
+        "label": "01-immediate",
+        "delay_ms": 0
+      },
+      {
+        "label": "02-delay4000",
+        "delay_ms": 4000
+      }
+    ],
+    "helper": "Owned hidden fully initialized window; show SW_SHOWNOACTIVATE at existing selection-begin marker, destroy6500ms later; one bounded delay of0/4000ms only on actual own WM_GETOBJECT, then DefWindowProc. No direct WM_GETOBJECT send, no hooks/focus/OS changes",
+    "traces": "Existing guarded private UIACore controller, own host/client only,8MiB/30s; compare actual temporal coverage, not header0 alone",
+    "provenance": "Record helper PID/birth/HWND and verify owner; record controller PIDs/birth and actual host module after own client-ready marker",
+    "stop_rule": "Run each predefined case once; preserve all native/setup failures. No product/test change or same-campaign retries",
+    "immutable_inputs": {
+      "out/uia-structure-v3/build/Debug/nexaui_uia_tests.exe": "8d6a4ec5625bf802db09b6961edbfd1ac40a1c556073bb9c7d38d4ab682e5467",
+      "out/uia-structure-v3/build/Debug/nexaui_uia_client.exe": "b5a1768e6a430a9259a165c8493f25dbcf624a30f2b23007f44ea2c96a964940",
+      "out/uia-structure-v3/build/Debug/nexaui.dll": "5b50f94fdee5a1edd187dc3c5ea888fe15589cdcf59fe4fd14c983514a474c9c",
+      "out/uia-structure-v3/controller/build/Debug/controller.exe": "42263fc747dc649649c7960026e10b9ad71f9b5eab5d529235e3b139f82dcffa",
+      "out/uia-structure-v3/decoder/build/Debug/decode.exe": "34ef95c7922424ffd4e66efeb66d45c1c2c5d4149007c5b31704219e693f5c15",
+      "out/uia-structure-v3/run-case.py": "30d6e49a1a0d92bfdaaa125e3dbf89dd2ba876c0192e924aba8463bca639ae39"
+    },
+    "helper_source_sha256": "342e7ee5fa18cbd15e51167a1db4270f8cbb2f7df1f7d6e337eedef830909a50"
+  },
+  "later_distinguishing_plan": {
+    "scope": "Exactly two distinguishing later-trigger cases; same unchanged frozen full native host/client/helper, first actual frame2 selection-group Raise trigger",
+    "cases": [
+      {
+        "label": "03-immediate-late",
+        "delay_ms": 0
+      },
+      {
+        "label": "04-delay4000-late",
+        "delay_ms": 4000
+      }
+    ],
+    "helper": "Owned hidden fully initialized window; show SW_SHOWNOACTIVATE at existing selection-begin marker, destroy6500ms later; one bounded delay of0/4000ms only on actual own WM_GETOBJECT, then DefWindowProc. No direct WM_GETOBJECT send, no hooks/focus/OS changes",
+    "traces": "Existing guarded private UIACore controller, own host/client only,8MiB/30s; compare actual temporal coverage, not header0 alone",
+    "provenance": "Record helper PID/birth/HWND and verify owner; record controller PIDs/birth and actual host module after own client-ready marker",
+    "stop_rule": "These two cases once, retain any failure, no further timing adjustment in this campaign",
+    "immutable_inputs": {
+      "out/uia-structure-v3/build/Debug/nexaui_uia_tests.exe": "8d6a4ec5625bf802db09b6961edbfd1ac40a1c556073bb9c7d38d4ab682e5467",
+      "out/uia-structure-v3/build/Debug/nexaui_uia_client.exe": "b5a1768e6a430a9259a165c8493f25dbcf624a30f2b23007f44ea2c96a964940",
+      "out/uia-structure-v3/build/Debug/nexaui.dll": "5b50f94fdee5a1edd187dc3c5ea888fe15589cdcf59fe4fd14c983514a474c9c",
+      "out/uia-structure-v3/controller/build/Debug/controller.exe": "42263fc747dc649649c7960026e10b9ad71f9b5eab5d529235e3b139f82dcffa",
+      "out/uia-structure-v3/decoder/build/Debug/decode.exe": "34ef95c7922424ffd4e66efeb66d45c1c2c5d4149007c5b31704219e693f5c15",
+      "out/uia-structure-v3/run-case.py": "30d6e49a1a0d92bfdaaa125e3dbf89dd2ba876c0192e924aba8463bca639ae39"
+    },
+    "helper_source_sha256": "342e7ee5fa18cbd15e51167a1db4270f8cbb2f7df1f7d6e337eedef830909a50",
+    "reason": "Initial injection ended3406.5848ms before selected Raise in delayed case; no overlap means no negative causal conclusion",
+    "trigger": "Existing UIADIAG raise-begin, id50/event20013/frame2, polled without native pause; assert actual QPC overlap before conclusion"
+  },
+  "cases": {
+    "01-immediate": {
+      "native": {
+        "case": {
+          "label": "01-immediate",
+          "delay_ms": 0
+        },
+        "scope": "Exactly two controlled auxiliary-window native cases; full frozen original-Sleep STA host/client/DLL from v3, original selected3000ms/native checks",
+        "host_command": [
+          "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe",
+          "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_client.exe"
+        ],
+        "helper_command": [
+          "D:\\NexaUI\\out\\uia-interference-v4\\helper\\build\\Debug\\helper.exe",
+          "0"
+        ],
+        "program_sha256": {
+          "out/uia-interference-v4/helper/build/Debug/helper.exe": "7382d65f5f78ce722284a19e118a84d34ac92fe748b30f91d0efa2853fc738f7",
+          "out/uia-structure-v3/build/Debug/nexaui_uia_tests.exe": "8d6a4ec5625bf802db09b6961edbfd1ac40a1c556073bb9c7d38d4ab682e5467",
+          "out/uia-structure-v3/build/Debug/nexaui_uia_client.exe": "b5a1768e6a430a9259a165c8493f25dbcf624a30f2b23007f44ea2c96a964940"
+        },
+        "controllers": [
+          {
+            "role": "host",
+            "pid": 11272,
+            "image": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe",
+            "command": [
+              "D:\\NexaUI\\out\\uia-structure-v3\\controller\\build\\Debug\\controller.exe",
+              "11272",
+              "134370447602703471",
+              "D:\\NexaUI\\out\\uia-interference-v4\\01-immediate\\host.etl",
+              "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 11272,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "controller_pid": 14244,
+            "controller_birth": 134370447605412679,
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":173,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          },
+          {
+            "role": "client",
+            "pid": 22896,
+            "image": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_client.exe",
+            "command": [
+              "D:\\NexaUI\\out\\uia-structure-v3\\controller\\build\\Debug\\controller.exe",
+              "22896",
+              "134370447603971547",
+              "D:\\NexaUI\\out\\uia-interference-v4\\01-immediate\\client.etl",
+              "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_client.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 22896,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "controller_pid": 6212,
+            "controller_birth": 134370447605877799,
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":116,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          }
+        ],
+        "helper_pid": 15512,
+        "helper_birth": 134370447601827744,
+        "helper_ready": {
+          "event": "ready",
+          "qpc": 5210089129854,
+          "frequency": 10000000,
+          "pid": 15512,
+          "birth": 134370447601827744,
+          "hwnd": 12061876,
+          "owner_pid": 15512,
+          "delay_ms": 0
+        },
+        "helper_window_owner_verified": {
+          "pid": 15512,
+          "tid": 32288
+        },
+        "host_pid": 11272,
+        "host_birth": 134370447602703471,
+        "client_pid": 22896,
+        "client_birth": 134370447603971547,
+        "client_ready_marker": "UIADIAG client-ready qpc=5210091573575 frequency=10000000 pid=22896",
+        "loaded_sdk_module": {
+          "path": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui.dll",
+          "sha256": "5b50f94fdee5a1edd187dc3c5ea888fe15589cdcf59fe4fd14c983514a474c9c"
+        },
+        "trigger": {
+          "line": "UIADIAG selection-begin qpc=5210133756853 tick=521000593",
+          "observation_seconds": 4.10899999999674
+        },
+        "helper_commands": [
+          {
+            "command": "s",
+            "monotonic_seconds": 4.577999999979511,
+            "written": true
+          },
+          {
+            "command": "d",
+            "monotonic_seconds": 11.077999999979511,
+            "written": true
+          }
+        ],
+        "helper_exit": 0,
+        "host_exit": 0,
+        "seconds": 57.21899999998277,
+        "selection_failure": false,
+        "structure_failure": false,
+        "decode_summaries": {
+          "host": {
+            "count": 39406,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "client": {
+            "count": 26408,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          }
+        }
+      },
+      "helper_ready": {
+        "event": "ready",
+        "qpc": 5210089129854,
+        "frequency": 10000000,
+        "pid": 15512,
+        "birth": 134370447601827744,
+        "hwnd": 12061876,
+        "owner_pid": 15512,
+        "delay_ms": 0
+      },
+      "helper_rows": [
+        {
+          "event": "ready",
+          "qpc": 5210089129854,
+          "frequency": 10000000,
+          "pid": 15512,
+          "birth": 134370447601827744,
+          "hwnd": 12061876,
+          "owner_pid": 15512,
+          "delay_ms": 0
+        },
+        {
+          "event": "show-begin",
+          "qpc": 5210134066055,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 0
+        },
+        {
+          "event": "show-end",
+          "qpc": 5210134107348,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 0
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134108352,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 1
+        },
+        {
+          "event": "controlled-delay-begin",
+          "qpc": 5210134108856,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 1
+        },
+        {
+          "event": "controlled-delay-end",
+          "qpc": 5210134109304,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 1
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134111346,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 1
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134380541,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 2
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134381093,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 2
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134381682,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 3
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134381937,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 3
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134496378,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 4
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134496897,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 4
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134499498,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 5
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134499959,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 5
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134500367,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 6
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134500568,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 6
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134542379,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 7
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134542870,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 7
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134543866,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 8
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134544138,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 8
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134546560,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 9
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134546864,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 9
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134547191,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 10
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134547418,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 10
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134568943,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 11
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134569468,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 11
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134570176,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 12
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134570439,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 12
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134579502,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 13
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134580311,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 13
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134584515,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 14
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134585088,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 14
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5210134585607,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 15
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5210134585886,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 15
+        },
+        {
+          "event": "destroy-begin",
+          "qpc": 5210198819045,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 15
+        },
+        {
+          "event": "destroyed",
+          "qpc": 5210198829749,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 15
+        },
+        {
+          "event": "terminal",
+          "qpc": 5210198840787,
+          "pid": 15512,
+          "tid": 32288,
+          "hwnd": 12061876,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 15
+        }
+      ],
+      "first_selection": {
+        "check": {
+          "marker": "waits",
+          "qpc": 5210212348033,
+          "tick": "521008453",
+          "elapsed": "688",
+          "selected": "1",
+          "invalidated": "1",
+          "old_selected": "0",
+          "selected_now": "1",
+          "old_invalidated": "0",
+          "invalidated_now": "1"
+        },
+        "selected_raise_begin": {
+          "marker": "raise-begin",
+          "qpc": 5210205298323,
+          "tick": "521007750",
+          "tid": "33004",
+          "id": "52",
+          "inc": "11",
+          "event": "20012",
+          "frame": "2"
+        },
+        "selected_raise_end": {
+          "marker": "raise-end",
+          "qpc": 5210205334825,
+          "tick": "521007750",
+          "tid": "33004",
+          "id": "52",
+          "event": "20012",
+          "hr": "00000000"
+        },
+        "internal_raise_records": [
+          {
+            "pid": 11272,
+            "qpc": 5210205298477,
+            "event_id": 119,
+            "metadata_status": 0,
+            "event_name": "",
+            "tid": 33004,
+            "opcode": 1,
+            "version": 0,
+            "activity_hex": "00000000000000000000000000000000",
+            "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+            "properties": []
+          },
+          {
+            "pid": 11272,
+            "qpc": 5210205334762,
+            "event_id": 120,
+            "metadata_status": 0,
+            "event_name": "",
+            "tid": 33004,
+            "opcode": 2,
+            "version": 0,
+            "activity_hex": "00000000000000000000000000000000",
+            "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+            "properties": []
+          }
+        ],
+        "callbacks": [
+          {
+            "marker": "callback",
+            "qpc": 5210211914338,
+            "tick": "521008421",
+            "tid": "23984",
+            "event": "20012"
+          }
+        ],
+        "raise_to_callback_ms": 661.6015,
+        "actual_helper_delay_ms": 0.0448,
+        "helper_delay_end_minus_selected_raise_ms": -7118.9019,
+        "overlap_helper_delay_with_raise_to_wait_ms": 0.0
+      },
+      "traces": {
+        "host": {
+          "summary": {
+            "count": 39406,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5210092544957,
+          "last_qpc": 5210392335194,
+          "etl_bytes": 5668864,
+          "decoded_sha256": "de3d9bd488cee6c590f8a67d6daaa172608ea34b65bf998e29b420e7b997933c"
+        },
+        "client": {
+          "summary": {
+            "count": 26408,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5210093073249,
+          "last_qpc": 5210392493989,
+          "etl_bytes": 3801088,
+          "decoded_sha256": "b245af10a9e1b0ad30f3bda2cb11461f1cc14f83423fdfbe5fbedc2ee94c5286"
+        }
+      },
+      "owned_hwnd_client_event_starts_stops": 8,
+      "owned_helper_target_requests": 22,
+      "longest_owned_hwnd_event_pair": {
+        "begin": {
+          "pid": 22896,
+          "qpc": 5210134097916,
+          "event_id": 513,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 26808,
+          "opcode": 1,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "HandleWinEvent",
+          "properties": [
+            {
+              "name": "Method",
+              "type": 1,
+              "error": 0,
+              "bytes": 110,
+              "method": "ClientEventManager::OpenShowWinEventCallbackThreadProc",
+              "owned_marker": false
+            },
+            {
+              "name": "HWND",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "b40cb800"
+            },
+            {
+              "name": "WindowClassName",
+              "type": 1,
+              "error": 0,
+              "bytes": 76,
+              "owned_marker": false
+            },
+            {
+              "name": "EventId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "02800000"
+            },
+            {
+              "name": "ObjectId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "ChildId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            }
+          ]
+        },
+        "end": {
+          "pid": 22896,
+          "qpc": 5210134637685,
+          "event_id": 514,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 26808,
+          "opcode": 2,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "HandleWinEvent",
+          "properties": [
+            {
+              "name": "Method",
+              "type": 1,
+              "error": 0,
+              "bytes": 110,
+              "method": "ClientEventManager::OpenShowWinEventCallbackThreadProc",
+              "owned_marker": false
+            },
+            {
+              "name": "HWND",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "b40cb800"
+            },
+            {
+              "name": "WindowClassName",
+              "type": 1,
+              "error": 0,
+              "bytes": 76,
+              "owned_marker": false
+            },
+            {
+              "name": "EventId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "02800000"
+            },
+            {
+              "name": "ObjectId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "ChildId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            }
+          ]
+        },
+        "ms": 53.9769
+      },
+      "owned_hwnd_event_pairs_overlapping_selected_callback": [],
+      "unmatched_owned_hwnd_event_starts": []
+    },
+    "02-delay4000": {
+      "native": {
+        "case": {
+          "label": "02-delay4000",
+          "delay_ms": 4000
+        },
+        "scope": "Exactly two controlled auxiliary-window native cases; full frozen original-Sleep STA host/client/DLL from v3, original selected3000ms/native checks",
+        "host_command": [
+          "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe",
+          "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_client.exe"
+        ],
+        "helper_command": [
+          "D:\\NexaUI\\out\\uia-interference-v4\\helper\\build\\Debug\\helper.exe",
+          "4000"
+        ],
+        "program_sha256": {
+          "out/uia-interference-v4/helper/build/Debug/helper.exe": "7382d65f5f78ce722284a19e118a84d34ac92fe748b30f91d0efa2853fc738f7",
+          "out/uia-structure-v3/build/Debug/nexaui_uia_tests.exe": "8d6a4ec5625bf802db09b6961edbfd1ac40a1c556073bb9c7d38d4ab682e5467",
+          "out/uia-structure-v3/build/Debug/nexaui_uia_client.exe": "b5a1768e6a430a9259a165c8493f25dbcf624a30f2b23007f44ea2c96a964940"
+        },
+        "controllers": [
+          {
+            "role": "host",
+            "pid": 33588,
+            "image": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe",
+            "command": [
+              "D:\\NexaUI\\out\\uia-structure-v3\\controller\\build\\Debug\\controller.exe",
+              "33588",
+              "134370448848932017",
+              "D:\\NexaUI\\out\\uia-interference-v4\\02-delay4000\\host.etl",
+              "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 33588,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "controller_pid": 36184,
+            "controller_birth": 134370448852184699,
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":163,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          },
+          {
+            "role": "client",
+            "pid": 2272,
+            "image": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_client.exe",
+            "command": [
+              "D:\\NexaUI\\out\\uia-structure-v3\\controller\\build\\Debug\\controller.exe",
+              "2272",
+              "134370448850617312",
+              "D:\\NexaUI\\out\\uia-interference-v4\\02-delay4000\\client.etl",
+              "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_client.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 2272,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "controller_pid": 19180,
+            "controller_birth": 134370448852706372,
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":113,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          }
+        ],
+        "helper_pid": 25352,
+        "helper_birth": 134370448847723154,
+        "helper_ready": {
+          "event": "ready",
+          "qpc": 5211335327658,
+          "frequency": 10000000,
+          "pid": 25352,
+          "birth": 134370448847723154,
+          "hwnd": 27396906,
+          "owner_pid": 25352,
+          "delay_ms": 4000
+        },
+        "helper_window_owner_verified": {
+          "pid": 25352,
+          "tid": 5912
+        },
+        "host_pid": 33588,
+        "host_birth": 134370448848932017,
+        "client_pid": 2272,
+        "client_birth": 134370448850617312,
+        "client_ready_marker": "UIADIAG client-ready qpc=5211338362124 frequency=10000000 pid=2272",
+        "loaded_sdk_module": {
+          "path": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui.dll",
+          "sha256": "5b50f94fdee5a1edd187dc3c5ea888fe15589cdcf59fe4fd14c983514a474c9c"
+        },
+        "trigger": {
+          "line": "UIADIAG selection-begin qpc=5211381928309 tick=521125421",
+          "observation_seconds": 4.26500000001397
+        },
+        "helper_commands": [
+          {
+            "command": "s",
+            "monotonic_seconds": 4.811999999976251,
+            "written": true
+          },
+          {
+            "command": "d",
+            "monotonic_seconds": 11.311999999976251,
+            "written": true
+          }
+        ],
+        "helper_exit": 0,
+        "host_exit": 0,
+        "seconds": 62.32799999997951,
+        "selection_failure": false,
+        "structure_failure": false,
+        "decode_summaries": {
+          "host": {
+            "count": 37153,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "client": {
+            "count": 25792,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          }
+        }
+      },
+      "helper_ready": {
+        "event": "ready",
+        "qpc": 5211335327658,
+        "frequency": 10000000,
+        "pid": 25352,
+        "birth": 134370448847723154,
+        "hwnd": 27396906,
+        "owner_pid": 25352,
+        "delay_ms": 4000
+      },
+      "helper_rows": [
+        {
+          "event": "ready",
+          "qpc": 5211335327658,
+          "frequency": 10000000,
+          "pid": 25352,
+          "birth": 134370448847723154,
+          "hwnd": 27396906,
+          "owner_pid": 25352,
+          "delay_ms": 4000
+        },
+        {
+          "event": "show-begin",
+          "qpc": 5211382537031,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 0
+        },
+        {
+          "event": "show-end",
+          "qpc": 5211382609622,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 0
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211382682927,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 1
+        },
+        {
+          "event": "controlled-delay-begin",
+          "qpc": 5211382684548,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 1
+        },
+        {
+          "event": "controlled-delay-end",
+          "qpc": 5211422715375,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 1
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211422719743,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 1
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423182208,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 2
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423182985,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 2
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423183696,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 3
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423184047,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 3
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423460771,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 4
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423462583,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 4
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423467735,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 5
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423468357,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 5
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423470283,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 6
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423470875,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 6
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423535836,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 7
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423536699,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 7
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423538259,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 8
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423538782,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 8
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423542626,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 9
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423543094,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 9
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423543592,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 10
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423543869,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 10
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423577153,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 11
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423578066,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 11
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423578806,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 12
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423579222,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 12
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423592422,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 13
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423593126,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 13
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423597252,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 14
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423597866,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 14
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5211423598442,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 15
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5211423598798,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 15
+        },
+        {
+          "event": "destroy-begin",
+          "qpc": 5211447585763,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 15
+        },
+        {
+          "event": "destroyed",
+          "qpc": 5211447601008,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 15
+        },
+        {
+          "event": "terminal",
+          "qpc": 5211447612443,
+          "pid": 25352,
+          "tid": 5912,
+          "hwnd": 27396906,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 15
+        }
+      ],
+      "first_selection": {
+        "check": {
+          "marker": "waits",
+          "qpc": 5211463802840,
+          "tick": "521133609",
+          "elapsed": "703",
+          "selected": "1",
+          "invalidated": "1",
+          "old_selected": "0",
+          "selected_now": "1",
+          "old_invalidated": "0",
+          "invalidated_now": "1"
+        },
+        "selected_raise_begin": {
+          "marker": "raise-begin",
+          "qpc": 5211456781223,
+          "tick": "521132906",
+          "tid": "16196",
+          "id": "52",
+          "inc": "11",
+          "event": "20012",
+          "frame": "2"
+        },
+        "selected_raise_end": {
+          "marker": "raise-end",
+          "qpc": 5211456832224,
+          "tick": "521132906",
+          "tid": "16196",
+          "id": "52",
+          "event": "20012",
+          "hr": "00000000"
+        },
+        "internal_raise_records": [
+          {
+            "pid": 33588,
+            "qpc": 5211456781477,
+            "event_id": 119,
+            "metadata_status": 0,
+            "event_name": "",
+            "tid": 16196,
+            "opcode": 1,
+            "version": 0,
+            "activity_hex": "00000000000000000000000000000000",
+            "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+            "properties": []
+          },
+          {
+            "pid": 33588,
+            "qpc": 5211456832157,
+            "event_id": 120,
+            "metadata_status": 0,
+            "event_name": "",
+            "tid": 16196,
+            "opcode": 2,
+            "version": 0,
+            "activity_hex": "00000000000000000000000000000000",
+            "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+            "properties": []
+          }
+        ],
+        "callbacks": [
+          {
+            "marker": "callback",
+            "qpc": 5211463365701,
+            "tick": "521133562",
+            "tid": "32976",
+            "event": "20012"
+          }
+        ],
+        "raise_to_callback_ms": 658.4478,
+        "actual_helper_delay_ms": 4003.0827,
+        "helper_delay_end_minus_selected_raise_ms": -3406.5848,
+        "overlap_helper_delay_with_raise_to_wait_ms": 0.0
+      },
+      "traces": {
+        "host": {
+          "summary": {
+            "count": 37153,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5211339380036,
+          "last_qpc": 5211639414810,
+          "etl_bytes": 5341184,
+          "decoded_sha256": "37692b5fa895fcbbe90d0f12f3b69cf48e657f7909c9f755a53efe7196faa938"
+        },
+        "client": {
+          "summary": {
+            "count": 25792,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5211339848962,
+          "last_qpc": 5211639578022,
+          "etl_bytes": 3702784,
+          "decoded_sha256": "ea5ba921942262eb22e65ea49b4b130f356a108863e30e6a4533dcc13d207979"
+        }
+      },
+      "owned_hwnd_client_event_starts_stops": 8,
+      "owned_helper_target_requests": 22,
+      "longest_owned_hwnd_event_pair": {
+        "begin": {
+          "pid": 2272,
+          "qpc": 5211382676993,
+          "event_id": 513,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 11736,
+          "opcode": 1,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "HandleWinEvent",
+          "properties": [
+            {
+              "name": "Method",
+              "type": 1,
+              "error": 0,
+              "bytes": 110,
+              "method": "ClientEventManager::OpenShowWinEventCallbackThreadProc",
+              "owned_marker": false
+            },
+            {
+              "name": "HWND",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "2a0ba201"
+            },
+            {
+              "name": "WindowClassName",
+              "type": 1,
+              "error": 0,
+              "bytes": 76,
+              "owned_marker": false
+            },
+            {
+              "name": "EventId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "02800000"
+            },
+            {
+              "name": "ObjectId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "ChildId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            }
+          ]
+        },
+        "end": {
+          "pid": 2272,
+          "qpc": 5211423680955,
+          "event_id": 514,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 11736,
+          "opcode": 2,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "HandleWinEvent",
+          "properties": [
+            {
+              "name": "Method",
+              "type": 1,
+              "error": 0,
+              "bytes": 110,
+              "method": "ClientEventManager::OpenShowWinEventCallbackThreadProc",
+              "owned_marker": false
+            },
+            {
+              "name": "HWND",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "2a0ba201"
+            },
+            {
+              "name": "WindowClassName",
+              "type": 1,
+              "error": 0,
+              "bytes": 76,
+              "owned_marker": false
+            },
+            {
+              "name": "EventId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "02800000"
+            },
+            {
+              "name": "ObjectId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "ChildId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            }
+          ]
+        },
+        "ms": 4100.3962
+      },
+      "owned_hwnd_event_pairs_overlapping_selected_callback": [],
+      "unmatched_owned_hwnd_event_starts": []
+    },
+    "03-immediate-late": {
+      "native": {
+        "case": {
+          "label": "03-immediate-late",
+          "delay_ms": 0
+        },
+        "scope": "Exactly two distinguishing later-trigger cases; same unchanged frozen full native host/client/helper, first actual frame2 selection-group Raise trigger",
+        "host_command": [
+          "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe",
+          "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_client.exe"
+        ],
+        "helper_command": [
+          "D:\\NexaUI\\out\\uia-interference-v4\\helper\\build\\Debug\\helper.exe",
+          "0"
+        ],
+        "program_sha256": {
+          "out/uia-interference-v4/helper/build/Debug/helper.exe": "7382d65f5f78ce722284a19e118a84d34ac92fe748b30f91d0efa2853fc738f7",
+          "out/uia-structure-v3/build/Debug/nexaui_uia_tests.exe": "8d6a4ec5625bf802db09b6961edbfd1ac40a1c556073bb9c7d38d4ab682e5467",
+          "out/uia-structure-v3/build/Debug/nexaui_uia_client.exe": "b5a1768e6a430a9259a165c8493f25dbcf624a30f2b23007f44ea2c96a964940"
+        },
+        "controllers": [
+          {
+            "role": "host",
+            "pid": 37568,
+            "image": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe",
+            "command": [
+              "D:\\NexaUI\\out\\uia-structure-v3\\controller\\build\\Debug\\controller.exe",
+              "37568",
+              "134370451676406409",
+              "D:\\NexaUI\\out\\uia-interference-v4\\03-immediate-late\\host.etl",
+              "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 37568,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "controller_pid": 27800,
+            "controller_birth": 134370451679006013,
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":197,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          },
+          {
+            "role": "client",
+            "pid": 35140,
+            "image": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_client.exe",
+            "command": [
+              "D:\\NexaUI\\out\\uia-structure-v3\\controller\\build\\Debug\\controller.exe",
+              "35140",
+              "134370451677707485",
+              "D:\\NexaUI\\out\\uia-interference-v4\\03-immediate-late\\client.etl",
+              "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_client.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 35140,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "controller_pid": 37680,
+            "controller_birth": 134370451679433680,
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":117,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          }
+        ],
+        "helper_pid": 28524,
+        "helper_birth": 134370451675532234,
+        "helper_ready": {
+          "event": "ready",
+          "qpc": 5214162833881,
+          "frequency": 10000000,
+          "pid": 28524,
+          "birth": 134370451675532234,
+          "hwnd": 3017760,
+          "owner_pid": 28524,
+          "delay_ms": 0
+        },
+        "helper_window_owner_verified": {
+          "pid": 28524,
+          "tid": 36992
+        },
+        "host_pid": 37568,
+        "host_birth": 134370451676406409,
+        "client_pid": 35140,
+        "client_birth": 134370451677707485,
+        "client_ready_marker": "UIADIAG client-ready qpc=5214165281132 frequency=10000000 pid=35140",
+        "loaded_sdk_module": {
+          "path": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui.dll",
+          "sha256": "5b50f94fdee5a1edd187dc3c5ea888fe15589cdcf59fe4fd14c983514a474c9c"
+        },
+        "trigger": {
+          "line": "UIADIAG raise-begin qpc=5214268054726 tick=521414031 tid=30112 id=50 inc=9 event=20013 frame=2",
+          "observation_seconds": 10.186999999976251
+        },
+        "helper_commands": [
+          {
+            "command": "s",
+            "monotonic_seconds": 10.60899999999674,
+            "written": true
+          },
+          {
+            "command": "d",
+            "monotonic_seconds": 17.125,
+            "written": true
+          }
+        ],
+        "helper_exit": 0,
+        "host_exit": 0,
+        "seconds": 55.64100000000326,
+        "selection_failure": false,
+        "structure_failure": false,
+        "decode_summaries": {
+          "host": {
+            "count": 44467,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "client": {
+            "count": 27031,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          }
+        }
+      },
+      "helper_ready": {
+        "event": "ready",
+        "qpc": 5214162833881,
+        "frequency": 10000000,
+        "pid": 28524,
+        "birth": 134370451675532234,
+        "hwnd": 3017760,
+        "owner_pid": 28524,
+        "delay_ms": 0
+      },
+      "helper_rows": [
+        {
+          "event": "ready",
+          "qpc": 5214162833881,
+          "frequency": 10000000,
+          "pid": 28524,
+          "birth": 134370451675532234,
+          "hwnd": 3017760,
+          "owner_pid": 28524,
+          "delay_ms": 0
+        },
+        {
+          "event": "show-begin",
+          "qpc": 5214268229269,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 0
+        },
+        {
+          "event": "show-end",
+          "qpc": 5214268270905,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 0
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270064655,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 1
+        },
+        {
+          "event": "controlled-delay-begin",
+          "qpc": 5214270065699,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 1
+        },
+        {
+          "event": "controlled-delay-end",
+          "qpc": 5214270066065,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 1
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270068065,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 1
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270309353,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 2
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270309860,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 2
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270310270,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 3
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270310455,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 3
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270442058,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 4
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270442648,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 4
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270445423,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 5
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270445881,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 5
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270446278,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 6
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270446473,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 6
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270486676,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 7
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270487108,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 7
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270488173,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 8
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270488576,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 8
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270491188,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 9
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270491497,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 9
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270491861,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 10
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270492074,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 10
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270508825,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 11
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270509129,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 11
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270509487,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 12
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270509695,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 12
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270515679,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 13
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270516470,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 13
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270518891,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 14
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270519290,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 14
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5214270519597,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 15
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5214270519773,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 15
+        },
+        {
+          "event": "destroy-begin",
+          "qpc": 5214333362097,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 15
+        },
+        {
+          "event": "destroyed",
+          "qpc": 5214333371195,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 15
+        },
+        {
+          "event": "terminal",
+          "qpc": 5214333386909,
+          "pid": 28524,
+          "tid": 36992,
+          "hwnd": 3017760,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 0,
+          "object_calls": 15
+        }
+      ],
+      "first_selection": {
+        "check": {
+          "marker": "waits",
+          "qpc": 5214274205043,
+          "tick": "521414640",
+          "elapsed": "594",
+          "selected": "1",
+          "invalidated": "1",
+          "old_selected": "0",
+          "selected_now": "1",
+          "old_invalidated": "0",
+          "invalidated_now": "1"
+        },
+        "selected_raise_begin": {
+          "marker": "raise-begin",
+          "qpc": 5214268144593,
+          "tick": "521414031",
+          "tid": "30112",
+          "id": "52",
+          "inc": "11",
+          "event": "20012",
+          "frame": "2"
+        },
+        "selected_raise_end": {
+          "marker": "raise-end",
+          "qpc": 5214268183154,
+          "tick": "521414046",
+          "tid": "30112",
+          "id": "52",
+          "event": "20012",
+          "hr": "00000000"
+        },
+        "internal_raise_records": [
+          {
+            "pid": 37568,
+            "qpc": 5214268144751,
+            "event_id": 119,
+            "metadata_status": 0,
+            "event_name": "",
+            "tid": 30112,
+            "opcode": 1,
+            "version": 0,
+            "activity_hex": "00000000000000000000000000000000",
+            "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+            "properties": []
+          },
+          {
+            "pid": 37568,
+            "qpc": 5214268183089,
+            "event_id": 120,
+            "metadata_status": 0,
+            "event_name": "",
+            "tid": 30112,
+            "opcode": 2,
+            "version": 0,
+            "activity_hex": "00000000000000000000000000000000",
+            "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+            "properties": []
+          }
+        ],
+        "callbacks": [
+          {
+            "marker": "callback",
+            "qpc": 5214273735940,
+            "tick": "521414593",
+            "tid": "29280",
+            "event": "20012"
+          }
+        ],
+        "raise_to_callback_ms": 559.1347,
+        "actual_helper_delay_ms": 0.0366,
+        "helper_delay_end_minus_selected_raise_ms": 192.1472,
+        "overlap_helper_delay_with_raise_to_wait_ms": 0.0366
+      },
+      "traces": {
+        "host": {
+          "summary": {
+            "count": 44467,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5214166153745,
+          "last_qpc": 5214465815507,
+          "etl_bytes": 6455296,
+          "decoded_sha256": "0806dc14b918795cc589c2f2b03027ccbae61c2512b3df987bf6f10a17f21aff"
+        },
+        "client": {
+          "summary": {
+            "count": 27031,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5214166785243,
+          "last_qpc": 5214466413428,
+          "etl_bytes": 3833856,
+          "decoded_sha256": "40fa108c6b0230ed7134a182ae3ae4d0e5e37e853e507354f47936aeb965af28"
+        }
+      },
+      "owned_hwnd_client_event_starts_stops": 8,
+      "owned_helper_target_requests": 22,
+      "longest_owned_hwnd_event_pair": {
+        "begin": {
+          "pid": 35140,
+          "qpc": 5214270060671,
+          "event_id": 513,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 20556,
+          "opcode": 1,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "HandleWinEvent",
+          "properties": [
+            {
+              "name": "Method",
+              "type": 1,
+              "error": 0,
+              "bytes": 110,
+              "method": "ClientEventManager::OpenShowWinEventCallbackThreadProc",
+              "owned_marker": false
+            },
+            {
+              "name": "HWND",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "200c2e00"
+            },
+            {
+              "name": "WindowClassName",
+              "type": 1,
+              "error": 0,
+              "bytes": 76,
+              "owned_marker": false
+            },
+            {
+              "name": "EventId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "02800000"
+            },
+            {
+              "name": "ObjectId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "ChildId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            }
+          ]
+        },
+        "end": {
+          "pid": 35140,
+          "qpc": 5214270576005,
+          "event_id": 514,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 20556,
+          "opcode": 2,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "HandleWinEvent",
+          "properties": [
+            {
+              "name": "Method",
+              "type": 1,
+              "error": 0,
+              "bytes": 110,
+              "method": "ClientEventManager::OpenShowWinEventCallbackThreadProc",
+              "owned_marker": false
+            },
+            {
+              "name": "HWND",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "200c2e00"
+            },
+            {
+              "name": "WindowClassName",
+              "type": 1,
+              "error": 0,
+              "bytes": 76,
+              "owned_marker": false
+            },
+            {
+              "name": "EventId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "02800000"
+            },
+            {
+              "name": "ObjectId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "ChildId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            }
+          ]
+        },
+        "ms": 51.5334
+      },
+      "owned_hwnd_event_pairs_overlapping_selected_callback": [],
+      "unmatched_owned_hwnd_event_starts": []
+    },
+    "04-delay4000-late": {
+      "native": {
+        "case": {
+          "label": "04-delay4000-late",
+          "delay_ms": 4000
+        },
+        "scope": "Exactly two distinguishing later-trigger cases; same unchanged frozen full native host/client/helper, first actual frame2 selection-group Raise trigger",
+        "host_command": [
+          "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe",
+          "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_client.exe"
+        ],
+        "helper_command": [
+          "D:\\NexaUI\\out\\uia-interference-v4\\helper\\build\\Debug\\helper.exe",
+          "4000"
+        ],
+        "program_sha256": {
+          "out/uia-interference-v4/helper/build/Debug/helper.exe": "7382d65f5f78ce722284a19e118a84d34ac92fe748b30f91d0efa2853fc738f7",
+          "out/uia-structure-v3/build/Debug/nexaui_uia_tests.exe": "8d6a4ec5625bf802db09b6961edbfd1ac40a1c556073bb9c7d38d4ab682e5467",
+          "out/uia-structure-v3/build/Debug/nexaui_uia_client.exe": "b5a1768e6a430a9259a165c8493f25dbcf624a30f2b23007f44ea2c96a964940"
+        },
+        "controllers": [
+          {
+            "role": "host",
+            "pid": 8468,
+            "image": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe",
+            "command": [
+              "D:\\NexaUI\\out\\uia-structure-v3\\controller\\build\\Debug\\controller.exe",
+              "8468",
+              "134370452464680437",
+              "D:\\NexaUI\\out\\uia-interference-v4\\04-delay4000-late\\host.etl",
+              "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 8468,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "controller_pid": 7432,
+            "controller_birth": 134370452467789411,
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":166,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          },
+          {
+            "role": "client",
+            "pid": 37896,
+            "image": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_client.exe",
+            "command": [
+              "D:\\NexaUI\\out\\uia-structure-v3\\controller\\build\\Debug\\controller.exe",
+              "37896",
+              "134370452466416823",
+              "D:\\NexaUI\\out\\uia-interference-v4\\04-delay4000-late\\client.etl",
+              "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_client.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 37896,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "controller_pid": 23124,
+            "controller_birth": 134370452468255426,
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":113,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          }
+        ],
+        "helper_pid": 24440,
+        "helper_birth": 134370452463767982,
+        "helper_ready": {
+          "event": "ready",
+          "qpc": 5214951137160,
+          "frequency": 10000000,
+          "pid": 24440,
+          "birth": 134370452463767982,
+          "hwnd": 6753280,
+          "owner_pid": 24440,
+          "delay_ms": 4000
+        },
+        "helper_window_owner_verified": {
+          "pid": 24440,
+          "tid": 35460
+        },
+        "host_pid": 8468,
+        "host_birth": 134370452464680437,
+        "client_pid": 37896,
+        "client_birth": 134370452466416823,
+        "client_ready_marker": "UIADIAG client-ready qpc=5214954063594 frequency=10000000 pid=37896",
+        "loaded_sdk_module": {
+          "path": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui.dll",
+          "sha256": "5b50f94fdee5a1edd187dc3c5ea888fe15589cdcf59fe4fd14c983514a474c9c"
+        },
+        "trigger": {
+          "line": "UIADIAG raise-begin qpc=5215068635493 tick=521494093 tid=1640 id=50 inc=9 event=20013 frame=2",
+          "observation_seconds": 11.34299999999348
+        },
+        "helper_commands": [
+          {
+            "command": "s",
+            "monotonic_seconds": 11.84299999999348,
+            "written": true
+          },
+          {
+            "command": "d",
+            "monotonic_seconds": 18.34299999999348,
+            "written": true
+          }
+        ],
+        "helper_exit": 0,
+        "host_exit": 0,
+        "seconds": 56.51500000001397,
+        "selection_failure": false,
+        "structure_failure": false,
+        "decode_summaries": {
+          "host": {
+            "count": 37838,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "client": {
+            "count": 25935,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          }
+        }
+      },
+      "helper_ready": {
+        "event": "ready",
+        "qpc": 5214951137160,
+        "frequency": 10000000,
+        "pid": 24440,
+        "birth": 134370452463767982,
+        "hwnd": 6753280,
+        "owner_pid": 24440,
+        "delay_ms": 4000
+      },
+      "helper_rows": [
+        {
+          "event": "ready",
+          "qpc": 5214951137160,
+          "frequency": 10000000,
+          "pid": 24440,
+          "birth": 134370452463767982,
+          "hwnd": 6753280,
+          "owner_pid": 24440,
+          "delay_ms": 4000
+        },
+        {
+          "event": "show-begin",
+          "qpc": 5215068924547,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 0
+        },
+        {
+          "event": "show-end",
+          "qpc": 5215068966823,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 0
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215071113049,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 1
+        },
+        {
+          "event": "controlled-delay-begin",
+          "qpc": 5215071114071,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 1
+        },
+        {
+          "event": "controlled-delay-end",
+          "qpc": 5215111262462,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 1
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111266344,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 1
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111519757,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 2
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111520289,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 2
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111520725,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 3
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111520922,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 3
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111653305,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 4
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111653882,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 4
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111656067,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 5
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111656552,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 5
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111656951,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 6
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111657150,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 6
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111700049,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 7
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111700602,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 7
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111701479,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 8
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111701909,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 8
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111703377,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 9
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111703722,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 9
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111704088,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 10
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111704301,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 10
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111725868,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 11
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111726318,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 11
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111727577,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 12
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111727885,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 12
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111739134,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 13
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111739781,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -25,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 13
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111743561,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 14
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111744038,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -4,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 14
+        },
+        {
+          "event": "getobject-enter",
+          "qpc": 5215111744517,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 15
+        },
+        {
+          "event": "getobject-exit",
+          "qpc": 5215111744851,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": -12,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 15
+        },
+        {
+          "event": "destroy-begin",
+          "qpc": 5215133746154,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 15
+        },
+        {
+          "event": "destroyed",
+          "qpc": 5215133760742,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 15
+        },
+        {
+          "event": "terminal",
+          "qpc": 5215133778205,
+          "pid": 24440,
+          "tid": 35460,
+          "hwnd": 6753280,
+          "object": 0,
+          "shown": 1,
+          "delay_ms": 4000,
+          "object_calls": 15
+        }
+      ],
+      "first_selection": {
+        "check": {
+          "marker": "waits",
+          "qpc": 5215075720440,
+          "tick": "521494796",
+          "elapsed": "687",
+          "selected": "1",
+          "invalidated": "1",
+          "old_selected": "0",
+          "selected_now": "1",
+          "old_invalidated": "0",
+          "invalidated_now": "1"
+        },
+        "selected_raise_begin": {
+          "marker": "raise-begin",
+          "qpc": 5215068724853,
+          "tick": "521494093",
+          "tid": "1640",
+          "id": "52",
+          "inc": "11",
+          "event": "20012",
+          "frame": "2"
+        },
+        "selected_raise_end": {
+          "marker": "raise-end",
+          "qpc": 5215068764697,
+          "tick": "521494093",
+          "tid": "1640",
+          "id": "52",
+          "event": "20012",
+          "hr": "00000000"
+        },
+        "internal_raise_records": [
+          {
+            "pid": 8468,
+            "qpc": 5215068725077,
+            "event_id": 119,
+            "metadata_status": 0,
+            "event_name": "",
+            "tid": 1640,
+            "opcode": 1,
+            "version": 0,
+            "activity_hex": "00000000000000000000000000000000",
+            "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+            "properties": []
+          },
+          {
+            "pid": 8468,
+            "qpc": 5215068764632,
+            "event_id": 120,
+            "metadata_status": 0,
+            "event_name": "",
+            "tid": 1640,
+            "opcode": 2,
+            "version": 0,
+            "activity_hex": "00000000000000000000000000000000",
+            "task_name": "UIAutomationCoreAPI_UiaRaiseEvent",
+            "properties": []
+          }
+        ],
+        "callbacks": [
+          {
+            "marker": "callback",
+            "qpc": 5215075295487,
+            "tick": "521494750",
+            "tid": "37780",
+            "event": "20012"
+          }
+        ],
+        "raise_to_callback_ms": 657.0634,
+        "actual_helper_delay_ms": 4014.8391,
+        "helper_delay_end_minus_selected_raise_ms": 4253.7609,
+        "overlap_helper_delay_with_raise_to_wait_ms": 460.6369
+      },
+      "traces": {
+        "host": {
+          "summary": {
+            "count": 37838,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5214954915538,
+          "last_qpc": 5215254707565,
+          "etl_bytes": 5439488,
+          "decoded_sha256": "7f3bcdaece1e382566bdbbed5cb4c33c2a450f53798928c0b2b20514d19068ba"
+        },
+        "client": {
+          "summary": {
+            "count": 25935,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5214955562183,
+          "last_qpc": 5215255041307,
+          "etl_bytes": 3702784,
+          "decoded_sha256": "bd8d5cb20f2a4486eddb31095d3f16667bacb4c6857ef72c5108209397d7952f"
+        }
+      },
+      "owned_hwnd_client_event_starts_stops": 8,
+      "owned_helper_target_requests": 22,
+      "longest_owned_hwnd_event_pair": {
+        "begin": {
+          "pid": 37896,
+          "qpc": 5215071108304,
+          "event_id": 513,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 34344,
+          "opcode": 1,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "HandleWinEvent",
+          "properties": [
+            {
+              "name": "Method",
+              "type": 1,
+              "error": 0,
+              "bytes": 110,
+              "method": "ClientEventManager::OpenShowWinEventCallbackThreadProc",
+              "owned_marker": false
+            },
+            {
+              "name": "HWND",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "000c6700"
+            },
+            {
+              "name": "WindowClassName",
+              "type": 1,
+              "error": 0,
+              "bytes": 76,
+              "owned_marker": false
+            },
+            {
+              "name": "EventId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "02800000"
+            },
+            {
+              "name": "ObjectId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "ChildId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            }
+          ]
+        },
+        "end": {
+          "pid": 37896,
+          "qpc": 5215111801938,
+          "event_id": 514,
+          "metadata_status": 0,
+          "event_name": "",
+          "tid": 34344,
+          "opcode": 2,
+          "version": 0,
+          "activity_hex": "00000000000000000000000000000000",
+          "task_name": "HandleWinEvent",
+          "properties": [
+            {
+              "name": "Method",
+              "type": 1,
+              "error": 0,
+              "bytes": 110,
+              "method": "ClientEventManager::OpenShowWinEventCallbackThreadProc",
+              "owned_marker": false
+            },
+            {
+              "name": "HWND",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "000c6700"
+            },
+            {
+              "name": "WindowClassName",
+              "type": 1,
+              "error": 0,
+              "bytes": 76,
+              "owned_marker": false
+            },
+            {
+              "name": "EventId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "02800000"
+            },
+            {
+              "name": "ObjectId",
+              "type": 20,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            },
+            {
+              "name": "ChildId",
+              "type": 8,
+              "error": 0,
+              "bytes": 4,
+              "numeric_hex": "00000000"
+            }
+          ]
+        },
+        "ms": 4069.3634
+      },
+      "owned_hwnd_event_pairs_overlapping_selected_callback": [
+        {
+          "begin": {
+            "pid": 37896,
+            "qpc": 5215071108304,
+            "event_id": 513,
+            "metadata_status": 0,
+            "event_name": "",
+            "tid": 34344,
+            "opcode": 1,
+            "version": 0,
+            "activity_hex": "00000000000000000000000000000000",
+            "task_name": "HandleWinEvent",
+            "properties": [
+              {
+                "name": "Method",
+                "type": 1,
+                "error": 0,
+                "bytes": 110,
+                "method": "ClientEventManager::OpenShowWinEventCallbackThreadProc",
+                "owned_marker": false
+              },
+              {
+                "name": "HWND",
+                "type": 20,
+                "error": 0,
+                "bytes": 4,
+                "numeric_hex": "000c6700"
+              },
+              {
+                "name": "WindowClassName",
+                "type": 1,
+                "error": 0,
+                "bytes": 76,
+                "owned_marker": false
+              },
+              {
+                "name": "EventId",
+                "type": 20,
+                "error": 0,
+                "bytes": 4,
+                "numeric_hex": "02800000"
+              },
+              {
+                "name": "ObjectId",
+                "type": 20,
+                "error": 0,
+                "bytes": 4,
+                "numeric_hex": "00000000"
+              },
+              {
+                "name": "ChildId",
+                "type": 8,
+                "error": 0,
+                "bytes": 4,
+                "numeric_hex": "00000000"
+              }
+            ]
+          },
+          "end": {
+            "pid": 37896,
+            "qpc": 5215111801938,
+            "event_id": 514,
+            "metadata_status": 0,
+            "event_name": "",
+            "tid": 34344,
+            "opcode": 2,
+            "version": 0,
+            "activity_hex": "00000000000000000000000000000000",
+            "task_name": "HandleWinEvent",
+            "properties": [
+              {
+                "name": "Method",
+                "type": 1,
+                "error": 0,
+                "bytes": 110,
+                "method": "ClientEventManager::OpenShowWinEventCallbackThreadProc",
+                "owned_marker": false
+              },
+              {
+                "name": "HWND",
+                "type": 20,
+                "error": 0,
+                "bytes": 4,
+                "numeric_hex": "000c6700"
+              },
+              {
+                "name": "WindowClassName",
+                "type": 1,
+                "error": 0,
+                "bytes": 76,
+                "owned_marker": false
+              },
+              {
+                "name": "EventId",
+                "type": 20,
+                "error": 0,
+                "bytes": 4,
+                "numeric_hex": "02800000"
+              },
+              {
+                "name": "ObjectId",
+                "type": 20,
+                "error": 0,
+                "bytes": 4,
+                "numeric_hex": "00000000"
+              },
+              {
+                "name": "ChildId",
+                "type": 8,
+                "error": 0,
+                "bytes": 4,
+                "numeric_hex": "00000000"
+              }
+            ]
+          },
+          "ms": 4069.3634
+        }
+      ],
+      "unmatched_owned_hwnd_event_starts": []
+    }
+  },
+  "analysis_sha256": "2c7e44f9d3cf848ecba234a57cfe62a0f31491203135892401536ae023394b50",
+  "observed_controlled_result": {
+    "scope": "One positive simultaneous delayed-Show case and its immediate-response control, after insufficient early-phase pair retained",
+    "helper_actual_delay_ms": 4014.8391,
+    "client_owned_show_interval_ms": 4069.3634,
+    "selected_wait_ms": 687,
+    "selected_raise_to_callback_ms": 657.0634,
+    "callback_overlaps_controlled_delay": true,
+    "callback_thread_differs_from_delayed_event_thread": true,
+    "conclusion": "This owned delayed Show query did not prevent the original first Selected deadline; does not establish root cause or exclude combined rapid Show/Destroy behavior"
+  },
+  "limits": [
+    "Early delay ended3406.5848ms before selected Raise; first pair did not test simultaneous event delay and has no negative causal conclusion",
+    "Late delay began after selected Raise but before its callback and while client waiting; only this phase is a positive overlap test",
+    "Show/Destroy6500ms apart; original trace had overlapping open Show/Destroy processing of an unproven target identity, not reproduced by this fixture",
+    "No identity for historicalPID37480 or association with historical HWND inferred from this owned fixture",
+    "Four native diagnostic workflows pass; no failed original3000ms Selected internal trace captured, old116/118 and StructureChanged failures retained",
+    "30s capped traces cover first Selected proof with actual QPC brackets and remaining file capacity, not full50-60s workflow",
+    "Single deterministic pairs, not statistical application/Release performance or physical IME/Screenreader/Mixed-DPI acceptance"
+  ],
+  "next": "Do not repeat slow-Show-alone cases unchanged. Distinguish actual rapid Show/Destroy and target lifetime only with new own HWND/PID/birth provenance and actual native response boundary; no test/API reorder or product workaround before evidence",
+  "no_changes": [
+    "SDK production sources, tests or API in root",
+    "NexaCloud source/pin",
+    "global OS/driver/WSLg/security/timer settings",
+    "focus activation by helper or hooks",
+    "commit/push/publication"
+  ],
+  "primary_sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/winauto/wm-getobject",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-notifywinevent",
+    "https://learn.microsoft.com/en-us/windows/win32/etw/wnode-header"
+  ]
+}

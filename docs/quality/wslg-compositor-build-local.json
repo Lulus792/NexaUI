@@ -1,0 +1,605 @@
+{
+  "date": "2026-10-21",
+  "source_base": "b9071f2768ac7f4958ae87792f856472308a664e",
+  "weston_source": "04d436c7d9a0cd55fa64b6612c7fa678d6fcd077",
+  "freerdp_source": "c4030980b29322a9cb2190711a5fadeeeb8b6a33",
+  "native_prefix": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021",
+  "full_paired_build": "configure/compile/install0, both runtime --version0; all targets built including upstream tests, full suite not executed",
+  "builds": {
+    "original": {
+      "variant": "original",
+      "source": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/source/weston-mirror-04d436c7d9a0cd55fa64b6612c7fa678d6fcd077",
+      "selected_sdk": "runtime c4030980/2.4.0",
+      "steps": [
+        {
+          "name": "configure-original-runtime",
+          "command": [
+            "/mnt/d/NexaUI/out/wslg-compositor-20261021/tools/bin/meson",
+            "setup",
+            "--reconfigure",
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/build-original-runtime",
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/source/weston-mirror-04d436c7d9a0cd55fa64b6612c7fa678d6fcd077",
+            "--buildtype=debug",
+            "--prefix=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/install-original",
+            "--wrap-mode=nodownload",
+            "-Dbackend-rdp=true",
+            "-Dbackend-headless=true",
+            "-Dbackend-drm=false",
+            "-Dbackend-wayland=false",
+            "-Dbackend-x11=false",
+            "-Dbackend-fbdev=false",
+            "-Dbackend-default=rdp",
+            "-Drenderer-gl=false",
+            "-Dweston-launch=false",
+            "-Dlauncher-logind=false",
+            "-Dsystemd=false",
+            "-Dwslgd=false",
+            "-Dxwayland=false",
+            "-Dremoting=false",
+            "-Dpipewire=false",
+            "-Dscreenshare=false",
+            "-Dshell-rdprail=true",
+            "-Dshell-desktop=false",
+            "-Dshell-fullscreen=false",
+            "-Dshell-ivi=false",
+            "-Dshell-kiosk=false",
+            "-Dcolor-management-lcms=false",
+            "-Dcolor-management-colord=false",
+            "-Dimage-jpeg=false",
+            "-Dimage-webp=false",
+            "-Dtools=debug,info",
+            "-Ddemo-clients=false",
+            "-Dsimple-clients=shm",
+            "-Dwcap-decode=false",
+            "-Dtest-gl-renderer=false",
+            "-Dtest-junit-xml=false",
+            "-Ddoc=false",
+            "-Dc_std=gnu11"
+          ],
+          "exit": 0,
+          "seconds": 14.988601075005135
+        },
+        {
+          "name": "compile-original-runtime",
+          "command": [
+            "/usr/bin/ninja",
+            "-C",
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/build-original-runtime",
+            "-j",
+            "4"
+          ],
+          "exit": 0,
+          "seconds": 4.186175199996796
+        },
+        {
+          "name": "install-original-runtime",
+          "command": [
+            "/mnt/d/NexaUI/out/wslg-compositor-20261021/tools/bin/meson",
+            "install",
+            "-C",
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/build-original-runtime",
+            "--no-rebuild"
+          ],
+          "exit": 0,
+          "seconds": 4.0309309200019925
+        }
+      ]
+    },
+    "guarded": {
+      "variant": "guarded",
+      "source": "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/source-guarded",
+      "selected_sdk": "runtime c4030980/2.4.0",
+      "steps": [
+        {
+          "name": "configure-guarded-runtime",
+          "command": [
+            "/mnt/d/NexaUI/out/wslg-compositor-20261021/tools/bin/meson",
+            "setup",
+            "--reconfigure",
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/build-guarded-runtime",
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/source-guarded",
+            "--buildtype=debug",
+            "--prefix=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/install-guarded",
+            "--wrap-mode=nodownload",
+            "-Dbackend-rdp=true",
+            "-Dbackend-headless=true",
+            "-Dbackend-drm=false",
+            "-Dbackend-wayland=false",
+            "-Dbackend-x11=false",
+            "-Dbackend-fbdev=false",
+            "-Dbackend-default=rdp",
+            "-Drenderer-gl=false",
+            "-Dweston-launch=false",
+            "-Dlauncher-logind=false",
+            "-Dsystemd=false",
+            "-Dwslgd=false",
+            "-Dxwayland=false",
+            "-Dremoting=false",
+            "-Dpipewire=false",
+            "-Dscreenshare=false",
+            "-Dshell-rdprail=true",
+            "-Dshell-desktop=false",
+            "-Dshell-fullscreen=false",
+            "-Dshell-ivi=false",
+            "-Dshell-kiosk=false",
+            "-Dcolor-management-lcms=false",
+            "-Dcolor-management-colord=false",
+            "-Dimage-jpeg=false",
+            "-Dimage-webp=false",
+            "-Dtools=debug,info",
+            "-Ddemo-clients=false",
+            "-Dsimple-clients=shm",
+            "-Dwcap-decode=false",
+            "-Dtest-gl-renderer=false",
+            "-Dtest-junit-xml=false",
+            "-Ddoc=false",
+            "-Dc_std=gnu11"
+          ],
+          "exit": 0,
+          "seconds": 15.036985921004089
+        },
+        {
+          "name": "compile-guarded-runtime",
+          "command": [
+            "/usr/bin/ninja",
+            "-C",
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/build-guarded-runtime",
+            "-j",
+            "4"
+          ],
+          "exit": 0,
+          "seconds": 5.166981645998021
+        },
+        {
+          "name": "install-guarded-runtime",
+          "command": [
+            "/mnt/d/NexaUI/out/wslg-compositor-20261021/tools/bin/meson",
+            "install",
+            "-C",
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/build-guarded-runtime",
+            "--no-rebuild"
+          ],
+          "exit": 0,
+          "seconds": 3.709514329995727
+        }
+      ]
+    }
+  },
+  "variant_source_difference": [
+    "rdprail-shell/shell.c"
+  ],
+  "common_adaptations": [
+    "gnu11",
+    "zunitc_impl.c +libgen.h",
+    "weston-test-fixture-compositor.c +fcntl.h",
+    "private librsvg2.62.3 dependency"
+  ],
+  "runtime_preflight": {
+    "original": {
+      "exit": 0,
+      "stdout": "weston 9.0.0\n",
+      "stderr": ""
+    },
+    "guarded": {
+      "exit": 0,
+      "stdout": "weston 9.0.0\n",
+      "stderr": ""
+    }
+  },
+  "sdk_source_reverified_blobs": 2380,
+  "apk_database_unchanged": true,
+  "global_settings_changed": false,
+  "production_source_changed": false,
+  "fixture_status": "not_accepted",
+  "integration_acceptance": false,
+  "live_wslg_fix": false,
+  "fixture_gap": "FreeRDP3.32.1 rejects unsupported ZORDER_SYNC; pinned2.4 X11 library with owned HiDef setting rejects window order0400000a. No normal/maximized valid before-after, no live WSLg fix.",
+  "fixture_cases": {
+    "v1": {
+      "variant": "original",
+      "processes": [
+        {
+          "name": "xvfb",
+          "pid": 97497,
+          "command": [
+            "/usr/bin/Xvfb",
+            "-displayfd",
+            "4",
+            "-screen",
+            "0",
+            "1600x1200x24",
+            "-nolisten",
+            "tcp"
+          ]
+        }
+      ],
+      "error": "Xvfb startup timeout",
+      "final_exit": {
+        "xvfb": -15
+      }
+    },
+    "v2": {
+      "variant": "original",
+      "processes": [
+        {
+          "name": "xvfb",
+          "pid": 97752,
+          "command": [
+            "/usr/bin/Xvfb",
+            ":107",
+            "-screen",
+            "0",
+            "1600x1200x24",
+            "-nolisten",
+            "tcp",
+            "-nolisten",
+            "unix"
+          ]
+        },
+        {
+          "name": "weston",
+          "pid": 97754,
+          "command": [
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/install-original/bin/weston",
+            "--no-config",
+            "--idle-time=0",
+            "--socket=nexaui-owned",
+            "--backend=rdp-backend.so",
+            "--shell=rdprail-shell.so",
+            "--address=127.0.0.1",
+            "--port=57087",
+            "--rdp-tls-cert=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.crt",
+            "--rdp-tls-key=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.key",
+            "--debug",
+            "--logger-scopes=log,rdp-backend,rdprail-shell"
+          ]
+        },
+        {
+          "name": "xfreerdp",
+          "pid": 97762,
+          "command": [
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/client/usr/bin/xfreerdp3",
+            "/v:127.0.0.1:57087",
+            "/u:NexaUIOwnedTest",
+            "/p:",
+            "/sec:tls",
+            "/cert:ignore",
+            "/app:program:/bin/true,hidef:on",
+            "/size:1600x1200",
+            "-clipboard",
+            "/audio-mode:2",
+            "/log-level:DEBUG"
+          ]
+        }
+      ],
+      "display": ":107",
+      "port": 57087,
+      "before_cleanup": {
+        "xvfb": null,
+        "weston": -11,
+        "xfreerdp": 147
+      },
+      "final_exit": {
+        "xfreerdp": 147,
+        "weston": -11,
+        "xvfb": 0
+      }
+    },
+    "v3": {
+      "variant": "original",
+      "processes": [
+        {
+          "name": "xvfb",
+          "pid": 97963,
+          "command": [
+            "/usr/bin/Xvfb",
+            ":107",
+            "-screen",
+            "0",
+            "1600x1200x24",
+            "-nolisten",
+            "tcp",
+            "-nolisten",
+            "unix"
+          ]
+        },
+        {
+          "name": "weston",
+          "pid": 97964,
+          "command": [
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/install-original/bin/weston",
+            "--config=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/loopback-runtime-original-v3/weston.ini",
+            "--idle-time=0",
+            "--socket=nexaui-owned",
+            "--backend=rdp-backend.so",
+            "--shell=rdprail-shell.so",
+            "--address=127.0.0.1",
+            "--port=53277",
+            "--rdp-tls-cert=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.crt",
+            "--rdp-tls-key=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.key",
+            "--debug",
+            "--logger-scopes=log,rdp-backend,rdprail-shell"
+          ]
+        },
+        {
+          "name": "xfreerdp",
+          "pid": 97968,
+          "command": [
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/client/usr/bin/xfreerdp3",
+            "/v:127.0.0.1:53277",
+            "/u:NexaUIOwnedTest",
+            "/p:",
+            "/sec:tls",
+            "/cert:ignore",
+            "/app:program:/bin/true,hidef:on",
+            "/size:1600x1200",
+            "+clipboard",
+            "/audio-mode:2",
+            "/log-level:DEBUG"
+          ]
+        }
+      ],
+      "display": ":107",
+      "port": 53277,
+      "error": "RDP connection did not remain active",
+      "final_exit": {
+        "xfreerdp": 1,
+        "weston": 0,
+        "xvfb": 0
+      }
+    },
+    "v4": {
+      "variant": "original",
+      "processes": [
+        {
+          "name": "xvfb",
+          "pid": 98072,
+          "command": [
+            "/usr/bin/Xvfb",
+            ":107",
+            "-screen",
+            "0",
+            "1600x1200x24",
+            "-nolisten",
+            "tcp",
+            "-nolisten",
+            "unix"
+          ]
+        },
+        {
+          "name": "weston",
+          "pid": 98073,
+          "command": [
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/install-original/bin/weston",
+            "--config=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/loopback-runtime-original-v4/weston.ini",
+            "--idle-time=0",
+            "--socket=nexaui-owned",
+            "--backend=rdp-backend.so",
+            "--shell=rdprail-shell.so",
+            "--address=127.0.0.1",
+            "--port=40413",
+            "--rdp-tls-cert=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.crt",
+            "--rdp-tls-key=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.key",
+            "--debug",
+            "--logger-scopes=log,rdp-backend,rdprail-shell"
+          ]
+        },
+        {
+          "name": "xfreerdp",
+          "pid": 98075,
+          "command": [
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/client/usr/bin/xfreerdp3",
+            "/v:127.0.0.1:40413",
+            "/u:NexaUIOwnedTest",
+            "/p:",
+            "/sec:tls",
+            "/cert:ignore",
+            "/app:program:/bin/true,hidef:on",
+            "/size:1600x1200",
+            "+clipboard",
+            "/audio-mode:2",
+            "/log-level:DEBUG"
+          ]
+        }
+      ],
+      "display": ":107",
+      "port": 40413,
+      "error": "RDP connection did not remain active",
+      "final_exit": {
+        "xfreerdp": 0,
+        "weston": 0,
+        "xvfb": 0
+      }
+    },
+    "v5": {
+      "variant": "original",
+      "processes": [
+        {
+          "name": "xvfb",
+          "pid": 99020,
+          "command": [
+            "/usr/bin/Xvfb",
+            ":107",
+            "-screen",
+            "0",
+            "1600x1200x24",
+            "-nolisten",
+            "tcp",
+            "-nolisten",
+            "unix"
+          ]
+        },
+        {
+          "name": "weston",
+          "pid": 99021,
+          "command": [
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/install-original/bin/weston",
+            "--config=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/loopback-runtime-original-v5/weston.ini",
+            "--idle-time=0",
+            "--socket=nexaui-owned",
+            "--backend=rdp-backend.so",
+            "--shell=rdprail-shell.so",
+            "--address=127.0.0.1",
+            "--port=52755",
+            "--rdp-tls-cert=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.crt",
+            "--rdp-tls-key=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.key",
+            "--debug",
+            "--logger-scopes=log,rdp-backend,rdprail-shell"
+          ]
+        },
+        {
+          "name": "xfreerdp",
+          "pid": 99025,
+          "command": [
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/owned-hidef-client",
+            "/v:127.0.0.1:52755",
+            "/u:NexaUIOwnedTest",
+            "/p:",
+            "/sec:tls",
+            "/cert:ignore",
+            "/app:/bin/true",
+            "/size:1600x1200",
+            "+clipboard",
+            "/audio-mode:2",
+            "/log-level:DEBUG"
+          ]
+        }
+      ],
+      "display": ":107",
+      "port": 52755,
+      "frames": [
+        {
+          "mode": "normal",
+          "exit": -6,
+          "stdout": "PLACEMENT_MODE normal\n",
+          "stderr": "Assertion failed: wl_display_roundtrip(s.display)>=0 && s.compositor && s.shm && s.base (/mnt/d/NexaUI/out/wslg-workarea-20261021/workarea-control.c: main: 81)\n"
+        },
+        {
+          "mode": "maximized",
+          "exit": -6,
+          "stdout": "PLACEMENT_MODE maximized\n",
+          "stderr": "Assertion failed: s.display (/mnt/d/NexaUI/out/wslg-workarea-20261021/workarea-control.c: main: 78)\n"
+        },
+        {
+          "mode": "fullscreen",
+          "exit": -6,
+          "stdout": "PLACEMENT_MODE fullscreen\n",
+          "stderr": "Assertion failed: s.display (/mnt/d/NexaUI/out/wslg-workarea-20261021/workarea-control.c: main: 78)\n"
+        }
+      ],
+      "before_cleanup": {
+        "xvfb": null,
+        "weston": -11,
+        "xfreerdp": 131
+      },
+      "final_exit": {
+        "xfreerdp": 131,
+        "weston": -11,
+        "xvfb": 0
+      }
+    },
+    "v6": {
+      "variant": "original",
+      "processes": [
+        {
+          "name": "xvfb",
+          "pid": 99070,
+          "command": [
+            "/usr/bin/Xvfb",
+            ":107",
+            "-screen",
+            "0",
+            "1600x1200x24",
+            "-nolisten",
+            "tcp",
+            "-nolisten",
+            "unix"
+          ]
+        },
+        {
+          "name": "weston",
+          "pid": 99072,
+          "command": [
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/install-original/bin/weston",
+            "--config=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/loopback-runtime-original-v6/weston.ini",
+            "--idle-time=0",
+            "--socket=nexaui-owned",
+            "--backend=rdp-backend.so",
+            "--shell=rdprail-shell.so",
+            "--address=127.0.0.1",
+            "--port=51929",
+            "--rdp-tls-cert=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.crt",
+            "--rdp-tls-key=/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/certificate/nexaui-loopback.key",
+            "--debug",
+            "--logger-scopes=log,rdp-backend,rdprail-shell"
+          ]
+        },
+        {
+          "name": "xfreerdp",
+          "pid": 99075,
+          "command": [
+            "/root/.cache/nexaui-diagnostics/weston-04d436c7-20261021/owned-hidef-client",
+            "/v:127.0.0.1:51929",
+            "/u:NexaUIOwnedTest",
+            "/p:",
+            "/sec:tls",
+            "/cert:ignore",
+            "/app:/bin/true",
+            "/size:1600x1200",
+            "/gfx",
+            "+clipboard",
+            "/audio-mode:2",
+            "/log-level:DEBUG"
+          ]
+        }
+      ],
+      "display": ":107",
+      "port": 51929,
+      "frames": [
+        {
+          "mode": "normal",
+          "exit": 2,
+          "stdout": "PLACEMENT_MODE normal\nTOP_CONFIGURE width=0 height=0\nTOP_CONFIGURE width=0 height=0\nSHM_FRAME configured=2 done=0 released=0 seconds=5.016154 result=2\n",
+          "stderr": ""
+        },
+        {
+          "mode": "maximized",
+          "exit": -6,
+          "stdout": "PLACEMENT_MODE maximized\n",
+          "stderr": "Assertion failed: s.display (/mnt/d/NexaUI/out/wslg-workarea-20261021/workarea-control.c: main: 78)\n"
+        },
+        {
+          "mode": "fullscreen",
+          "exit": -6,
+          "stdout": "PLACEMENT_MODE fullscreen\n",
+          "stderr": "Assertion failed: s.display (/mnt/d/NexaUI/out/wslg-workarea-20261021/workarea-control.c: main: 78)\n"
+        }
+      ],
+      "before_cleanup": {
+        "xvfb": null,
+        "weston": -11,
+        "xfreerdp": 131
+      },
+      "final_exit": {
+        "xfreerdp": 131,
+        "weston": -11,
+        "xvfb": 0
+      }
+    }
+  },
+  "fixture_warning": "Orchestrator exit0 in v2/v5/v6 is collection completion only; child protocol/transport failure invalidates frame test. No candidate success run.",
+  "owned_fixture_children_remaining": [],
+  "archive_relocation": "apk3 fetch --url also downloaded into inherited working directory; exact verified copies relocated without deletion",
+  "raw_manifest": {
+    "path": "out/wslg-compositor-20261021/frozen-manifest.json",
+    "files": 935,
+    "sha256": "9b4239e128fb2203debebce0b3ae483aeaeb721a7e1ecc7537934151ec219577"
+  },
+  "remaining": [
+    "compatible owned HiDef-RAIL fixture with valid-area positive control",
+    "real full compositor before/after controlled stale area/output changes",
+    "R01 new lower-layer/visible-ready measurement",
+    "physical mixed-DPI/input/IME/assistive/Design-A acceptance"
+  ],
+  "next": "Retain paired binaries; obtain compatible protocol-capable owned frontend before rerunning integration. Do not weaken protocol checks or repeat invalid fixture."
+}

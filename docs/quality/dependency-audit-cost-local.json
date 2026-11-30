@@ -1,0 +1,1081 @@
+{
+  "date": "2026-10-21",
+  "base": "b9071f2768ac7f4958ae87792f856472308a664e",
+  "change": [
+    "tests/dependency_audit/CMakeLists.txt"
+  ],
+  "source_hashes_after": {
+    "tests/dependency_audit/CMakeLists.txt": "bce3df45070aa2bb086dd7341bc48c78659c19feb1b2f4a2c59e9a33045b0d32",
+    "tests/dependency_audit/verify.cmake": "f64454acc1346b485498fa6b8f354125ef875b15d58ab7243e9174e39a6c2771",
+    "tests/dependency_audit/clean.c": "ad811ccfb03f27efbab9f2dea3eb05d5fe7f9e1ac5b54a699867089bfaaa4b8c",
+    "tests/dependency_audit/forbidden.c": "41f92d8cae54bca8106bcd65bf2b1c6ec0563fe02f2f10477f4222cd63e51f6c",
+    "tests/dependency_audit/forbidden_import.c": "c2dc51db3bd88866174f12f036f949384742ba5c31ae63dd398557b28575e6fc",
+    "cmake/NexaUIDependencyAudit.cmake": "5f8810025ca1bb2c2e9526a939838740c30f0504d4e495eb7a3fa0bd4ff62bf1"
+  },
+  "baseline": {
+    "source_hashes": {
+      "tests/dependency_audit/CMakeLists.txt": "27e56d5883ad83dea2c9033933316e27f85987f3d57f1a24c6f6dc83171d4efd",
+      "tests/dependency_audit/verify.cmake": "f64454acc1346b485498fa6b8f354125ef875b15d58ab7243e9174e39a6c2771",
+      "tests/dependency_audit/clean.c": "ad811ccfb03f27efbab9f2dea3eb05d5fe7f9e1ac5b54a699867089bfaaa4b8c",
+      "tests/dependency_audit/forbidden.c": "41f92d8cae54bca8106bcd65bf2b1c6ec0563fe02f2f10477f4222cd63e51f6c",
+      "tests/dependency_audit/forbidden_import.c": "c2dc51db3bd88866174f12f036f949384742ba5c31ae63dd398557b28575e6fc",
+      "cmake/NexaUIDependencyAudit.cmake": "5f8810025ca1bb2c2e9526a939838740c30f0504d4e495eb7a3fa0bd4ff62bf1"
+    },
+    "steps": [
+      {
+        "name": "clean",
+        "command": [
+          "cmake",
+          "--profiling-format=google-trace",
+          "--profiling-output=D:\\NexaUI\\out\\dependency-audit-cost-v1\\clean-profile.json",
+          "-S",
+          "D:\\NexaUI\\tests\\dependency_audit",
+          "-B",
+          "D:\\NexaUI\\out\\dependency-audit-cost-v1\\baseline-clean",
+          "-G",
+          "Visual Studio 17 2022",
+          "-DNEXAUI_SOURCE_DIR=D:\\NexaUI",
+          "-DAUDIT_CASE=clean"
+        ],
+        "started_unix": 1792584830.9084642,
+        "exit": 0,
+        "seconds": 4.390999999945052,
+        "terminal": true
+      },
+      {
+        "name": "link",
+        "command": [
+          "cmake",
+          "--profiling-format=google-trace",
+          "--profiling-output=D:\\NexaUI\\out\\dependency-audit-cost-v1\\link-profile.json",
+          "-S",
+          "D:\\NexaUI\\tests\\dependency_audit",
+          "-B",
+          "D:\\NexaUI\\out\\dependency-audit-cost-v1\\baseline-link",
+          "-G",
+          "Visual Studio 17 2022",
+          "-DNEXAUI_SOURCE_DIR=D:\\NexaUI",
+          "-DAUDIT_CASE=link"
+        ],
+        "started_unix": 1792584835.2919571,
+        "exit": 1,
+        "seconds": 3.3429999999934807,
+        "terminal": true
+      },
+      {
+        "name": "link_option",
+        "command": [
+          "cmake",
+          "--profiling-format=google-trace",
+          "--profiling-output=D:\\NexaUI\\out\\dependency-audit-cost-v1\\link_option-profile.json",
+          "-S",
+          "D:\\NexaUI\\tests\\dependency_audit",
+          "-B",
+          "D:\\NexaUI\\out\\dependency-audit-cost-v1\\baseline-link_option",
+          "-G",
+          "Visual Studio 17 2022",
+          "-DNEXAUI_SOURCE_DIR=D:\\NexaUI",
+          "-DAUDIT_CASE=link_option"
+        ],
+        "started_unix": 1792584838.6321764,
+        "exit": 1,
+        "seconds": 3.4070000000065193,
+        "terminal": true
+      },
+      {
+        "name": "header",
+        "command": [
+          "cmake",
+          "--profiling-format=google-trace",
+          "--profiling-output=D:\\NexaUI\\out\\dependency-audit-cost-v1\\header-profile.json",
+          "-S",
+          "D:\\NexaUI\\tests\\dependency_audit",
+          "-B",
+          "D:\\NexaUI\\out\\dependency-audit-cost-v1\\baseline-header",
+          "-G",
+          "Visual Studio 17 2022",
+          "-DNEXAUI_SOURCE_DIR=D:\\NexaUI",
+          "-DAUDIT_CASE=header"
+        ],
+        "started_unix": 1792584842.0419679,
+        "exit": 1,
+        "seconds": 3.156000000075437,
+        "terminal": true
+      },
+      {
+        "name": "header_import",
+        "command": [
+          "cmake",
+          "--profiling-format=google-trace",
+          "--profiling-output=D:\\NexaUI\\out\\dependency-audit-cost-v1\\header_import-profile.json",
+          "-S",
+          "D:\\NexaUI\\tests\\dependency_audit",
+          "-B",
+          "D:\\NexaUI\\out\\dependency-audit-cost-v1\\baseline-header_import",
+          "-G",
+          "Visual Studio 17 2022",
+          "-DNEXAUI_SOURCE_DIR=D:\\NexaUI",
+          "-DAUDIT_CASE=header_import"
+        ],
+        "started_unix": 1792584845.2006521,
+        "exit": 1,
+        "seconds": 3.5,
+        "terminal": true
+      },
+      {
+        "name": "appkit",
+        "command": [
+          "cmake",
+          "--profiling-format=google-trace",
+          "--profiling-output=D:\\NexaUI\\out\\dependency-audit-cost-v1\\appkit-profile.json",
+          "-S",
+          "D:\\NexaUI\\tests\\dependency_audit",
+          "-B",
+          "D:\\NexaUI\\out\\dependency-audit-cost-v1\\baseline-appkit",
+          "-G",
+          "Visual Studio 17 2022",
+          "-DNEXAUI_SOURCE_DIR=D:\\NexaUI",
+          "-DAUDIT_CASE=appkit"
+        ],
+        "started_unix": 1792584848.704055,
+        "exit": 1,
+        "seconds": 3.1089999999385327,
+        "terminal": true
+      }
+    ],
+    "scope": "One fresh baseline configure per original audit case with CMake phase profiling; diagnostic only, not rerun of the frozen failed60s CTest gate and no changed gate deadline.",
+    "terminal": true
+  },
+  "baseline_phases": {
+    "cases": [
+      {
+        "case": "clean",
+        "wall_seconds": 4.390999999945052,
+        "project_seconds": 4.220477,
+        "execute_process_seconds": 1.842652,
+        "slowest_external_steps": [
+          {
+            "name": "execute_process",
+            "seconds": 1.810163,
+            "args": {
+              "functionArgs": "COMMAND ${command} WORKING_DIRECTORY ${CMAKE_${lang}_COMPILER_ID_DIR} OUTPUT_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT ERROR_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT RESULT_VARIABLE CMAKE_${lang}_COMPILER_ID_RESULT",
+              "location": "C:/Program Files/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:727"
+            }
+          },
+          {
+            "name": "execute_process",
+            "seconds": 0.032489,
+            "args": {
+              "functionArgs": "COMMAND ${linker} ${flags} OUTPUT_VARIABLE linker_desc ERROR_VARIABLE linker_desc OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL NONE",
+              "location": "C:/Program Files/CMake/share/cmake-4.3/Modules/Internal/CMakeDetermineLinkerId.cmake:28"
+            }
+          }
+        ]
+      },
+      {
+        "case": "link",
+        "wall_seconds": 3.3429999999934807,
+        "project_seconds": 3.275021,
+        "execute_process_seconds": 1.296454,
+        "slowest_external_steps": [
+          {
+            "name": "execute_process",
+            "seconds": 1.261275,
+            "args": {
+              "functionArgs": "COMMAND ${command} WORKING_DIRECTORY ${CMAKE_${lang}_COMPILER_ID_DIR} OUTPUT_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT ERROR_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT RESULT_VARIABLE CMAKE_${lang}_COMPILER_ID_RESULT",
+              "location": "C:/Program Files/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:727"
+            }
+          },
+          {
+            "name": "execute_process",
+            "seconds": 0.035179,
+            "args": {
+              "functionArgs": "COMMAND ${linker} ${flags} OUTPUT_VARIABLE linker_desc ERROR_VARIABLE linker_desc OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL NONE",
+              "location": "C:/Program Files/CMake/share/cmake-4.3/Modules/Internal/CMakeDetermineLinkerId.cmake:28"
+            }
+          }
+        ]
+      },
+      {
+        "case": "link_option",
+        "wall_seconds": 3.4070000000065193,
+        "project_seconds": 3.350797,
+        "execute_process_seconds": 1.377889,
+        "slowest_external_steps": [
+          {
+            "name": "execute_process",
+            "seconds": 1.344428,
+            "args": {
+              "functionArgs": "COMMAND ${command} WORKING_DIRECTORY ${CMAKE_${lang}_COMPILER_ID_DIR} OUTPUT_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT ERROR_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT RESULT_VARIABLE CMAKE_${lang}_COMPILER_ID_RESULT",
+              "location": "C:/Program Files/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:727"
+            }
+          },
+          {
+            "name": "execute_process",
+            "seconds": 0.033461,
+            "args": {
+              "functionArgs": "COMMAND ${linker} ${flags} OUTPUT_VARIABLE linker_desc ERROR_VARIABLE linker_desc OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL NONE",
+              "location": "C:/Program Files/CMake/share/cmake-4.3/Modules/Internal/CMakeDetermineLinkerId.cmake:28"
+            }
+          }
+        ]
+      },
+      {
+        "case": "header",
+        "wall_seconds": 3.156000000075437,
+        "project_seconds": 3.084224,
+        "execute_process_seconds": 1.104782,
+        "slowest_external_steps": [
+          {
+            "name": "execute_process",
+            "seconds": 1.071386,
+            "args": {
+              "functionArgs": "COMMAND ${command} WORKING_DIRECTORY ${CMAKE_${lang}_COMPILER_ID_DIR} OUTPUT_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT ERROR_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT RESULT_VARIABLE CMAKE_${lang}_COMPILER_ID_RESULT",
+              "location": "C:/Program Files/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:727"
+            }
+          },
+          {
+            "name": "execute_process",
+            "seconds": 0.033396,
+            "args": {
+              "functionArgs": "COMMAND ${linker} ${flags} OUTPUT_VARIABLE linker_desc ERROR_VARIABLE linker_desc OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL NONE",
+              "location": "C:/Program Files/CMake/share/cmake-4.3/Modules/Internal/CMakeDetermineLinkerId.cmake:28"
+            }
+          }
+        ]
+      },
+      {
+        "case": "header_import",
+        "wall_seconds": 3.5,
+        "project_seconds": 3.441012,
+        "execute_process_seconds": 1.41237,
+        "slowest_external_steps": [
+          {
+            "name": "execute_process",
+            "seconds": 1.378313,
+            "args": {
+              "functionArgs": "COMMAND ${command} WORKING_DIRECTORY ${CMAKE_${lang}_COMPILER_ID_DIR} OUTPUT_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT ERROR_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT RESULT_VARIABLE CMAKE_${lang}_COMPILER_ID_RESULT",
+              "location": "C:/Program Files/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:727"
+            }
+          },
+          {
+            "name": "execute_process",
+            "seconds": 0.034057,
+            "args": {
+              "functionArgs": "COMMAND ${linker} ${flags} OUTPUT_VARIABLE linker_desc ERROR_VARIABLE linker_desc OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL NONE",
+              "location": "C:/Program Files/CMake/share/cmake-4.3/Modules/Internal/CMakeDetermineLinkerId.cmake:28"
+            }
+          }
+        ]
+      },
+      {
+        "case": "appkit",
+        "wall_seconds": 3.1089999999385327,
+        "project_seconds": 3.041471,
+        "execute_process_seconds": 1.197067,
+        "slowest_external_steps": [
+          {
+            "name": "execute_process",
+            "seconds": 1.163566,
+            "args": {
+              "functionArgs": "COMMAND ${command} WORKING_DIRECTORY ${CMAKE_${lang}_COMPILER_ID_DIR} OUTPUT_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT ERROR_VARIABLE CMAKE_${lang}_COMPILER_ID_OUTPUT RESULT_VARIABLE CMAKE_${lang}_COMPILER_ID_RESULT",
+              "location": "C:/Program Files/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:727"
+            }
+          },
+          {
+            "name": "execute_process",
+            "seconds": 0.033501,
+            "args": {
+              "functionArgs": "COMMAND ${linker} ${flags} OUTPUT_VARIABLE linker_desc ERROR_VARIABLE linker_desc OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL NONE",
+              "location": "C:/Program Files/CMake/share/cmake-4.3/Modules/Internal/CMakeDetermineLinkerId.cmake:28"
+            }
+          }
+        ]
+      }
+    ],
+    "wall_seconds": 20.905999999959022,
+    "project_seconds": 20.413002,
+    "external_seconds": 8.231214,
+    "scope": "One fresh profiled current baseline; original60s failure not reproduced, its cause not established. Inclusive project timing and leaf external calls are distinct, not additive."
+  },
+  "candidate": {
+    "steps": [
+      {
+        "case": "clean",
+        "command": [
+          "cmake",
+          "--profiling-format=google-trace",
+          "--profiling-output=D:\\NexaUI\\out\\dependency-audit-cost-v1\\clean-candidate-profile.json",
+          "-S",
+          "D:\\NexaUI\\tests\\dependency_audit",
+          "-B",
+          "D:\\NexaUI\\out\\dependency-audit-cost-v1\\candidate-clean",
+          "-G",
+          "Visual Studio 17 2022",
+          "-DNEXAUI_SOURCE_DIR=D:\\NexaUI",
+          "-DAUDIT_CASE=clean"
+        ],
+        "exit": 0,
+        "seconds": 3.26500000001397
+      },
+      {
+        "case": "link",
+        "command": [
+          "cmake",
+          "--profiling-format=google-trace",
+          "--profiling-output=D:\\NexaUI\\out\\dependency-audit-cost-v1\\link-candidate-profile.json",
+          "-S",
+          "D:\\NexaUI\\tests\\dependency_audit",
+          "-B",
+          "D:\\NexaUI\\out\\dependency-audit-cost-v1\\candidate-link",
+          "-G",
+          "Visual Studio 17 2022",
+          "-DNEXAUI_SOURCE_DIR=D:\\NexaUI",
+          "-DAUDIT_CASE=link"
+        ],
+        "exit": 1,
+        "seconds": 0.6099999999860302
+      },
+      {
+        "case": "link_option",
+        "command": [
+          "cmake",
+          "--profiling-format=google-trace",
+          "--profiling-output=D:\\NexaUI\\out\\dependency-audit-cost-v1\\link_option-candidate-profile.json",
+          "-S",
+          "D:\\NexaUI\\tests\\dependency_audit",
+          "-B",
+          "D:\\NexaUI\\out\\dependency-audit-cost-v1\\candidate-link_option",
+          "-G",
+          "Visual Studio 17 2022",
+          "-DNEXAUI_SOURCE_DIR=D:\\NexaUI",
+          "-DAUDIT_CASE=link_option"
+        ],
+        "exit": 1,
+        "seconds": 0.5940000000409782
+      },
+      {
+        "case": "header",
+        "command": [
+          "cmake",
+          "--profiling-format=google-trace",
+          "--profiling-output=D:\\NexaUI\\out\\dependency-audit-cost-v1\\header-candidate-profile.json",
+          "-S",
+          "D:\\NexaUI\\tests\\dependency_audit",
+          "-B",
+          "D:\\NexaUI\\out\\dependency-audit-cost-v1\\candidate-header",
+          "-G",
+          "Visual Studio 17 2022",
+          "-DNEXAUI_SOURCE_DIR=D:\\NexaUI",
+          "-DAUDIT_CASE=header"
+        ],
+        "exit": 1,
+        "seconds": 0.609000000054948
+      },
+      {
+        "case": "header_import",
+        "command": [
+          "cmake",
+          "--profiling-format=google-trace",
+          "--profiling-output=D:\\NexaUI\\out\\dependency-audit-cost-v1\\header_import-candidate-profile.json",
+          "-S",
+          "D:\\NexaUI\\tests\\dependency_audit",
+          "-B",
+          "D:\\NexaUI\\out\\dependency-audit-cost-v1\\candidate-header_import",
+          "-G",
+          "Visual Studio 17 2022",
+          "-DNEXAUI_SOURCE_DIR=D:\\NexaUI",
+          "-DAUDIT_CASE=header_import"
+        ],
+        "exit": 1,
+        "seconds": 0.609000000054948
+      },
+      {
+        "case": "appkit",
+        "command": [
+          "cmake",
+          "--profiling-format=google-trace",
+          "--profiling-output=D:\\NexaUI\\out\\dependency-audit-cost-v1\\appkit-candidate-profile.json",
+          "-S",
+          "D:\\NexaUI\\tests\\dependency_audit",
+          "-B",
+          "D:\\NexaUI\\out\\dependency-audit-cost-v1\\candidate-appkit",
+          "-G",
+          "Visual Studio 17 2022",
+          "-DNEXAUI_SOURCE_DIR=D:\\NexaUI",
+          "-DAUDIT_CASE=appkit"
+        ],
+        "exit": 1,
+        "seconds": 0.625
+      }
+    ],
+    "sources": {
+      "tests/dependency_audit/CMakeLists.txt": "bce3df45070aa2bb086dd7341bc48c78659c19feb1b2f4a2c59e9a33045b0d32",
+      "tests/dependency_audit/verify.cmake": "f64454acc1346b485498fa6b8f354125ef875b15d58ab7243e9174e39a6c2771",
+      "tests/dependency_audit/clean.c": "ad811ccfb03f27efbab9f2dea3eb05d5fe7f9e1ac5b54a699867089bfaaa4b8c",
+      "tests/dependency_audit/forbidden.c": "41f92d8cae54bca8106bcd65bf2b1c6ec0563fe02f2f10477f4222cd63e51f6c",
+      "tests/dependency_audit/forbidden_import.c": "c2dc51db3bd88866174f12f036f949384742ba5c31ae63dd398557b28575e6fc",
+      "cmake/NexaUIDependencyAudit.cmake": "5f8810025ca1bb2c2e9526a939838740c30f0504d4e495eb7a3fa0bd4ff62bf1"
+    },
+    "terminal": true
+  },
+  "profiled_six_case_seconds": {
+    "baseline": 20.905999999959022,
+    "candidate": 6.312000000150874
+  },
+  "platform_gates": {
+    "windows": {
+      "steps": [
+        {
+          "name": "sdk-configure",
+          "command": [
+            "cmake",
+            "-S",
+            "D:\\NexaUI",
+            "-B",
+            "D:\\NexaUI\\out\\dependency-audit-cost-v1\\sdk-windows",
+            "-G",
+            "Visual Studio 17 2022",
+            "-A",
+            "x64",
+            "-T",
+            "v143,version=14.38.33130",
+            "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+            "-DBUILD_SHARED_LIBS=ON",
+            "-DCMAKE_C_FLAGS_DEBUG=/Zi /Od /Ob0 /fsanitize=address",
+            "-DCMAKE_EXE_LINKER_FLAGS_DEBUG=/DEBUG /INCREMENTAL:NO",
+            "-DCMAKE_SHARED_LINKER_FLAGS_DEBUG=/DEBUG /INCREMENTAL:NO"
+          ],
+          "exit": 0,
+          "seconds": 5.047000000020489
+        },
+        {
+          "name": "ctest",
+          "command": [
+            "ctest",
+            "--test-dir",
+            "D:\\NexaUI\\out\\dependency-audit-cost-v1\\sdk-windows",
+            "-C",
+            "Debug",
+            "-R",
+            "^nexaui_dependency_audit$",
+            "--output-on-failure",
+            "--output-junit",
+            "D:\\NexaUI\\out\\dependency-audit-cost-v1\\gate-windows-junit.xml"
+          ],
+          "exit": 0,
+          "seconds": 6.795999999972992
+        },
+        {
+          "name": "counter",
+          "command": [
+            "cmake",
+            "-DNEXAUI_SOURCE_DIR=D:\\NexaUI\\out\\dependency-audit-cost-v1\\missing-audit-counter",
+            "-DNEXAUI_BINARY_DIR=D:\\NexaUI\\out\\dependency-audit-cost-v1\\counter-build",
+            "-DNEXAUI_GENERATOR=Visual Studio 17 2022",
+            "-P",
+            "D:\\NexaUI\\out\\dependency-audit-cost-v1\\missing-audit-counter\\tests\\dependency_audit\\verify.cmake"
+          ],
+          "exit": 1,
+          "seconds": 3.7820000000065193
+        }
+      ]
+    },
+    "linux": {
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-musl1",
+      "machine": "x86_64",
+      "sources": {
+        "CMakeLists.txt": "10c85b33d19446d7a2a9b6a75ae8be3d81d66a11c0c23635913510419cacff36",
+        "cmake/NexaUIDependencyAudit.cmake": "5f8810025ca1bb2c2e9526a939838740c30f0504d4e495eb7a3fa0bd4ff62bf1",
+        "tests/dependency_audit/clean.c": "ad811ccfb03f27efbab9f2dea3eb05d5fe7f9e1ac5b54a699867089bfaaa4b8c",
+        "tests/dependency_audit/CMakeLists.txt": "bce3df45070aa2bb086dd7341bc48c78659c19feb1b2f4a2c59e9a33045b0d32",
+        "tests/dependency_audit/forbidden.c": "41f92d8cae54bca8106bcd65bf2b1c6ec0563fe02f2f10477f4222cd63e51f6c",
+        "tests/dependency_audit/forbidden_import.c": "c2dc51db3bd88866174f12f036f949384742ba5c31ae63dd398557b28575e6fc",
+        "tests/dependency_audit/verify.cmake": "f64454acc1346b485498fa6b8f354125ef875b15d58ab7243e9174e39a6c2771"
+      },
+      "steps": [
+        {
+          "name": "version",
+          "command": [
+            "cmake",
+            "--version"
+          ],
+          "exit": 0,
+          "seconds": 0.12009589299999845
+        },
+        {
+          "name": "configure",
+          "command": [
+            "cmake",
+            "-S",
+            "/mnt/d/NexaUI/out/dependency-audit-cost-v1/portable/source",
+            "-B",
+            "/mnt/d/NexaUI/out/dependency-audit-cost-v1/portable/build",
+            "-G",
+            "Unix Makefiles"
+          ],
+          "exit": 0,
+          "seconds": 0.32059961899999934
+        },
+        {
+          "name": "ctest",
+          "command": [
+            "ctest",
+            "--test-dir",
+            "/mnt/d/NexaUI/out/dependency-audit-cost-v1/portable/build",
+            "--output-on-failure",
+            "--output-junit",
+            "/mnt/d/NexaUI/out/dependency-audit-cost-v1/portable/junit.xml"
+          ],
+          "exit": 0,
+          "seconds": 4.8834605
+        }
+      ],
+      "scope": "Focused changed configure-time dependency-audit fixture, original six cases and60sCTestdeadline; not a full native SDK/sanitizer rerun.",
+      "terminal": true,
+      "ctest": {
+        "name": "(empty)",
+        "tests": "1",
+        "failures": "0",
+        "disabled": "0",
+        "skipped": "0",
+        "hostname": "",
+        "time": "4",
+        "timestamp": "2026-10-21T14:21:33"
+      },
+      "compiler_detection": {
+        "clean": [
+          {
+            "path": "build/dependency-audit-clean/CMakeFiles/4.2.3/CMakeCCompiler.cmake",
+            "sha256": "107f99106348c9a53f288c1537e7f116642213a9a98745b05341cc3bc54aec30"
+          }
+        ],
+        "link": [],
+        "link_option": [],
+        "header": [],
+        "header_import": [],
+        "appkit": []
+      }
+    },
+    "macos": {
+      "platform": "macOS-26.4-arm64-arm-64bit",
+      "machine": "arm64",
+      "sources": {
+        "CMakeLists.txt": "10c85b33d19446d7a2a9b6a75ae8be3d81d66a11c0c23635913510419cacff36",
+        "cmake/NexaUIDependencyAudit.cmake": "5f8810025ca1bb2c2e9526a939838740c30f0504d4e495eb7a3fa0bd4ff62bf1",
+        "tests/dependency_audit/forbidden.c": "41f92d8cae54bca8106bcd65bf2b1c6ec0563fe02f2f10477f4222cd63e51f6c",
+        "tests/dependency_audit/CMakeLists.txt": "bce3df45070aa2bb086dd7341bc48c78659c19feb1b2f4a2c59e9a33045b0d32",
+        "tests/dependency_audit/forbidden_import.c": "c2dc51db3bd88866174f12f036f949384742ba5c31ae63dd398557b28575e6fc",
+        "tests/dependency_audit/clean.c": "ad811ccfb03f27efbab9f2dea3eb05d5fe7f9e1ac5b54a699867089bfaaa4b8c",
+        "tests/dependency_audit/verify.cmake": "f64454acc1346b485498fa6b8f354125ef875b15d58ab7243e9174e39a6c2771"
+      },
+      "steps": [
+        {
+          "name": "version",
+          "command": [
+            "/opt/homebrew/bin/cmake",
+            "--version"
+          ],
+          "exit": 0,
+          "seconds": 0.005564791999999999
+        },
+        {
+          "name": "configure",
+          "command": [
+            "/opt/homebrew/bin/cmake",
+            "-S",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/dependency-audit-cost-v1/source",
+            "-B",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/dependency-audit-cost-v1/build",
+            "-G",
+            "Unix Makefiles"
+          ],
+          "exit": 0,
+          "seconds": 0.043491542
+        },
+        {
+          "name": "ctest",
+          "command": [
+            "/opt/homebrew/bin/ctest",
+            "--test-dir",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/dependency-audit-cost-v1/build",
+            "--output-on-failure",
+            "--output-junit",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/dependency-audit-cost-v1/junit.xml"
+          ],
+          "exit": 0,
+          "seconds": 0.44106825000000005
+        }
+      ],
+      "scope": "Focused changed configure-time dependency-audit fixture, original six cases and60sCTestdeadline; not a full native SDK/sanitizer rerun.",
+      "terminal": true,
+      "ctest": {
+        "name": "(empty)",
+        "tests": "1",
+        "failures": "0",
+        "disabled": "0",
+        "skipped": "0",
+        "hostname": "",
+        "time": "0",
+        "timestamp": "2026-10-21T14:23:22"
+      },
+      "compiler_detection": {
+        "clean": [
+          {
+            "path": "build/dependency-audit-clean/CMakeFiles/4.4.3/CMakeCCompiler.cmake",
+            "sha256": "7665179024da0ed213bfe9604048849ef1a3834ba77f04b5c7262bb3250b22c5"
+          }
+        ],
+        "link": [],
+        "link_option": [],
+        "header": [],
+        "header_import": [],
+        "appkit": [
+          {
+            "path": "build/dependency-audit-appkit/CMakeFiles/4.4.3/CMakeCCompiler.cmake",
+            "sha256": "7665179024da0ed213bfe9604048849ef1a3834ba77f04b5c7262bb3250b22c5"
+          }
+        ]
+      }
+    }
+  },
+  "sdk_input_identity": {
+    "files_compared": 352,
+    "only_change": [
+      "tests/dependency_audit/CMakeLists.txt"
+    ],
+    "current_hashes": {
+      "CMakeLists.txt": "a4889f9a9b206a54c0860a15ee690b49952c14ae42a6e03009b00983dd2e77bb",
+      "cmake/NexaUIConfig.cmake.in": "2a7d0e98346bce2826e60959a60712825800e6824008c608a0d3cfe62e960bff",
+      "cmake/NexaUIDependencyAudit.cmake": "5f8810025ca1bb2c2e9526a939838740c30f0504d4e495eb7a3fa0bd4ff62bf1",
+      "cmake/NexaUIExampleFont.cmake": "fa4a0ab48ccc0f2a477e6178cc40b44c16c343831c80b756e78e673690945cdb",
+      "data/unicode/18.0.0/BidiBrackets.txt": "4b3b62e4a14b84ee752808c810c602534921c09a4a1bf78cfbee566d66c125b3",
+      "data/unicode/18.0.0/BidiCharacterTest.txt": "045b24d2c8ab066951bd32fe8c6b4de34647f72b5b1c7df0265f24ab53573e01",
+      "data/unicode/18.0.0/BidiTest.txt": "9af2f882a4ab50912e388f069a673b94eacd82fa6d07d20a3ff7f3c759e905aa",
+      "data/unicode/18.0.0/DerivedCoreProperties.txt": "09c928886a178fcafd93c29e4bd59073a058e5a100b716d425cb563ab50f68c9",
+      "data/unicode/18.0.0/EastAsianWidth.txt": "a0cf29eacd00cfcaec4381c6b7c281685f18dbb4e7ff82b4076ccb342ca839aa",
+      "data/unicode/18.0.0/LineBreak.txt": "ae8cf1970c73f3f1a12d77852df96c4b2b1723ca8b388e36bb5739250c6849de",
+      "data/unicode/18.0.0/PropertyValueAliases.txt": "06c4c8eaf7b0bf34abe73b113da1215bd784ac254d4c223600b90267caa4bbbd",
+      "data/unicode/18.0.0/README.md": "e5bc9a0df17d6ec1129f63fc460b8018a3a9f74c14c38ed566991a020b16b49b",
+      "data/unicode/18.0.0/Scripts.txt": "0071fd81b6aeae25f6e8bce8efec3066a6476a91b49bdb2f52dc76e817862a6a",
+      "data/unicode/18.0.0/auxiliary/GraphemeBreakProperty.txt": "0839dcb79e4ac639ecd538b1abf7c9d22e3f9dd265b7e182d33627aa4d75b45a",
+      "data/unicode/18.0.0/auxiliary/GraphemeBreakTest.txt": "b0cf047ee94485bbdc846de2b902f5f8a815f6b674f9d04223cddadd91c9df31",
+      "data/unicode/18.0.0/auxiliary/LineBreakTest.txt": "fd9ff9eca411080085b41471bba79ae19d9db2e16924f9770b8509f1affd3f95",
+      "data/unicode/18.0.0/auxiliary/WordBreakProperty.txt": "8dbfa17063e11084201f33c3e76d485d3b9166930c71db8e39ed1c9234171aec",
+      "data/unicode/18.0.0/auxiliary/WordBreakTest.txt": "3dd70c071781276067c680d87303f60434adce7b067bd063194af374edad86a5",
+      "data/unicode/18.0.0/emoji/emoji-data.txt": "80d00f8e616a0ef27fd6b8de3b758c06383b5d917e2977709578e68baf733bf1",
+      "data/unicode/18.0.0/extracted/DerivedBidiClass.txt": "d9e23222522551348ea1ccfbb4f62efbf98982afb95840f8959c08ed992c5607",
+      "data/unicode/18.0.0/extracted/DerivedEastAsianWidth.txt": "f4c7bc4537a71e12452f6347ecbbc71c31cba21b5190c92be1ae296b0ef32b09",
+      "data/unicode/18.0.0/extracted/DerivedGeneralCategory.txt": "d6b151d2d40ee9b1876d26f417980f45ffae47b6055ccf7203cb31f07a030f94",
+      "data/unicode/18.0.0/extracted/DerivedLineBreak.txt": "e015a6d4bde8dd0f8b72bf15ac9a4f588146ce6bc0bf8980e9dae8302cdbdc28",
+      "data/unicode/18.0.0/license.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "examples/00_headless/CMakeLists.txt": "1a701e7ce26764a32b5bad13e3565b2354de91177de56ea86ad631731c5ec15e",
+      "examples/00_headless/README.md": "d92ad2ad008f59b79603991b2e39f94bd722494a32735b4a9fb0533d904893f6",
+      "examples/00_headless/main.c": "220296b23500c91a4e4e784c17c90f95f71d9b7d5e016e6b21b061076150bd63",
+      "examples/00_hello_window/CMakeLists.txt": "5a06c95835d34470e310a7457cb62854f4b9dca2ab7f756ccc17c973383d3786",
+      "examples/00_hello_window/README.md": "1b9079b4b19b08ce642a56224481dd934e3a4b9c333c496b6543be8fa8f463bf",
+      "examples/00_hello_window/main.c": "c75096fb2471b5cc5f4c73b3d9f929b2b537bbb4d10394efdd762079c158a87a",
+      "examples/01_hello_ui/CMakeLists.txt": "551ef26283b3471836ea35a2a967915060796bd4773be8134f7cce5b4146e8a3",
+      "examples/01_hello_ui/README.md": "8d5ff4c35d928024a1d3081fdb15f3ebef281f855124db54d0432256a5cd82c0",
+      "examples/01_hello_ui/main.c": "3db5d957b1f1ece68a7b53f9e6673cbce975aaffc3e3443d47b52e3d9b547b5b",
+      "examples/01_hello_window/CMakeLists.txt": "bb7d00ee4b5f50b33b8313f1e60afb21d55fcccfb7131a71a4f9033d18e8658f",
+      "examples/01_hello_window/README.md": "82213069040338ea4ea4dc33d9d29498425dcee7906c5c39d1a5f57868babee3",
+      "examples/01_hello_window/main.c": "2856c46126054ad5b903e13e1c72d1ac76683012df78cb69a17babcde8c9053a",
+      "examples/02_buttons_and_input/CMakeLists.txt": "8fa8d32b20f76a32c91ed8577f6e39e72703d44cceb57d16a5b952b26f314c88",
+      "examples/02_buttons_and_input/README.md": "f5a7f124e3bfbdf325e28e5145b00020d15e0962ec314baf6bc7300735a9c1da",
+      "examples/02_buttons_and_input/main.c": "b9d7b747967f90de474b18a68e841139df01df6fff803d2ea4a8ad4179d135f5",
+      "examples/02_layout_headless/CMakeLists.txt": "92d2f2b538adf9aa3ba933de47f90999b9f947d12ae84e03633bcbbd29541966",
+      "examples/02_layout_headless/README.md": "08f98937b03073a431899eed57d67e39cf513c90ea1f0b823bbcf5229329ee0e",
+      "examples/02_layout_headless/main.c": "96665d5dfe49992ac15f2cba32ba6117396307c4461112fdde4f37cc5af0854c",
+      "examples/03_interactive_region/CMakeLists.txt": "083fb0164fdef102a8632615e382541f1611c9a91c17b921c84f858be9238776",
+      "examples/03_interactive_region/README.md": "6f05a11535728455d8a98999a7817d6cbbb97b9614484aba0ceb24bb05b22a50",
+      "examples/03_interactive_region/main.c": "7a0e770d4ceb99d67daf9d3e2fa54db81ad09775813454d19008d14522e99310",
+      "examples/03_layout/CMakeLists.txt": "945e9b5601562ae406d27b2f43e78c1208b9e122b485472a1d298093963bad57",
+      "examples/03_layout/README.md": "acf8f82895fee9db1ebcee011f569729b96c0576ef4e4cd7ddc5394cc15e11f2",
+      "examples/03_layout/main.c": "b1df69b0e03b2b48993b3e4718aa704d9322b340ff48e94766ea8a0b48bdc93f",
+      "examples/04_font_inspect/CMakeLists.txt": "59b7394243767ffb72323e4a088f270363847f5d7aecd50533bbe173d6960ee4",
+      "examples/04_font_inspect/main.c": "c58acd6b03b0369132e64d0784b3ebcbfedc17400cfaab2668226389e0b12a9e",
+      "examples/04_forms/CMakeLists.txt": "94401b4f6df7436a59e0b7315070f3cc7fab1ac567b37b527cf7f0d7db06e758",
+      "examples/04_forms/README.md": "8e7d6cf440e2e8ac78106c6929be58ea3afcdc182bf25e09b459237c56086237",
+      "examples/04_forms/main.c": "868c0312937fb0b943be366800942748572777ebd910a623eb5ee6bad1deba3f",
+      "examples/05_glyph_raster/CMakeLists.txt": "f85d2b73f2a507b1f767f25c8ec117c1120732e8573e09add644c8dc77d48071",
+      "examples/05_glyph_raster/main.c": "0bb8e3dc5a7f209e0e691a4a1f4f207f4ffc5688b48014e60d529497cbf9b3a7",
+      "examples/05_scroll/CMakeLists.txt": "05f69c789f19cd0cc57163c889079fd62c6f90811dabbf682e6d7c962d5da31a",
+      "examples/05_scroll/README.md": "7ae3d07e0326ea72b83f3352c889794c3a07287807ce1461b551231279b6cd69",
+      "examples/05_scroll/main.c": "6b69d73291cd4cb4879d69d45039eff603dae7b11b1f28e709d0049965a771a2",
+      "examples/06_font_fallback/CMakeLists.txt": "175f7d8d85e3f52a5887783a5a07c0c8659f58ebdc14748c962d9708749bf19f",
+      "examples/06_font_fallback/main.c": "07c56097d9b068d7ce9ee5bdd53824921a10f4300017ab798ca3e96280b66de3",
+      "examples/06_tables/CMakeLists.txt": "4224e69efd274050625650142a5aef164a7071fd3cb4ac856b1ab88d5ab4127b",
+      "examples/06_tables/README.md": "8a5a407d9db29933dcbae9628295849d4c85f49c9cea6f01cc8b21388cd5763d",
+      "examples/06_tables/main.c": "5c2b08ad3262ea4b4afd8b987e84fb8cb324c281f069220eb9b5908f07e2201c",
+      "examples/07_text_editing/CMakeLists.txt": "f97b4be74de2ba36248cb8c89aee71549c2d3f99f06d683a1025c18ab151bb83",
+      "examples/07_text_editing/README.md": "3e4964349d72464e65d9775c60470ea637597c684736f219e152cc12fd5f5693",
+      "examples/07_text_editing/main.c": "77cc671c702b22b6312181d7e957f500f2722cfbcdc938a0552deff155303dc6",
+      "examples/07_text_headless/CMakeLists.txt": "e4fc5fa58991b99fa6dce5e9a8b63f62221a595ede1899641b632e46c32381d3",
+      "examples/07_text_headless/main.c": "2149ff15dc15f96317aa35f4ff2a6c62a9541eb28672ce90c93cf3b7598fac89",
+      "examples/08_themes/CMakeLists.txt": "3240a77e23c29084d5f47bb9ca8623fd045a0d9efe065f0ca60be1572357c26b",
+      "examples/08_themes/README.md": "30002353a7a9cb4ebb9c70a7f95d023d160b1820984ebf5dd47b4285ee658761",
+      "examples/08_themes/main.c": "201b8e9993a0faaa1f0598ff6d46ec34a9cbf82500e9999ab00d9735e7fb2433",
+      "examples/09_custom_widget/CMakeLists.txt": "5516f144024f18992cab297db54ffb16e424e6945c1c69fafdbbfefd8f7892e2",
+      "examples/09_custom_widget/README.md": "deb485f38900f1cb639fe55e6717b9246c135344539c107f0f149fabaee7dde0",
+      "examples/09_custom_widget/main.c": "406f93b78f12532814a65b5c76a93df08c8d5f6b5962fe76ee75e0e64e0e220e",
+      "examples/09_inspector_headless/CMakeLists.txt": "3c53a56088c2b1792b6238182bba9a3e09d9a74d3b824a2ced785bda9dc91957",
+      "examples/09_inspector_headless/README.md": "f9e4bfed0313c3c2c5469285904fbffda8c7d4f6ee7585aa2bbf0855ce6f6575",
+      "examples/09_inspector_headless/main.c": "e813bf180ceb83bd0e6f55d539c8d18eff27b5137ea85ac5776d6eaa679a09c5",
+      "examples/10_docking_editor/CMakeLists.txt": "e23d71e9a1afd7b3b1bb8c9f1a34e4703487f793acb70b1735893756aebaa9b9",
+      "examples/10_docking_editor/README.md": "02c99e1a530910da464de4a1e68a7692cdb9297f094b195c0abf9b33ed134d12",
+      "examples/10_docking_editor/main.c": "ee64dcc8f022cc26e738dde61f473f5067c8a0ef2dcdb5b2672a477864d9d990",
+      "examples/10_native_clear/CMakeLists.txt": "12cc5fa0b13f6660fc6426842cf142cf0ff7d2b5c39fe49a5000de21cc9dcff9",
+      "examples/10_native_clear/README.md": "7a071c0c36576c1aa409f2ef91a84eb91f04e173ac8d7b54562987cc34255a57",
+      "examples/10_native_clear/main.c": "abc06da822ee8d4d85126f36b74abece38c5c291386d3f2b21d794027d2cc645",
+      "examples/10_native_clear/main_linux.c": "99d9d3186d5dcd596e875fe40b7cf40bef7003da4872717c0b15be343e1023bf",
+      "examples/10_native_clear/main_macos.c": "6019818af53d9be4d788c7273887c93d95263492250f63d3f4f40e098a42851b",
+      "examples/11_multi_window/CMakeLists.txt": "f33813dbe3d0dc37646ad6c4d3095d97691133cc3580e6dc5e9b0ec0bf08871f",
+      "examples/11_multi_window/README.md": "611e3f979d452e3c5886116093a322967ffaa6c133e11a1e5292765e6452c6ff",
+      "examples/11_multi_window/main.c": "e45a72c18724625d1aef700c3ecd01a72ee0325c30da2dec872de4b2f64025d5",
+      "examples/12_accessibility/CMakeLists.txt": "eca5357aa4a2743d43531bd07e842bf669212c87d8a0075f6cbf0b0237092111",
+      "examples/12_accessibility/README.md": "b836a8c60b15e17dd2334d066e53ba3f9df605ed85c3bfa5df5eb7cbcc530a8c",
+      "examples/12_accessibility/main.c": "b851f36bf67417c7890fd7dfc4ef48786de11ccac160c4e06045f79d1400db94",
+      "examples/13_realtime_plot/CMakeLists.txt": "74d62c73ab74909c1c571a5f81c25e5c45a0deda35e254ebed79d6929e82209a",
+      "examples/13_realtime_plot/README.md": "12c5479f19007ae8281c54110b5c9ed57113c22e1a797a49d40549d6b1ce3dec",
+      "examples/13_realtime_plot/main.c": "7f351541da1311b90c5bdbfa63f5f9669107d804d8ac9d5d9d96f917bd6bd942",
+      "examples/14_simulation_dashboard/CMakeLists.txt": "c8663003799f687f75bfc41325a35993b4b68a3c3a3728196c33af141b95afc9",
+      "examples/14_simulation_dashboard/README.md": "94d7bcdf67d6dfef201575cba978c3bcf82dc473e8dba035da1551b0688b6d81",
+      "examples/14_simulation_dashboard/main.c": "8d7e9ce597a9f5f32b108ae1512ac4557d0351f7779699808daf0058a893fc3f",
+      "examples/15_3d_viewport_shell/CMakeLists.txt": "72da273a9613c0863baaa7d773168e2728a73340d48720b09d5dabee9bcb955d",
+      "examples/15_3d_viewport_shell/README.md": "e0d177160c667d5713927d190981cbf5d638a6eb37659d9da132374e96dec1e8",
+      "examples/15_3d_viewport_shell/main.c": "c2db556a3233e2f7e95e0714c070cba7d89328c3a01a7b372cc60a3a68a46873",
+      "examples/16_text_density/CMakeLists.txt": "f01efae9100b052a39b8ee9d0f7317eb2de913e6c0de239572ea474383f6f237",
+      "examples/16_text_density/README.md": "5def488280ab5c5347ba6cdbe4bee14d14de79839f5903fb1c40cf434962ef92",
+      "examples/16_text_density/main.c": "f4843425765673d7adec731220f319bfaae3b7ca2f39c5c381750aea83627ab2",
+      "examples/17_widget_text_density/CMakeLists.txt": "86844320c7ea20818b1d609b31b2d75f61a3189a211b4347d4db67a7459c1471",
+      "examples/17_widget_text_density/README.md": "d69fdfa03d3479ccb10b8af7137cab85df3245a25d663ab44c58611081f0e438",
+      "examples/17_widget_text_density/main.c": "8ec417727d43a355f8b09f3a8a74dc8f7b5d18d8b94df203ffd480d3ee141a9e",
+      "examples/nexacloud/CMakeLists.txt": "33ee386ec3bfa59e9fcbe574b53091d0064198471a1a4ac7746f745df9c32b24",
+      "examples/nexacloud/README.md": "5715ab96bb4425ba43953bc765149668e9cc575fc2e0a628c16e7c8a7b377f9f",
+      "examples/nexacloud/main.c": "cc625566b9e8f81b5e1ccaabaf690bde1401d1326322eb2a0b4214bee8b84312",
+      "examples/nexacloud/native_linux.c": "7c8082ee1154cd1b050e393fc98076702878d62f576a67a946207b3c5ccd4f74",
+      "examples/nexacloud/native_macos.c": "00d2e17fd4726fb90dc85c723db136fdf63a1b973b403f52c1cfdb007bed83a0",
+      "examples/nexacloud/native_reflow.h": "286607066e6d21558158d941f939b4fb29638a593bba8d4ffcc2ca406a7c875f",
+      "examples/nexacloud/native_uia.h": "cc55e1eb1454d290f3581e814721388d38b745dd6a0163700e61be7d3cc40fa1",
+      "examples/nexacloud/native_windows.c": "96bb04d811d50257952c5bebcd67f204f16efdce29e37143fe66e65bacc61d57",
+      "examples/nexacloud/profile_linux.h": "fb2b8bb3f2febf149c7856d6343cb4301fe440c5c59ddd41edd5a4ff5048341d",
+      "examples/nexacloud/profile_macos.h": "2da46bf0740b022374e4029d0ebf1eadd81b6cf887f0733c44a5eff403b70920",
+      "examples/nexacloud/reflow_test.c": "5042f5c7164feccca32115314e41a88feb506bf67a6dad52b7a956a7c8f5cec8",
+      "examples/nexacloud/scene.c": "044043db90acbb931aa698ae1341b636920777558a18b3d937cb8cec43bced50",
+      "examples/nexacloud/scene.h": "707c1aae84f441f560a388c50a582039a108670ba0650222d7cc960a4377540c",
+      "examples/showcase/CMakeLists.txt": "d52d3c31263f63da8ff5d1d480f7556838c417ab21bdce612fde1120a457a48d",
+      "examples/showcase/README.md": "07604a67543d8d84e7cab9c86ae7eb063926eb1dbb9802f11490905e103af3db",
+      "examples/showcase/main.c": "9710528ef6a5faadae69e2be7c336ca09cb1d48bd4981fc5c29f77a7081c9565",
+      "include/nexaui/nexaui.h": "d10180f1e2bb5131d00cc5ca628836b293af2eeb9b479ed3aaa15d1c6f274988",
+      "src/arena.c": "455b5b781ac8c46131dd6abcfc756e198566e6924a917bc27a2189ab97ed09ab",
+      "src/bidi.c": "aba4a4a819e529f348afcb3b28dd25bf7b4f9a74e0054f3b8463e12d4470d910",
+      "src/color.c": "e67d19e5ec779747fd0cf0e9f6e01f6bf59d8aa13a72338ec99a279feeeb3dbb",
+      "src/context_identity.h": "8ab6cce5e2f2b0d071aa06b17d4d1cc8a4bf7f276ea53a3d0b67f9072a707a47",
+      "src/docking.c": "da9ee82296bfec1f07a6f518b55b41a263201d5e82446374caef15f2787ffb31",
+      "src/edit_shortcuts.h": "e0a485b50207b6d5c69125c0c85a285c879beef049fd3fb95224d8262ce70865",
+      "src/font.c": "9b4a85c7cef4d7461f1c1a9901db071e8e7838ef2310ae014fadff44defd3f0c",
+      "src/font_collection.c": "801cbb9b13804dd6ea72d6de1e394109ac455db38f011d366b531968cd6128b4",
+      "src/font_internal.h": "8d295cd3906b753749e04ab0ccc0e3a496d75481565def68ec95ffb65dab61e1",
+      "src/glyf.c": "1c6cf1261094be2af8af7b2891f37e3173db60256f3b51d491d87d24b8f770cb",
+      "src/glyph_cache.c": "c49fb0653565175094fd6c54870fcedf6b6c74b2a270637c13ec02a259ed4251",
+      "src/gpos.c": "9a6700b5c6c86f2c3e34cd529ce7012e0fc994333e4c36d65e06c87377294121",
+      "src/gpos_marks.c": "80b604eddc5e3aa9b013f433337d411cfba7ac6b849adffff7826cd7e10aaf4f",
+      "src/grapheme.c": "75bb15d84edd0c0ed25551515bbc0ae766565322ce357bd7bff5584ee509ce44",
+      "src/gsub.c": "ba07aeb7734bf4887e2d0b08dfdd891ef3f93b4fd770a04801534100c8c0f2ad",
+      "src/gsub_context.c": "30c7f6ddc0892bc6124cd96ceb73d5972086c5491c837dce3798795f0cbffc39",
+      "src/headless.c": "108f4e89fab9a22bacd76f519b8b09d300a8363e191d111fd9c9e207cd702b87",
+      "src/internal.h": "10b5a993ab81d8a7df942a683b31ce7d6d596902d2dbdf12fdf500e519e18b7b",
+      "src/layout.c": "37e69d2a353022262850f6be43996793d6098190e8e1d641a21fc733f56d2173",
+      "src/line.c": "460fed38f6b7eeafacbdc946d081e8328d10fbc3cd550cb1f344694f21333968",
+      "src/nexaui.c": "599b1a23a4febfbc3e7be36a417539617312fa30b946739fac4bb31e00ce38db",
+      "src/ot_layout.c": "1b65b12459f27b4e13c03ad1d2fcd8bc608b744e51eadd8e86924afaf0424fed",
+      "src/ot_layout.h": "3aee250bb80c926841ebd1f62b87c241c62730e51f105d2724b5800a82a70408",
+      "src/paint.c": "1e9f63c9e72ec843da28bd636d700404b9228137bc3960607063145370cb779d",
+      "src/raster.c": "520337ee77535c6e9a0ea868eff9e70e5fdd67dd80e8cbbbebda7fd34952737e",
+      "src/renderer_backend.c": "bbd71b31eaa5882d73f662221719cc77fb160433f31b1d0e99bd1a4ab477c122",
+      "src/renderer_backend.h": "e0b2a713cc7e166db9d45f2b275062e9bc80ad05866215167dc034035664fa0c",
+      "src/search.c": "5bbf0fa97e329f549aa16052bfca81a51ab1927c7af34a218704757bf220a8b6",
+      "src/secure_zero.h": "f4771749f99dadc0293ba3b16430ee5010e0acf6dcdd69ec6da96e28174da231",
+      "src/series.c": "eee5bf45459e58884884fe3aa3fe3ecf309ee62f3239432571736520801d4f41",
+      "src/shape.c": "3f467eb8156bce480cc5652d8560b0be6191b8246bafdc3f5009c8c0be256088",
+      "src/sim_channel.c": "e98902157a05cd774fde69296a215d3fe2871eb943e5074b2d01f503e97da666",
+      "src/snapshot.c": "4290c5f3eb3ec8892771aff44d4466cc9dbcee5d976081640b00e62db3dedb80",
+      "src/snapshot_lock.h": "e905bbd43d37982011e16795a682cd229439cac52a99bd4a190da63d95eea2fd",
+      "src/table.c": "63d2583f12e8f2de6d5ecb55cad65e8795c18aba99fbae3d2e4dbe6ade4eba8e",
+      "src/text_buffer.c": "d49fe02f5b010ba0d7a4587b5bd5ce7c29a6a927b94647828867f6a156f57430",
+      "src/text_command.h": "babe69dba655f76dde36598d6367a734d26f6dad5ab869c85a6d7c50e7d3b7ad",
+      "src/text_layout.c": "9b4dd00620868f5332cdd910d91814a3160ae94c6d2f89a9bd2077c63b64e84b",
+      "src/text_stamp.c": "cb2f3f0175f04918cd356d7fdbbd2ebe778c91dd3ec0cdd5506991f9776210d1",
+      "src/theme.c": "0c470e92d9c608a219251ae1ac245d3349244e39f9aeb0e6f703dc3bebe69cff",
+      "src/tree.c": "ff56eb9ab0853449b012b249a0f2ae4f4eff8393a94384e5568ceb3a040127f2",
+      "src/unicode_data.c": "92625182bf70509b7530484a67f1c688ffadea43bca0f52e8c1a08c84677bf79",
+      "src/unicode_data.h": "e0a086d149d1d945cad59b718e26d29aa38fd29a92fd417801833487a9ee0efa",
+      "src/utf8.c": "5817dec51c1bdffd032fad4acc3a14d24dfee89413b5e0506e55ed0129f3091d",
+      "src/virtual_list.c": "b5f348f996c4a7498ae5acf43af56a8c2ae0012c9468da7e9888f205fd939ba8",
+      "src/word.c": "a30b7b989e5c379f6c99b2be2efa419f04a5cfdaa032b50fc8545edca02fb5d0",
+      "tests/add_subdirectory_consumer/CMakeLists.txt": "c458db4c5db110b29113a2b55d88a149137cec23eeff6f9b5f2eb6bab6d8f2c8",
+      "tests/baselines/README.md": "cd46392968418dc10f02bf11b8279b52e00f72f0bb91569699285cbbd194b8ce",
+      "tests/baselines/dark-active.ppm": "0da1d11e72d340b5d80817e788eeeb373cdf8d6c06babe3f85814ca2c8a6ec80",
+      "tests/baselines/dark-idle.ppm": "789308f1662620d88c7d55b6024295dd60a36a283391300e7a24b3b3de31f779",
+      "tests/baselines/high-contrast-active.ppm": "96f8a053fdf60a5342fcf5226522e29419f32abc9d2114f368bcf1011d95b19d",
+      "tests/baselines/high-contrast-idle.ppm": "3129c2a78c2331c21031767e7a11469f2ebd7e58d1dca9a7ea6fad9983280d8c",
+      "tests/baselines/light-active.ppm": "eb9a8775af270e05bd7888ce7f9f7a4099eeca761b65d915d0475aeabaf693eb",
+      "tests/baselines/light-idle.ppm": "da7e06172eecddf7db165a707e9ab24760595f2cabdc0f2defd2239b4cf899da",
+      "tests/baselines/plot_dark.ppm": "996bf64a9e367cebf8ee2456cc60e50a03d1932daabd3189e308dadedbf7c37d",
+      "tests/baselines/plot_high_contrast.ppm": "82e1f23d8a85c9622db7f2e6b4741fa5593a68d9ef3d16a07ceded856e9a1bb5",
+      "tests/baselines/plot_light.ppm": "abc97b2f3cdd783370d5ced76817f0ca4efdce09996c5ec1627e0c1aaabb85f1",
+      "tests/baselines/telemetry_dark.ppm": "ea7629bbb5a7a6216e3e3310911bb60f0abead1a131d70152e991069f26e7723",
+      "tests/baselines/telemetry_high_contrast.ppm": "c07a80a2e197e3537dbb4e216c25a8c705660dff8ca21c041d067ce7b29ac127",
+      "tests/baselines/telemetry_light.ppm": "c9a669c6df462e9b842ff1565a69094811aa3f111449561c3b164c0a075d015d",
+      "tests/check_nexacloud_orca.py": "1bcea1271a6147627577bfb4d0e95493fb2ebd2b0dd51c4eda712ca5a97d6051",
+      "tests/check_sanitizer_probe.py": "06e2a359ee421a7a81fba7a4377a1e6ee39221fbc2f478cfc3f9e2b70902d4fa",
+      "tests/check_wayland_results.py": "64709b1ec6c84b46f17568febd04142f3b67ea20ba4f243328e4d29b4c08185c",
+      "tests/check_weston_fixture.py": "f575f62cb1124df97c01a99233b8b9242e51eb9e2d897dbc4ec83b54d192104e",
+      "tests/d3d12_paint_diagnostic.h": "6c32a565613fddf5c46ceffcf7316ca65beebce5e898ad8f4d4d5f759ff69f61",
+      "tests/dependency_audit/CMakeLists.txt": "bce3df45070aa2bb086dd7341bc48c78659c19feb1b2f4a2c59e9a33045b0d32",
+      "tests/dependency_audit/clean.c": "ad811ccfb03f27efbab9f2dea3eb05d5fe7f9e1ac5b54a699867089bfaaa4b8c",
+      "tests/dependency_audit/forbidden.c": "41f92d8cae54bca8106bcd65bf2b1c6ec0563fe02f2f10477f4222cd63e51f6c",
+      "tests/dependency_audit/forbidden_import.c": "c2dc51db3bd88866174f12f036f949384742ba5c31ae63dd398557b28575e6fc",
+      "tests/dependency_audit/verify.cmake": "f64454acc1346b485498fa6b8f354125ef875b15d58ab7243e9174e39a6c2771",
+      "tests/design_a_fallback_scene.h": "adb523b3c52f4c3cf18f3a97707cfa5d8de335c93023abffe34f89fd5d2fcf2e",
+      "tests/fixture_font.h": "d91fc12e900ae0a0986ad96250c691837081f7f3992870fc870ea9026ca215fd",
+      "tests/linux_atspi_client.c": "1575c211cfea98c1606b013a582648c130ee845874c7180b2538959c8a92554c",
+      "tests/linux_atspi_host.c": "ec88173a714c4f7d50f2d4cba79a2cf0217bdf7084c2751a322cc8d9bd146075",
+      "tests/linux_dbus_missing.c": "63d4ce4a5c60dbdd5bc060c19f7f4ecaf53647f5f3baa735c6dd2c574a9a7c6d",
+      "tests/macos_ax_client.c": "7c47230ccccf6b6480c69a8c0cedc3e1264ae8bbe9070af0434bfca0dba32b14",
+      "tests/mesa_cpu_dlclose.c": "4a730083dd69bc4e7d591f05fb816b9543bad29f8a54880e3978dd6b14d854cf",
+      "tests/mesa_cpu_lifetime.c": "a84b4eb7c28f4010ff0289d6a475c0cd98ac8801a50de34f0735e76c3da7c5d0",
+      "tests/mesa_rtasm_lifetime.c": "f9e0680c97a57d2de07da6e32e36dd4e97db9adfdcbb24833ba6f189aa05d210",
+      "tests/package_consumer/CMakeLists.txt": "7fbe77c89139ae5b30877218d0478144451a9fff6b56ff79cf15e59f92de8916",
+      "tests/package_consumer/main.c": "6d3fb644d78a748cc3e231fc15ed7b49f68fb4bd3ce65fbe694ea27f00cd45c1",
+      "tests/paint_scene.h": "d5d6c4be2381ad30fe2dc552a8f8951ab0a5cb6f7db0efe9b6a09b72a0b15819",
+      "tests/probe_font_marks.c": "caacf20c84ba908d67a2ba31f9c610b383417b5f2e7436e2ec9e78913ed2935f",
+      "tests/reference/headless_scalar.c": "cdb7ed21072a9e7e65b37f60338850357f189eb2e6b44138d1d457174bf0e0db",
+      "tests/run_atspi_native.py": "c23ed950a264b492f1035cc697d27ba378699b556c4d4eb9a4f9cc4a2e530ff7",
+      "tests/run_openbox_native.py": "c0a7e70d61a67739fef0d24488c5a5e9c63de78866823ea4c6815128476d0aac",
+      "tests/run_weston_native.py": "26747059269ba85d804af1cc5c64926f9cc3a8076206b86a27605dd34e64b577",
+      "tests/run_xvfb_native.py": "cbfd8c56836d63a3e6de4bada8d882e569a59acf0dad16c2f394b848ebddf45b",
+      "tests/sanitizer_probe/CMakeLists.txt": "4bd23ef71951b45c043f583db8194561b3364c0f29712210192f8cda24b1df8c",
+      "tests/sanitizer_probe/heap_overflow.c": "a8b15a1b74bddfccfa477fc6b075831fc5b796a73470e286ecedc328273cb7ad",
+      "tests/search_font_fixture.h": "c899cac2c4d237cfbc3a76a7f9342d40b23333ae16c3750f1beff93f1fdc9027",
+      "tests/test_animation.c": "773d4bb8fd156d45196962ada7f64ae6d3cf1e62e1b74a2fc0b6a8aa199614af",
+      "tests/test_bidi.c": "e73e3fac7358644b8dfabb3fa2845054c82336af265a63f0867aafaedb94f684",
+      "tests/test_bidi_types.c": "e9b0c289279cf7fdbff954d54acb1bebccc43797752b71606c5fecfa0ca27c29",
+      "tests/test_bitmap.c": "22c514667d303da0061ceb56dac04e9b55d537317241e5142ad3eda6fe5493a0",
+      "tests/test_canvas_cache.c": "939492daafbdf6abe25d534276fca273dd5a48e09ab7e725707769cd1d8a96f9",
+      "tests/test_clipboard.c": "da9f66f568e1921ac2df41f837933fd2d01fea9819826cbedef4237c5bc9db15",
+      "tests/test_cloud_components.c": "00e5268c6c967033e67bccabf04ab617c20b1784e95eaeadd0486d0d53646882",
+      "tests/test_cmap.c": "cf631c6a0235d737c3380f242e3088693ab835728cf0d0a0203b62c9efb880ba",
+      "tests/test_color.c": "6da8149ebeda779ee45e417a81b69faa8e10fc511738217bad11246c4495c22a",
+      "tests/test_containers.c": "d01a17854ee649fa057bc741d7ca4d55d7d864d843d9cd13beef0f30bf655521",
+      "tests/test_context_text_density.c": "7947b2e97ee3cc96d5396da11275dfe5c73532dea211cd0232632c1b66a0ed59",
+      "tests/test_controls.c": "08dd775c2ffd1b975113cc6e1d5dacfb20052b451e46d956ad4949a03e813d30",
+      "tests/test_cursor.c": "700528abc5602cdea5dc6ad9e727136f64d5d2a902efdb91f00dd1d20aadc7a2",
+      "tests/test_d3d12_pipelines.c": "2b9b5f15d3a1473e05d602903f8487c43db4c4b9e5d7be0a792ed94dbe4d1688",
+      "tests/test_d3d12_shader_generator.py": "199a3e15a96f00778845a41dc0ba8b3b5ff9e2b7a0505d7219df5beab89b90fa",
+      "tests/test_d3d12_smoke.c": "90c7616539a97017f2d27a95399e5faa403b121f608c37cbf6e33372de35dbed",
+      "tests/test_d3d12_widgets.c": "577a399c86d34285de3a30e3c962f4c74cc048156cfb49d34fcae40a09898ae5",
+      "tests/test_design_a_fallback.c": "c3c549cb67ff29d0e0128e2ee129176c465874cc36124a050cb91ee7d26be04a",
+      "tests/test_display_widgets.c": "59ca13b632a2daab19cb9f12330d9537953d1163754fec380309d728ce39f24a",
+      "tests/test_docking.c": "531b7d35804295f3cb7dac5821ef9f3b01835625e8baee9775c1ca7f66e309fb",
+      "tests/test_file_drop.c": "b03a838e18b317f1a1ab775debf4c4ac7b46fe51eeeecaad0365e031bae75479",
+      "tests/test_font.c": "4b058bf40b74ab0d84adf26ee20e3f5566c530115d5e655eb025762062a65699",
+      "tests/test_font_collection.c": "0d1fc6ed2842c633db6c7b73dfcb1a23357723d9e6f684be670bfc092968658f",
+      "tests/test_fuzz_runner.py": "151074f691220fd2c477d73228fa0a00d95e09e4996217f56ed047e9dff1ad4e",
+      "tests/test_glyf.c": "f5d3cbc987f61954973fc9c2f69c0bb3d3383e29c97c0e4228584ca891035d68",
+      "tests/test_glyph_cache.c": "c972b5bdb24a8d0ed8815e8b3bf73d4e741f0b292fa59605ad0d6581b6051ab0",
+      "tests/test_gpos.c": "fbf48404e488aa78208693d785215edfeab2b9b84741d4682237b8f89e60714f",
+      "tests/test_gpos_marks.c": "e6f99877c892226cef3b326a04f56a8cd3aa663fa6634863eb7205f0db1777f4",
+      "tests/test_grapheme.c": "51fb99ef457c737b764b1b69408e821f0135a3ba9f5f9e13820f3efd84c0d332",
+      "tests/test_gsub.c": "34db60da8d9333c78afb0382fdd035719f1616943a801b9e5790385ccc9af51a",
+      "tests/test_gsub_context.c": "5da032898d23e7eee492199b090900b035a8c0c590156db821a6f476b46205e6",
+      "tests/test_headless_parity.c": "78e3b8c6bce5e59307e289faee48f9cef024a90b430b01695e3dd9a7c1409b66",
+      "tests/test_ime.c": "c52fe1a7840053f1895479e5397e34ac3f0e05cc654c4216bd83011b8812d513",
+      "tests/test_input.c": "aa015185ef08752c36499fa86bb97957d1eb0f82ab72adcec8900020d6938391",
+      "tests/test_interaction.c": "693815399de0d6f84ed4ea1811004bd7126e4340a0eda80b81595a08376a9256",
+      "tests/test_kern.c": "7024722edd95ca8ee659b4016a956d85a750f331c322c9e0ea5780d414c332ca",
+      "tests/test_layout.c": "130afc2c8a771a16836955161ab83846307d912f20139b9f913065c2e7e86e44",
+      "tests/test_line.c": "ae69c3aae11b3f7f078dbe0c07514549ea75d7ef528ee08d9d9306b95200f1b5",
+      "tests/test_macos_accessibility.m": "37918c62e08f8977cfe9f9863b3bc5dcde241dfd53a7a62aee74c559a865eb9a",
+      "tests/test_macos_window.m": "b05c0b48c351769472aa114c3958074b27b553444cb158626c728a41ffb4275d",
+      "tests/test_menu.c": "6d7ba89ebfd6e3cd6f0227ea4a2985dc552ac9072ade90ccd85a777ccb8f3c43",
+      "tests/test_metal.m": "dba32b1dde0c67224717b597ff46ebe6166da62724645a65d13544d87eb7dd8b",
+      "tests/test_metal_batches.c": "e21e720779f82c7374a764c3773f2b11316c40631175f06767e2a02e7eb1b7c6",
+      "tests/test_metal_bitmaps.c": "724d3d43e40b20db26def4f478c1f234c1f5e39ddb175cd19be53426319a2336",
+      "tests/test_metal_plan.c": "b5e8c6fd3625ab0fc2209e371044020c9796ece54cc3e5cd49d7672f0c3dd837",
+      "tests/test_metal_timing.c": "483ded78ead43c402cc401a82042c565d90dde2276125589c8911fc6e7a066ad",
+      "tests/test_multi_window.c": "e34b4f3eb749652eeae7963b5bdc05e3a29e95b91fc1ca622038fa30bc45e198",
+      "tests/test_native_management.c": "d440244714c30129d0f1499308d7f38b928703640577ec88af9005ce3e017836",
+      "tests/test_nexaui.c": "884eae75c68cc4075e41b3a21da3deeee6bac683f305d8b919f489616a764a50",
+      "tests/test_numeric.c": "7435f82cb715b3ecebf7c6de74bceda155d7abab0fda0019f458dd99f719ccd1",
+      "tests/test_numeric_field.c": "634c3a3ad93cff18498ae5c807251eaad6faeb7bdf43e48f6eed02d3b6b67128",
+      "tests/test_overlay.c": "cbcc0bbbed1ece549512c5b106dda007d622ae3de148d9f389d33a5fd8640ad5",
+      "tests/test_paint.c": "1ecf942f4212e1e2572b50e1ffe0ae333dcb07c400aae4d9d12b01f0be23d572",
+      "tests/test_platform_drop_queue.c": "fee0ec76d2adf08525d90928d8785f0377970fac1869644252b0b7385f9f8030",
+      "tests/test_platform_event_queue.c": "38702f037eff069edfc37efe0474eb8ae5617207699bda650256eb2b174a9ef5",
+      "tests/test_plot.c": "11de109252804ee6a327f2eeceba3abf1a0bc0afc49f9c2d7e7e10cf2bd61f2f",
+      "tests/test_plot_multi.c": "77c8305f566245b70e6b46defa516e92c15b9e73e3065ace9d0ffcd95406036d",
+      "tests/test_property.c": "183bda7a9fdd1dbb57c6f593e4f3b6a8aba766a3ae227a31fcf454bd10bbcb47",
+      "tests/test_raster.c": "2b33a621b59915dbe63f666d3632e0556e7fc335b2df70086ba6209872acef38",
+      "tests/test_renderer_backend.c": "9aedce967053e7cbe4ee7efa917f3ac003048c25ae505b26d9359a85f67ab8c4",
+      "tests/test_scroll_virtual.c": "ea04f061f991de3e12f9ba59e1db535c3afc2975c44288dec81f425915a75585",
+      "tests/test_search.c": "23d8a918827cea60a2d8f588e09dc24dd50f7ee41af51cddfd70659e6ff49cfb",
+      "tests/test_semantics.c": "a6a695f21eb323ac5a2d3b6af52074e8041f238ff3ec601f53a7536901ce2b50",
+      "tests/test_series.c": "bd6e09452d72745894dd3e6dba577a64148d0c2c8463e0f0ecd3c96df17c517f",
+      "tests/test_shape.c": "56617d59bf8e5a47129f577e96eafe2ffaa333811d53852c5f1297fa296cd94f",
+      "tests/test_shapes.c": "89cf443a23ce89ae2a42ade428c42bc657df7982bc50feb341421e05282e4d5a",
+      "tests/test_sim_channel.c": "7757a569249dd601bc704231a896ad6631e2b4c6638978ea6df62d93e7b452ad",
+      "tests/test_snapshot.c": "334c62e9e0728fdaee70c454b4673721eb752c06ed98e91519867c537ce816b3",
+      "tests/test_table.c": "43dbbf4b262855c35be2ad56532c57dc2283a62d2e73279b041a1f5ea9b00a09",
+      "tests/test_telemetry.c": "141aea0cd6f467b249f1af454972409060947260a5a2cc489b31b288fe327b1b",
+      "tests/test_text_buffer.c": "d33b772edf98d782c3284bb1de603236e7da193a272c4327db2aeb826c7b7429",
+      "tests/test_text_buffer_alloc.c": "e92d212bda79bdabb0d16bcc4af39d5c66d6623e9a583d64bc05c77fec10b18c",
+      "tests/test_text_density.c": "4656ee02f2c3a494c0b285ad241fab72c2604aea0e6b2dd10917ec408ba9271c",
+      "tests/test_text_field.c": "2c57a7b7203e31df7d3b16494880292132d5b866952e185fc55c92265c74147b",
+      "tests/test_text_layout.c": "33c5c0007b39ff473e43670700b93934c39f0d6f47530c903f7e5d2e76671344",
+      "tests/test_text_layout_work.c": "7c069db455e1aad2437817368597169de7422858294d6da6469c312f2364260e",
+      "tests/test_text_pointer.c": "f6772ffbb58838a6e84da16e07bdadd7cdb02b9339115af8be4f832da99c737b",
+      "tests/test_text_stamp.c": "6fe9d3501ec5e51e905c9bd5e3324fb885ae4cbf82b1c015cff6abdf77f6da1e",
+      "tests/test_theme.c": "0294ea199571cc8df1c78668941cd1fae400e45b2d1c2b536a9263ec43b0dc8f",
+      "tests/test_transfer_icon.c": "cebd2d63bf6c6b1ecf870d9b70f801dbadeb4903e62f40fa3a4ef42cc41dd6fb",
+      "tests/test_tree.c": "fb2a44b0be0ad77c0548a6b7db9fecd248213fccec6b271c09e7e7be89deb0f3",
+      "tests/test_uia.c": "19f3bfae61fddd3ef8c798a2a9314f7ce20c428dbe92136e350110f1369e7d34",
+      "tests/test_unicode_data.c": "caff44affcdf566aaa193b833b228cae791bab957790ea58066861c31cb24d8b",
+      "tests/test_unicode_lookup.c": "09f54c4e087390191d16907253a4664942cd4c2be215acd087ad4b941c7f5ed7",
+      "tests/test_uri_list.c": "f0dd5f8dbb8f866beb832f0b5c856bfb9b26bfa7cf907b0f5cfca963c8cd7669",
+      "tests/test_value_controls.c": "cfa43b6918967c63e2432bb03f26e8f770a733c4ba91082fc0074552a27d1a6c",
+      "tests/test_viewport.c": "05eb144bec3c4784d86eae5bed76a063dc7147ecedb64cd6dd3cbdac8af7ea09",
+      "tests/test_visual_regression.c": "bdf362e453302625fb2a1441155563d0fd26cbc9d6e44fbddbd99ab6733e5dd5",
+      "tests/test_vulkan_device.c": "9388694c6d54ec7792ae0651662fae88d6575eef2354b759b1a400be0c0b840e",
+      "tests/test_vulkan_draw.c": "ca5e963363bb6fd16db205b86c5685899bdc33101be6fd118235f7a4c3ae8bd8",
+      "tests/test_vulkan_native.c": "7c9af40ded4b73f1870a73da0c01f64f42585501f9e90446f269df875f1cff09",
+      "tests/test_vulkan_present.c": "f6b220f0c0cb8da1debab68ed75ddaba9418524a2e5f3c6e0f341c0f4137a345",
+      "tests/test_vulkan_ring.c": "2ebd24d1aec4e40dcbc828580d65ec2de4b914fe5363ec61a4f4cb1b3d4ce607",
+      "tests/test_vulkan_timing.c": "83c1d9b75e1d1815ce2e742196f1ce42ed9497f3c5b1019ef82eb68472d1774b",
+      "tests/test_vulkan_timing_math.c": "01744df8d0ac66f67ff93ded6a6ffc5f3245fecdb17cc134e77879997faf7823",
+      "tests/test_vulkan_validation.c": "e1f5ec259d15ea6925fededa4d859a308b6a70f8e36d6c3b5681bbe9d8cb0f6a",
+      "tests/test_wayland_cursor.c": "7222037c07282b76c9afabe82734c0f114f18602d35ed8a1b994404f72693a5e",
+      "tests/test_wayland_management.c": "a2847b5445725ae7267fede13e214aef060d9e0f7fa263a894631174cf9c97d6",
+      "tests/test_wayland_repeat.c": "1a5a0c0ae8e42ab88245620f428a57510525406cbc4ca22fabef2d94794e950f",
+      "tests/test_wayland_text_input_v1.c": "c645c1071275c9b8f6fdb43f13ae287ecf37c229ec5dcbffbbedb6c209dec84d",
+      "tests/test_wayland_text_input_v3.c": "055df3480e197609514b4a5a6bd6ba5562b3d55b7b99250d0c5b64873664ae33",
+      "tests/test_wayland_window.c": "49b63b73e88c002c83798b6c7508576b747bc35b955f3e3b4c4ae22418366040",
+      "tests/test_widget.c": "0127df11d33e25fa1800035fd1964ebde5416e8aed5bba60dfaacd7ea4072056",
+      "tests/test_windows_management.c": "78e3ebaa03c09cdc92d5dea74890e3f34cb8ea3331585c3d25184003b9dc852e",
+      "tests/test_word.c": "893ad1aa1b695864620026a3f4eebe5f104d4c5505709d285ae8d0ec0128a799",
+      "tests/test_x11_management.c": "de4da4c690694ff6c7f3a07c7eeea7c231a4da17a86313837b24d635b2766d10",
+      "tests/test_x11_window.c": "624a1e1d22200b0b632d94886adb5fd35bf644fff998c2097d9078ad4f78138c",
+      "tests/text_density_scene.h": "6c1e4f1d1b7961beaa09cb8039cd3073463f90455792de781ce1ad89333eb30c",
+      "tests/transfer_icon_scene.h": "a3952003110a826855b283a2aaa32088b6cb7879c718db58317132ce4eeeb3f2",
+      "tests/uia_client.c": "190bf7839fe5ea2e97771207d1d4668b747ad03039b1dfa98ffa8837d04628b2",
+      "tests/uia_protocol.h": "315fd965b37772dff02c0068262942d4ca01406893fa5b1ca54cf38c7b959997",
+      "tools/check_font_mark_anchors.py": "f07ea33745aadd119e2d16e85455f6fa0687bd8883353fdb1b474354856225b9",
+      "tools/check_gsub_context.py": "57691b792b606be9565fe53a84299fe64a71f8efe29241a3aadcffc835cf3a0f",
+      "tools/check_mesa_cleanup.py": "cfb47d87cbfffcfc67c93eb8561066dfad142cfe4128bff24cb4bb386167f7d8",
+      "tools/embed_metal_shader.py": "237c8f19ea602b73c51f4afe8d4078ddb8699f22a4b21be523792fc93de36a0a",
+      "tools/generate_d3d12_shaders.py": "37e81cf01b902c09080bfde75301a71da5af2f5d290aff7932dd063ca180fb77",
+      "tools/generate_unicode.py": "4f96d251e18ceaaeabcf3de27368cf17684207cd85ecdc0af1c25f1fa3489e91",
+      "tools/generate_vulkan_lifetime_shaders.py": "32871c1359fe14d4bbe9996a7ac811df8aaa691a5f58c873a78d9a0d788fb615",
+      "tools/generate_vulkan_shaders.py": "dc155822d118d731dbc607d3c35fe72ce038cf56a58d6be1f75aa0d8519de944",
+      "tools/mesa/25.2.8-lifetime.json": "56971e45ebe3627e2129d1a761a10c950c9d17b0da95d6a86a416353672a56df",
+      "tools/mesa/25.2.8-lifetime.patch": "85088cdddd2340e4c0c3a2bbd72b15f64bb7f4deeec84f3d9019ae82a23fb76a",
+      "tools/mesa/LICENSES.md": "b5f3d845148b31ebbfea066de72572691595a3873e8741b4f3a446642b797100",
+      "tools/mesa/README.md": "14f73fa254cd174b3a2d5aa4231c8596bb60947a0da1f36e00ac7fed0012258d",
+      "tools/mesa/build-inputs.json": "27adccb56bfd3f13ed1f4017fa7c0e0996fcc86d98221a0c8f6369698e4d184e",
+      "tools/prepare_ci_mesa.py": "1e5a8c1cdf9e229e1900733ea69f16cb8f6430ef473ce75ad5d61dbab0debc28",
+      "tools/prepare_ci_validation.py": "488b270726e96937f20e17659972bc3fbc3367f23651ac6636ccd2563bbd9861",
+      "tools/prepare_paint_baseline.py": "f041095ab6d822b71dc75e3e286e334383cefcaf00a5eba3a372be6242a5bcc1",
+      "tools/prepare_text_cost_profile.py": "3978667122912252fe5681e62602631b801325ccc1d61025836dff17ce4998b1",
+      "tools/profile_d3d12_startup.py": "2cf1468e33054981314ad681b048cf429f2155c6bbe062d5c2a4ca46dcaaa66a",
+      "tools/report_script_coverage.py": "a0dc2ab4298cecd8db9da0d75f02f0b9b17baa6692ecbb0ff71a444aaaea1d42",
+      "tools/run_fuzz_campaign.py": "7744485b1f381dffe5500f7bf6b065786d9562c0cfaee550c338721f04163c24",
+      "tools/trace_vulkan_icd_order.py": "420a3ccd490c7c489a3c8a42f87f8af6eb55524ad6b31285351e3ebb78e49213",
+      "tools/trace_vulkan_modules.py": "a241de7822755df77e3dc98a8758a6402c06cde986206d6917bab460dd0eef7d",
+      "tools/vulkan_lifetime.frag": "7810d8273f31e0920aba95a5ad746cdbd55e12a5340102320af03d88ecaf0de6",
+      "tools/vulkan_lifetime.vert": "c504617777d2a7e28e5b107903e9401cfb21a71a9bc4fda2202b366a6ee39664",
+      "tools/vulkan_lifetime_control.c": "f4a34d6a0d993dc0ccad016995e18e4fb7df2eb13d64be6244d6f1fe6a66b0a4",
+      "tools/vulkan_lifetime_shaders.h": "5a0cc46541585879b933b6f5fff84c645f5acfe9df2b3e9a97a86d46c15e057c",
+      "tools/wayland_frame_control.c": "a567c9ba106d8d732d885b264853b17a6e1855de084695dbc095a8afb53cb82f"
+    }
+  },
+  "actual_test_deadline_seconds": 60,
+  "countercontrol": {
+    "exit": 1,
+    "meaning": "Skipping link audit produces a generic no-link-language generation failure; unchanged verify.cmake rejects it because expected specific audit error is absent."
+  },
+  "mac_cleanup": {
+    "new_fixture_campaign_removed": true,
+    "logical_bytes": 562930,
+    "reusable_platform_retained": true
+  },
+  "source_package": {
+    "archive_sha256": "297e8472a8c20ee897e72c5136632e37901f5c436b6e4f9ff11814a8e9567197",
+    "files": [
+      {
+        "path": "portable_gate.py",
+        "sha256": "2381e7c1b19a0268e1a4804e1b53b33fc1c6799099765ecb063ac8d79e29d116",
+        "bytes": 2199
+      },
+      {
+        "path": "source/cmake/NexaUIDependencyAudit.cmake",
+        "sha256": "5f8810025ca1bb2c2e9526a939838740c30f0504d4e495eb7a3fa0bd4ff62bf1",
+        "bytes": 4512
+      },
+      {
+        "path": "source/CMakeLists.txt",
+        "sha256": "10c85b33d19446d7a2a9b6a75ae8be3d81d66a11c0c23635913510419cacff36",
+        "bytes": 486
+      },
+      {
+        "path": "source/tests/dependency_audit/clean.c",
+        "sha256": "ad811ccfb03f27efbab9f2dea3eb05d5fe7f9e1ac5b54a699867089bfaaa4b8c",
+        "bytes": 73
+      },
+      {
+        "path": "source/tests/dependency_audit/CMakeLists.txt",
+        "sha256": "bce3df45070aa2bb086dd7341bc48c78659c19feb1b2f4a2c59e9a33045b0d32",
+        "bytes": 1077
+      },
+      {
+        "path": "source/tests/dependency_audit/forbidden.c",
+        "sha256": "41f92d8cae54bca8106bcd65bf2b1c6ec0563fe02f2f10477f4222cd63e51f6c",
+        "bytes": 71
+      },
+      {
+        "path": "source/tests/dependency_audit/forbidden_import.c",
+        "sha256": "c2dc51db3bd88866174f12f036f949384742ba5c31ae63dd398557b28575e6fc",
+        "bytes": 68
+      },
+      {
+        "path": "source/tests/dependency_audit/verify.cmake",
+        "sha256": "f64454acc1346b485498fa6b8f354125ef875b15d58ab7243e9174e39a6c2771",
+        "bytes": 1413
+      }
+    ]
+  },
+  "mac_transfer": {
+    "archive": "dependency-audit-cost-evidence.tar.gz",
+    "bytes": 64129,
+    "sha256": "a646523315012f993b0cdb762d382e1ab52fbf7571d5ab62c5b3df8345c25229"
+  },
+  "review": {
+    "by": "Current implementing agent, source/contract/evidence review",
+    "independent_person_review": false,
+    "production_api_changes": false,
+    "reason": "Same STATIC targets, inputfiles, links/options and audit function; only language enablement moved to positive fixtures. Expected failure text/status, negative checks and60s deadline unchanged."
+  },
+  "primary_source": {
+    "url": "https://cmake.org/cmake/help/v4.3/command/project.html",
+    "checked": "2026-10-21",
+    "fact": "LANGUAGES NONE disables language enablement; separately enabling C remains necessary for positive generated C fixtures."
+  },
+  "limits": [
+    "Original60.23s timeout not reproduced by fresh20.906s baseline; lower cause of that historical event remains unproved.",
+    "Single baseline/candidate profiled configure sequence, not a general benchmark or proof that every loaded host meets60s.",
+    "Original full Windows119suite remains118pass/1timeout; no identical rerun. Fresh failing case passes on changed fixture;351/352compilation-related inputs unchanged, one fixture CMakefile differs.",
+    "Mac/Linux checks are focused standalone CMake/CTest fixture drivers, not complete SDK/ASan/physical reruns.",
+    "Prior Mac SDK suites remain98pass/1AXskip per toolchain. No externalCI, independent-person review, native physicalP2/R01/WSLg/UIAhistorical cause or NexaCloud adoption claimed.",
+    "No commits/push/publication, Apppin/source, globalOS/toolchain/driver/WSL setting or message to other chats."
+  ]
+}

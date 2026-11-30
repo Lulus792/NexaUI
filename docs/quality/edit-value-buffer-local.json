@@ -1,0 +1,286 @@
+{
+  "date": "2026-10-21T20:04:40.909060+00:00",
+  "worktree": "C:\\Users\\angel\\.codex\\worktrees\\nexaui-edit-value\\NexaUI",
+  "actual_git_base": "5f7680f7d00a950f759d17d98520405901f9419d",
+  "published_uia_base_commit": "5f7680f7d00a950f759d17d98520405901f9419d",
+  "files": [
+    {
+      "path": "include/nexaui/nexaui.h",
+      "bytes": 129905,
+      "sha256": "351e4d223c118649410338e70f0a06ead4c6df350ac68bcead93bcbd99b598eb"
+    },
+    {
+      "path": "src/text_buffer.c",
+      "bytes": 34500,
+      "sha256": "d26a7495dc30c2b3f17c1de2b57cbb1098bd9179c89860f415c17d18f24ea758"
+    },
+    {
+      "path": "tests/test_text_buffer.c",
+      "bytes": 24286,
+      "sha256": "61c1ec54e3182185fd366fbcf751656b1f98de1a5d7750480784e4c83d12c371"
+    },
+    {
+      "path": "tests/test_text_buffer_alloc.c",
+      "bytes": 5807,
+      "sha256": "3a8ac99349b69cef38680d622f8239b4bedaa77fa6182575b37e819876a10f59"
+    }
+  ],
+  "patch_sha256": "0fdf0a452d3d79e01506d253571d9537b88f76a876071238410a643128dc26ce",
+  "feature": "nx_text_buffer_replace_all: one transaction, undo restores prior selection, identical text preserves history/selection, alias permitted, UTF8 and overflow checked",
+  "focused_tests": [
+    {
+      "configuration": "shared-asan",
+      "cases": [
+        {
+          "name": "nexaui_text_field",
+          "classname": "nexaui_text_field",
+          "time": "0.204006",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_text_buffer",
+          "classname": "nexaui_text_buffer",
+          "time": "0.102242",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_text_buffer_alloc",
+          "classname": "nexaui_text_buffer_alloc",
+          "time": "0.0800867",
+          "status": "run"
+        }
+      ],
+      "skips": 0
+    },
+    {
+      "configuration": "static-release",
+      "cases": [
+        {
+          "name": "nexaui_text_field",
+          "classname": "nexaui_text_field",
+          "time": "0.1675",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_text_buffer",
+          "classname": "nexaui_text_buffer",
+          "time": "0.176024",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_text_buffer_alloc",
+          "classname": "nexaui_text_buffer_alloc",
+          "time": "0.193444",
+          "status": "run"
+        }
+      ],
+      "skips": 0
+    }
+  ],
+  "symbol_producer_correction": "First Release build has no /DEBUG and produces no final EXE PDB; original logs retained; the pre-symbol Release EXEs were relinked in the same build directory and were not separately frozen. Added /DEBUG only to the private executable Release linker flags, linked final PDBs, then reran the three relevant tests once. Compiler stays Release/O2/NDEBUG/no-ASan; final symbol XML and actual PDB paths verified. Initial verifier also assumed unshortened MSVC tlog directory names; revised to require exactly one real tlog, no test rerun for this pathname correction.",
+  "compiler_commands": [
+    {
+      "file": "shared-asan/nexaui.dir/Debug/nexaui.tlog/CL.command.1.tlog",
+      "sha256": "fa25feb28703a0b196a867a6c17c0065c1a9bd2098947e80ee1dded5eed32d33",
+      "C17": true,
+      "ASan": true,
+      "Release_O2_NDEBUG": false
+    },
+    {
+      "file": "shared-asan/nexaui_text_buffer_tests.dir/Debug/nexaui_t.BD9CF49D.tlog/CL.command.1.tlog",
+      "sha256": "34006b3589af61ccd1a72a8b5c8a5f2f00a6f23ddbf65e5180c5a1e5a81465c2",
+      "C17": true,
+      "ASan": true,
+      "Release_O2_NDEBUG": false
+    },
+    {
+      "file": "shared-asan/nexaui_text_buffer_alloc_tests.dir/Debug/nexaui_t.EED9C57F.tlog/CL.command.1.tlog",
+      "sha256": "61d45067d23651b6f37970aa70243b63698c4972ddd8a829a23039b44bc91c14",
+      "C17": true,
+      "ASan": true,
+      "Release_O2_NDEBUG": false
+    },
+    {
+      "file": "shared-asan/nexaui_text_field_tests.dir/Debug/nexaui_t.C037FABC.tlog/CL.command.1.tlog",
+      "sha256": "58ec7a1a3289e7390235cc90e93134559087edb8d90a0dbccc4e9f2c7296c1e8",
+      "C17": true,
+      "ASan": true,
+      "Release_O2_NDEBUG": false
+    },
+    {
+      "file": "static-release/nexaui.dir/Release/nexaui.tlog/CL.command.1.tlog",
+      "sha256": "11d1b4b16a05c0fc38aae6022969422554716d5988a9141d0035ed60f293f2b7",
+      "C17": true,
+      "ASan": false,
+      "Release_O2_NDEBUG": true
+    },
+    {
+      "file": "static-release/nexaui_text_buffer_tests.dir/Release/nexaui_t.A6D1B57D.tlog/CL.command.1.tlog",
+      "sha256": "a915fb8b28142e8fa8fb482133f4f0ba3cf3ffe7d8a759672a85b376424f4fa6",
+      "C17": true,
+      "ASan": false,
+      "Release_O2_NDEBUG": true
+    },
+    {
+      "file": "static-release/nexaui_text_buffer_alloc_tests.dir/Release/nexaui_t.FD02D5F5.tlog/CL.command.1.tlog",
+      "sha256": "8294c8bddec5a359f9d97c56bf2548b3a5a876d843810afa50be87c066526393",
+      "C17": true,
+      "ASan": false,
+      "Release_O2_NDEBUG": true
+    },
+    {
+      "file": "static-release/nexaui_text_field_tests.dir/Release/nexaui_t.01DEAA7A.tlog/CL.command.1.tlog",
+      "sha256": "cde0f44c634383941f628e078fd601fb0e138f39a55d7d2be0e39cacd7e3d3b2",
+      "C17": true,
+      "ASan": false,
+      "Release_O2_NDEBUG": true
+    }
+  ],
+  "programs": [
+    {
+      "file": "shared-asan/Debug/nexaui.dll",
+      "bytes": 1530368,
+      "sha256": "7f6083ed22bd20b2b8a00252abff9d647541f7cefa4c730e124f9438e4e8e5d7"
+    },
+    {
+      "file": "shared-asan/Debug/nexaui.lib",
+      "bytes": 63828,
+      "sha256": "44fd34249f48d6e7148f8ae9f4400702269d5533034ef2260d27f2657907cb43"
+    },
+    {
+      "file": "shared-asan/Debug/nexaui.pdb",
+      "bytes": 1986560,
+      "sha256": "82a848272b5d5ba3d6d199b5e9b27f74f7cc31777d01818423448383fef1dee8"
+    },
+    {
+      "file": "shared-asan/Debug/nexaui_text_buffer_alloc_tests.exe",
+      "bytes": 322048,
+      "sha256": "a8e293aa7cc7698b36bb8ac8bc69e908aa34db6ffb902de0eaf0c8776f47aecf"
+    },
+    {
+      "file": "shared-asan/Debug/nexaui_text_buffer_alloc_tests.pdb",
+      "bytes": 1093632,
+      "sha256": "c7ba4645fe9214fb611d637f8fb2e395419ccc04f9f7e67f34a35bf5ab8c542a"
+    },
+    {
+      "file": "shared-asan/Debug/nexaui_text_buffer_tests.exe",
+      "bytes": 273920,
+      "sha256": "6a820b5ad96e82d564cfe863b7e689958d49e888efc2ad2418cd65cb7b8d3213"
+    },
+    {
+      "file": "shared-asan/Debug/nexaui_text_buffer_tests.pdb",
+      "bytes": 1060864,
+      "sha256": "b35949c38f71a529ac65d86a6b7951f99b7cbec14baf62e9db9af23e8aa8cf31"
+    },
+    {
+      "file": "shared-asan/Debug/nexaui_text_field_tests.exe",
+      "bytes": 314368,
+      "sha256": "89c4b12a6425e6f5027e05e722f80a3e4f5f826b6eaf8d7667c3be05587c0ecc"
+    },
+    {
+      "file": "shared-asan/Debug/nexaui_text_field_tests.pdb",
+      "bytes": 1077248,
+      "sha256": "cd280372fcf20ea561938a0d4b65b0d7897f6dc478957234916535ffba2f86f9"
+    },
+    {
+      "file": "static-release/Release/nexaui.lib",
+      "bytes": 1191094,
+      "sha256": "e107f2431408b9b699f8d1317c691e8ef63985f81e6c66173a9cc93d6a1f788b"
+    },
+    {
+      "file": "static-release/Release/nexaui_text_buffer_alloc_tests.exe",
+      "bytes": 182784,
+      "sha256": "8366d7f83cac4f766d13271e96fcbb49ba88b4a8283ffeedd4a4fba8598b58c8"
+    },
+    {
+      "file": "static-release/Release/nexaui_text_buffer_alloc_tests.pdb",
+      "bytes": 552960,
+      "sha256": "d91abb9dee3bd326aa543337c7bbf0cda9392259f48ba4b3f921166c5f938025"
+    },
+    {
+      "file": "static-release/Release/nexaui_text_buffer_tests.exe",
+      "bytes": 526336,
+      "sha256": "df0ef95aa276617cbf75318e2a546b3c5bc5686b6d7d6aaeeb7526cacef595cd"
+    },
+    {
+      "file": "static-release/Release/nexaui_text_buffer_tests.pdb",
+      "bytes": 913408,
+      "sha256": "38c35891b24fb0c304130b0371449d697e320bd6c717e10d43a80eed182c3edb"
+    },
+    {
+      "file": "static-release/Release/nexaui_text_field_tests.exe",
+      "bytes": 534016,
+      "sha256": "b16da792a666665f8d35f39d8e3c37e999aa2c082076556dc9f1927bd988f8ac"
+    },
+    {
+      "file": "static-release/Release/nexaui_text_field_tests.pdb",
+      "bytes": 913408,
+      "sha256": "d58bbf2d227f54cf670bf80701ed95da36c265b211d8346af278635fd1d975b9"
+    }
+  ],
+  "negative_controls": [
+    {
+      "name": "configure-v2",
+      "command": [
+        "cmake",
+        "-S",
+        "D:\\NexaUI\\out\\edit-value-buffer-v1\\negative",
+        "-B",
+        "D:\\NexaUI\\out\\edit-value-buffer-v1\\negative\\build"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "seconds": 0.2660000000614673
+    },
+    {
+      "name": "build-v2",
+      "command": [
+        "cmake",
+        "--build",
+        "D:\\NexaUI\\out\\edit-value-buffer-v1\\negative\\build",
+        "--config",
+        "Release",
+        "--parallel",
+        "2"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "seconds": 2.702999999979511
+    },
+    {
+      "name": "semantic-v2",
+      "command": [
+        "D:\\NexaUI\\out\\edit-value-buffer-v1\\negative\\build\\Release\\semantic_control.exe"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "seconds": 0.09399999992456287
+    },
+    {
+      "name": "allocation-v2",
+      "command": [
+        "D:\\NexaUI\\out\\edit-value-buffer-v1\\negative\\build\\Release\\allocation_control.exe"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "seconds": 0.15700000000651926
+    }
+  ],
+  "negative_fixture_correction": "Original private fixture failed: test_event_bridge required context symbols and CHECK(0) triggered /W4 /WX C4127. Preserved original source/config/logs. v2 uses same real staticSDK for non-buffer context symbols and normal production-test compile flags. No production code/test assertion suppressed. Both naive-replacement expected failures actually observed.",
+  "review": "Own source and evidence review; no new independent review or full SDK CI for this feature yet",
+  "limits": [
+    "Not a complete Edit ValuePattern: portable owner queue, field application/read-only policy and native COM read/write transport/tests still required",
+    "No export removal or descriptor-layout change; adds a new C API only",
+    "Sensitive internal buffer tests do not authorize publishing protected values",
+    "No desktop window opened; user Mac off and manual tests paused",
+    "This candidate stays isolated and is not part of CI39664293804"
+  ],
+  "exports": {
+    "previous": 283,
+    "candidate": 284,
+    "added": [
+      "nx_text_buffer_replace_all"
+    ],
+    "removed": []
+  }
+}

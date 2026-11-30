@@ -1,0 +1,484 @@
+{
+  "date": "2026-10-21T14:29:50.604436+00:00",
+  "base": "4b3bcb433672e3bd6a15375eba48c82906554a20",
+  "status": "Local correction and automated regression complete; no manual retest/publication",
+  "manual_session": {
+    "created": "2026-10-21T14:02:54.916292+00:00",
+    "kind": "Interactive human Windows acceptance; no scripted smoke or automated green rerun",
+    "sdk_commit": "4b3bcb433672e3bd6a15375eba48c82906554a20",
+    "reused_binary": "Previously frozen Windows Debug shared ASan SDK demonstration",
+    "scope": "Production candidate bytes unchanged; later changes only two standalone test checks and dependency fixture. This is the NexaUI reference scene, not the NexaCloud application or custom titlebar. Debug/ASan timing is not normal Release timing.",
+    "candidate_map_changes_since_binary": [],
+    "source_inputs_checked": 410,
+    "test_only_source_input_changes": [
+      "tests/dependency_audit/CMakeLists.txt",
+      "tests/test_text_buffer_alloc.c",
+      "tests/test_unicode_lookup.c"
+    ],
+    "artifacts": [
+      {
+        "original_path": "D:\\NexaUI\\out\\candidate-transfer-v1\\windows-shared-full-asan\\examples\\nexacloud\\Debug\\nexaui_nexacloud_native.exe",
+        "sha256": "7944725a7f20cc0b7795d861851e287ae818684d7ae3ccc624e592f56ec75add",
+        "bytes": 548864,
+        "copied_for_run": true
+      },
+      {
+        "original_path": "D:\\NexaUI\\out\\candidate-transfer-v1\\windows-shared-full-asan\\examples\\nexacloud\\Debug\\nexaui.dll",
+        "sha256": "3322649e778044ee223a7d29515850036788ba1b63544d37211798b8380175a3",
+        "bytes": 1529856,
+        "copied_for_run": true
+      },
+      {
+        "original_path": "D:\\NexaUI\\out\\candidate-transfer-v1\\windows-shared-full-asan\\examples\\nexacloud\\Debug\\nexaui_nexacloud_native.pdb",
+        "sha256": "470f43dc94b383d6263068488a0fe3953c16c3988c96dae3da2b211828ef1fc4",
+        "bytes": 2084864,
+        "copied_for_run": false
+      }
+    ],
+    "asan_runtime": {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\clang_rt.asan_dynamic-x86_64.dll",
+      "sha256": "b82747d451a43729f57994d1725951b7dfa8c1a615b91cf8157b907f9f4016d1"
+    },
+    "font": "C:\\Windows\\Fonts\\segoeui.ttf",
+    "human_steps": {
+      "visible_start": {
+        "status": "passed",
+        "evidence": "User: Ja, sichtbar und Dateien öffnet sich",
+        "recorded_utc": "2026-10-21T14:06:27.794135+00:00",
+        "scope": "Visible reference UI and physical pointer navigation to Files, no keyboard/IME/assistive claim"
+      },
+      "window_move_resize_restore": {
+        "status": "partial_failure",
+        "evidence": "User initially confirmed move/resize; then reported slight flicker only at bottom/right edges while shrinking. Minimize/maximize/restore not yet checked."
+      },
+      "keyboard_focus": "pending",
+      "unicode_selection_undo": "pending",
+      "ime": "pending",
+      "mixed_dpi": "pending",
+      "screenreader": "pending",
+      "share_dialog": {
+        "status": "failed",
+        "evidence": "User confirms window closed when pressing image Share in Files; PID28496 is gone; original stderr records nx_scroll_area_begin =>2 and dialog(s) failure. Exit status not captured."
+      }
+    },
+    "manual_pause": {
+      "requested_by_user": true,
+      "until": "Explicit user resumption",
+      "recorded_utc": "2026-10-21T14:29:50.604436+00:00",
+      "new_interactive_window_launched": false
+    },
+    "repair_status": "Local source corrected; Windows before4fail/after4pass, real SDK CTest2/2, Linux before fail/after4pass with ASan/UBSan/leaks. Human retest paused."
+  },
+  "root_cause": {
+    "error": "NX_ERROR_STATE=2",
+    "source": "src/nexaui.c duplicate semantic ID rejection",
+    "duplicate": "Inspector and modal scroll areas both registered310/311 in a single frame. Details controls also duplicated when an open compact details modal widened into inspector layout.",
+    "original_stderr": "NexaCloud 840: nx_scroll_area_begin(s->ui, &ds, &s->detail_x, &s->detail_y, &info) => 2\nNexaCloud 962: dialog(s)\n",
+    "scope": "NexaUI example composition, no proved framework core/renderer crash or ASan failure; original process exit code unavailable"
+  },
+  "fix": [
+    "Separate normal modal scroll IDs510/511 and offsets from inspector310/311",
+    "Keep compact details modal as sole owner of its controls while resizing wide",
+    "Register portable regression for share/preview/upload/details-resize, dismiss and focus return"
+  ],
+  "sources": {
+    "examples/nexacloud/scene.c": "c1e9751a3ae407641904e686117f7ff4f2647783835dcbf260ceeab25980615f",
+    "examples/nexacloud/dialog_test.c": "e5536cfb1c3ffa5040b6627fea0f95cb9474a5853539b4580382c633f3d65af5",
+    "examples/nexacloud/CMakeLists.txt": "f21459fd22758efa0b679c569ac4205770592d4be147fb714d408748e18edc74"
+  },
+  "windows_before": {
+    "phase": "before",
+    "steps": [
+      {
+        "name": "configure",
+        "command": [
+          "cmake",
+          "-S",
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-project",
+          "-B",
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-before",
+          "-G",
+          "Visual Studio 17 2022",
+          "-A",
+          "x64",
+          "-T",
+          "v143,version=14.38.33130",
+          "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+          "-DSCENE_SOURCE=D:\\NexaUI\\out\\windows-human-check-v1\\scene-before.c"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "build",
+        "command": [
+          "cmake",
+          "--build",
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-before",
+          "--config",
+          "Debug",
+          "--target",
+          "dialogs",
+          "native",
+          "--parallel",
+          "2"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "share",
+        "command": [
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-before\\Debug\\dialogs.exe",
+          "C:/Windows/Fonts/segoeui.ttf",
+          "share"
+        ],
+        "exit": 1,
+        "seconds": 1.125,
+        "stderr": "NexaCloud 840: nx_scroll_area_begin(s->ui, &ds, &s->detail_x, &s->detail_y, &info) => 2\nNexaCloud 962: dialog(s)\ndialog 21: frame(s, w)\ndialog 41: activate(s, action, w)\n",
+        "stdout": ""
+      },
+      {
+        "name": "preview",
+        "command": [
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-before\\Debug\\dialogs.exe",
+          "C:/Windows/Fonts/segoeui.ttf",
+          "preview"
+        ],
+        "exit": 1,
+        "seconds": 0.890999999945052,
+        "stderr": "NexaCloud 840: nx_scroll_area_begin(s->ui, &ds, &s->detail_x, &s->detail_y, &info) => 2\nNexaCloud 962: dialog(s)\ndialog 21: frame(s, w)\ndialog 41: activate(s, action, w)\n",
+        "stdout": ""
+      },
+      {
+        "name": "upload",
+        "command": [
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-before\\Debug\\dialogs.exe",
+          "C:/Windows/Fonts/segoeui.ttf",
+          "upload"
+        ],
+        "exit": 1,
+        "seconds": 1.1400000000139698,
+        "stderr": "NexaCloud 840: nx_scroll_area_begin(s->ui, &ds, &s->detail_x, &s->detail_y, &info) => 2\nNexaCloud 962: dialog(s)\ndialog 21: frame(s, w)\ndialog 41: activate(s, action, w)\n",
+        "stdout": ""
+      },
+      {
+        "name": "details-resize",
+        "command": [
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-before\\Debug\\dialogs.exe",
+          "C:/Windows/Fonts/segoeui.ttf",
+          "details-resize"
+        ],
+        "exit": 1,
+        "seconds": 1.25,
+        "stderr": "NexaCloud 828: nx_scroll_area_begin(s->ui, &ds, &s->detail_x, &s->detail_y, &info) => 2\nNexaCloud 962: dialog(s)\ndialog 37: frame(s, 1440)\n",
+        "stdout": ""
+      }
+    ],
+    "started": "2026-10-21T14:16:55.975010+00:00",
+    "terminal": true
+  },
+  "windows_after": {
+    "phase": "after",
+    "steps": [
+      {
+        "name": "configure",
+        "command": [
+          "cmake",
+          "-S",
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-project",
+          "-B",
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-after",
+          "-G",
+          "Visual Studio 17 2022",
+          "-A",
+          "x64",
+          "-T",
+          "v143,version=14.38.33130",
+          "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+          "-DSCENE_SOURCE=D:\\NexaUI\\examples\\nexacloud\\scene.c"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "build",
+        "command": [
+          "cmake",
+          "--build",
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-after",
+          "--config",
+          "Debug",
+          "--target",
+          "dialogs",
+          "native",
+          "--parallel",
+          "2"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "share",
+        "command": [
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-after\\Debug\\dialogs.exe",
+          "C:/Windows/Fonts/segoeui.ttf",
+          "share"
+        ],
+        "exit": 0,
+        "seconds": 1.077999999979511,
+        "stderr": "",
+        "stdout": "dialog share: open, responsive resize, dismiss, focus return and reopen passed\n"
+      },
+      {
+        "name": "preview",
+        "command": [
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-after\\Debug\\dialogs.exe",
+          "C:/Windows/Fonts/segoeui.ttf",
+          "preview"
+        ],
+        "exit": 0,
+        "seconds": 1.0940000000409782,
+        "stderr": "",
+        "stdout": "dialog preview: open, responsive resize, dismiss, focus return and reopen passed\n"
+      },
+      {
+        "name": "upload",
+        "command": [
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-after\\Debug\\dialogs.exe",
+          "C:/Windows/Fonts/segoeui.ttf",
+          "upload"
+        ],
+        "exit": 0,
+        "seconds": 1.1709999999729916,
+        "stderr": "",
+        "stdout": "dialog upload: open, responsive resize, dismiss, focus return and reopen passed\n"
+      },
+      {
+        "name": "details-resize",
+        "command": [
+          "D:\\NexaUI\\out\\windows-human-check-v1\\repair-after\\Debug\\dialogs.exe",
+          "C:/Windows/Fonts/segoeui.ttf",
+          "details-resize"
+        ],
+        "exit": 0,
+        "seconds": 1.0790000000270084,
+        "stderr": "",
+        "stdout": "dialog details-resize: open, responsive resize, dismiss, focus return and reopen passed\n"
+      }
+    ],
+    "started": "2026-10-21T14:20:09.739091+00:00",
+    "terminal": true
+  },
+  "windows_actual_sdk": {
+    "scope": "First actual SDK CMake integration check of new dialog repair/test, no human interaction",
+    "steps": [
+      {
+        "name": "configure",
+        "command": [
+          "cmake",
+          "-S",
+          "D:\\NexaUI",
+          "-B",
+          "D:\\NexaUI\\out\\windows-human-check-v1\\sdk-after",
+          "-G",
+          "Visual Studio 17 2022",
+          "-A",
+          "x64",
+          "-T",
+          "v143,version=14.38.33130",
+          "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+          "-DBUILD_SHARED_LIBS=ON",
+          "-DCMAKE_C_FLAGS_DEBUG=/Zi /Od /Ob0 /fsanitize=address",
+          "-DCMAKE_EXE_LINKER_FLAGS_DEBUG=/DEBUG /INCREMENTAL:NO",
+          "-DCMAKE_SHARED_LINKER_FLAGS_DEBUG=/DEBUG /INCREMENTAL:NO"
+        ],
+        "exit": 0,
+        "seconds": 7.469000000040978
+      },
+      {
+        "name": "build",
+        "command": [
+          "cmake",
+          "--build",
+          "D:\\NexaUI\\out\\windows-human-check-v1\\sdk-after",
+          "--config",
+          "Debug",
+          "--target",
+          "nexaui_nexacloud_dialogs",
+          "nexaui_nexacloud_reflow",
+          "--parallel",
+          "2"
+        ],
+        "exit": 0,
+        "seconds": 10.405999999959022
+      },
+      {
+        "name": "test",
+        "command": [
+          "ctest",
+          "--test-dir",
+          "D:\\NexaUI\\out\\windows-human-check-v1\\sdk-after",
+          "-C",
+          "Debug",
+          "-R",
+          "^nexaui_nexacloud_(dialogs|text_reflow)$",
+          "--no-tests=error",
+          "--output-on-failure",
+          "--output-junit",
+          "D:\\NexaUI\\out\\windows-human-check-v1\\sdk-after-junit.xml"
+        ],
+        "exit": 0,
+        "seconds": 18.969000000040978
+      }
+    ],
+    "terminal": true,
+    "ctest": {
+      "name": "(empty)",
+      "tests": "2",
+      "failures": "0",
+      "disabled": "0",
+      "skipped": "0",
+      "hostname": "",
+      "time": "18",
+      "timestamp": "2026-10-21T16:23:23"
+    }
+  },
+  "linux": {
+    "terminal": true,
+    "steps": [
+      {
+        "step": "before-compile",
+        "command": [
+          "/usr/bin/clang",
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-g",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I/mnt/d/NexaUI/include",
+          "-I/mnt/d/NexaUI/examples/nexacloud",
+          "/mnt/d/NexaUI/out/windows-human-check-v1/scene-before.c",
+          "/mnt/d/NexaUI/examples/nexacloud/dialog_test.c",
+          "/mnt/d/NexaUI/out/headless-round-cost-v1/linux-static-debug-asan/libnexaui.a",
+          "-lm",
+          "-ldl",
+          "-lX11",
+          "-lwayland-client",
+          "-lxkbcommon",
+          "-o",
+          "/mnt/d/NexaUI/out/windows-human-check-v1/linux-before-dialogs"
+        ],
+        "exit": 0,
+        "seconds": 7.675433767999948
+      },
+      {
+        "step": "before-run",
+        "command": [
+          "/mnt/d/NexaUI/out/windows-human-check-v1/linux-before-dialogs",
+          "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+          "share"
+        ],
+        "exit": 1,
+        "seconds": 0.5026556579999806,
+        "stdout": "",
+        "stderr": "NexaCloud 840: nx_scroll_area_begin(s->ui, &ds, &s->detail_x, &s->detail_y, &info) => 2\nNexaCloud 962: dialog(s)\ndialog 21: frame(s, w)\ndialog 41: activate(s, action, w)\n"
+      },
+      {
+        "step": "after-compile",
+        "command": [
+          "/usr/bin/clang",
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-g",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-I/mnt/d/NexaUI/include",
+          "-I/mnt/d/NexaUI/examples/nexacloud",
+          "/mnt/d/NexaUI/examples/nexacloud/scene.c",
+          "/mnt/d/NexaUI/examples/nexacloud/dialog_test.c",
+          "/mnt/d/NexaUI/out/headless-round-cost-v1/linux-static-debug-asan/libnexaui.a",
+          "-lm",
+          "-ldl",
+          "-lX11",
+          "-lwayland-client",
+          "-lxkbcommon",
+          "-o",
+          "/mnt/d/NexaUI/out/windows-human-check-v1/linux-after-dialogs"
+        ],
+        "exit": 0,
+        "seconds": 7.555398222000008
+      },
+      {
+        "step": "after-run",
+        "command": [
+          "/mnt/d/NexaUI/out/windows-human-check-v1/linux-after-dialogs",
+          "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+        ],
+        "exit": 0,
+        "seconds": 1.653636802000051,
+        "stdout": "dialog share: open, responsive resize, dismiss, focus return and reopen passed\ndialog preview: open, responsive resize, dismiss, focus return and reopen passed\ndialog upload: open, responsive resize, dismiss, focus return and reopen passed\ndialog details-resize: open, responsive resize, dismiss, focus return and reopen passed\n",
+        "stderr": ""
+      }
+    ],
+    "sdk_library": "/mnt/d/NexaUI/out/headless-round-cost-v1/linux-static-debug-asan/libnexaui.a",
+    "sdk_library_sha256": "7d0c708bb5d09352b2385d1a386ae9bf5484a91b1af19eed8ebabd628bf185de",
+    "sdk_library_unchanged": true,
+    "scope": "Portable scene regression on Clang22 strictC17 ASan/UBSan/leak detection, no native display/input claim"
+  },
+  "cleanup": {
+    "removed_successful_reflow_images": [
+      {
+        "path": "sdk-after\\examples\\nexacloud\\nexacloud-reflow-description-200.ppm",
+        "bytes": 1536015,
+        "sha256": "e6ecf4eb31156ff0de91464d0b5366378e722cb78e2de43cfe8ccc5a96d6990c"
+      },
+      {
+        "path": "sdk-after\\examples\\nexacloud\\nexacloud-reflow-details-200.ppm",
+        "bytes": 1536015,
+        "sha256": "d12c53723579bb4b580b7d80c348132daeaa0e27271fa32ca9e123cf0172d1d1"
+      },
+      {
+        "path": "sdk-after\\examples\\nexacloud\\nexacloud-reflow-files-200.ppm",
+        "bytes": 1536015,
+        "sha256": "44b950ce5286f0af108f4acb4b3ae710d8e43d191178ad81a923e297179fd9c4"
+      },
+      {
+        "path": "sdk-after\\examples\\nexacloud\\nexacloud-reflow-light-200.ppm",
+        "bytes": 1536015,
+        "sha256": "aca0056eb30e049efb65f0f47d63b82a99d3fb315e6d5b39162df698f607327a"
+      },
+      {
+        "path": "sdk-after\\examples\\nexacloud\\nexacloud-reflow-list-200.ppm",
+        "bytes": 1536015,
+        "sha256": "91b3bdc4621ad5274c62c1fc50f8e3e04bfa03c12b8cff722bc3651f67251405"
+      },
+      {
+        "path": "sdk-after\\examples\\nexacloud\\nexacloud-reflow-overview-200.ppm",
+        "bytes": 1536015,
+        "sha256": "efda2adcd2064c2c96ef3867345c89ff8e029e7e4f85b741624deafa76cb3716"
+      },
+      {
+        "path": "sdk-after\\examples\\nexacloud\\nexacloud-reflow-quick-actions-200.ppm",
+        "bytes": 1536015,
+        "sha256": "781c040616a3662c48b224575dec57bf2d18886f41cb37a2cace6a9655e58c9e"
+      },
+      {
+        "path": "sdk-after\\examples\\nexacloud\\nexacloud-reflow-settings-200.ppm",
+        "bytes": 1536015,
+        "sha256": "49801b08995bd4de4de29de71c5d6962d9d68360952d32cd9bbfd36a8a2662a5"
+      }
+    ],
+    "logical_bytes_freed": 12288120,
+    "retained": "Original source, stderr, binary/PDB identities, new programs/PDBs, compile and test logs; live human checks paused"
+  },
+  "limits": [
+    "Bottom/right-edge flicker on shrinking remains a distinct uncorrected human report",
+    "No repaired native window was opened after user paused manual testing",
+    "No Mac/native-display/IME/Mixed-DPI/assistive result from portable Linux checks",
+    "Prior seven-job CI covers4b3bcb4, not these three later uncommitted example files",
+    "No new commit/push/merge and no NexaCloud application or pin changes"
+  ]
+}

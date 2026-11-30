@@ -1,0 +1,894 @@
+{
+  "base": "b9071f2768ac7f4958ae87792f856472308a664e",
+  "date": "2026-10-21",
+  "status": "Guarded post-failure capture path positively validated on own canary; two bounded native diagnostic workflows pass without a fault/snapshot; original UIA causes remain open, no product fix",
+  "root_sources_unchanged": {
+    "CMakeLists.txt": "19f15373ce9b58d4533bf83dd726b76b0d744c08efc5a327ad365749e8c92200",
+    "tools/generate_unicode.py": "4f96d251e18ceaaeabcf3de27368cf17684207cd85ecdc0af1c25f1fa3489e91",
+    "src/unicode_data.c": "92625182bf70509b7530484a67f1c688ffadea43bca0f52e8c1a08c84677bf79",
+    "src/unicode_data.h": "e0a086d149d1d945cad59b718e26d29aa38fd29a92fd417801833487a9ee0efa",
+    "tests/test_unicode_lookup.c": "09f54c4e087390191d16907253a4664942cd4c2be215acd087ad4b941c7f5ed7",
+    "tests/test_text_buffer_alloc.c": "e92d212bda79bdabb0d16bcc4af39d5c66d6623e9a583d64bc05c77fec10b18c",
+    "src/text_buffer.c": "d49fe02f5b010ba0d7a4587b5bd5ce7c29a6a927b94647828867f6a156f57430",
+    "src/grapheme.c": "75bb15d84edd0c0ed25551515bbc0ae766565322ce357bd7bff5584ee509ce44",
+    "src/word.c": "a30b7b989e5c379f6c99b2be2efa419f04a5cfdaa032b50fc8545edca02fb5d0",
+    "src/utf8.c": "5817dec51c1bdffd032fad4acc3a14d24dfee89413b5e0506e55ed0129f3091d",
+    "tests/test_uia.c": "19f3bfae61fddd3ef8c798a2a9314f7ce20c428dbe92136e350110f1369e7d34",
+    "tests/uia_client.c": "190bf7839fe5ea2e97771207d1d4668b747ad03039b1dfa98ffa8837d04628b2"
+  },
+  "immutable_inputs_verified": {
+    "out/uia-structure-v3/build/Debug/nexaui_uia_tests.exe": "8d6a4ec5625bf802db09b6961edbfd1ac40a1c556073bb9c7d38d4ab682e5467",
+    "out/uia-structure-v3/build/Debug/nexaui_uia_message_tests.exe": "2a33bc1119bf51b10ed142ad5b4089fcc5b4f4548174c114078e4fb112f40b41",
+    "out/uia-structure-v3/build/Debug/nexaui.dll": "5b50f94fdee5a1edd187dc3c5ea888fe15589cdcf59fe4fd14c983514a474c9c",
+    "out/uia-structure-v3/build/Debug/nexaui.pdb": "5b342a27c287313ab6e7766746814927a4eb18bbc531803137c05a810b14afcc",
+    "out/uia-structure-v3/build/Debug/nexaui_uia_tests.pdb": "3cba5b11d593a2abf3edd4aefb678c049cf72c14e9f562425c9b0982382c98b4",
+    "out/uia-structure-v3/build/Debug/nexaui_uia_message_tests.pdb": "ff8677e1d5be8d87ef2cbe9337fb8aa70c3fe0761061b841d62adb7850a75172",
+    "out/uia-structure-v3/decoder/build/Debug/decode.exe": "34ef95c7922424ffd4e66efeb66d45c1c2c5d4149007c5b31704219e693f5c15"
+  },
+  "source_proof": {
+    "baseline_source_sha256": "d16ebbe51947e9a6649b9c83a44d8fce4cb0aa36a0df0d1bdce495b203210c30",
+    "snapshot_client_sha256": "9a150cd052ac5c1893cc7ea5382ba152bc222ed7b27525f4555c100d38b12b86",
+    "only_failure_hook_and_include_reconstruct_original": true,
+    "unchanged": "All UIA registration/actions/assertions/short-circuit logic/3000ms waits; failed result latched before bounded2000ms release hold",
+    "scope": "Own process capture only; positive canary must prove guarded dump/unwind and late increment does not make failure pass before native campaign"
+  },
+  "diagnostic_sources_sha256": {
+    "source/canary.c": "52c05bc7f7c748d9e3c24da4e92670de5d5b28db47cda85a7b7ff1eb24d0528b",
+    "source/capture.c": "97319d567b809812f91ede38ee4116e00cc7881fb4bf1773a0184a7439970fc1",
+    "source/client.c": "9a150cd052ac5c1893cc7ea5382ba152bc222ed7b27525f4555c100d38b12b86",
+    "source/controller.c": "d9045c3cf0b1fddf6936ff573c24b121a9861fdd7f5105e28c369484f7d3da9c",
+    "source/snapshot_hook.c": "a5abf653ec84d21d6d1bdfeeccff7b3669946254e5dd371702c1628b7b3dad54",
+    "source/snapshot_hook.h": "b6d3167dd6a09a9d237aaf3d64cd23a0c3e707503e382924050b49e449f28891"
+  },
+  "build": [
+    {
+      "name": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "D:\\NexaUI\\out\\uia-failure-snapshot-v6",
+        "-B",
+        "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-T",
+        "v143,version=14.38.33130",
+        "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+        "-DCMAKE_C_FLAGS_DEBUG=/Zi /Od /Ob0 /fsanitize=address"
+      ],
+      "exit": 0,
+      "seconds": 0.3440000000409782
+    },
+    {
+      "name": "build",
+      "command": [
+        "cmake",
+        "--build",
+        "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build",
+        "--config",
+        "Debug",
+        "--parallel",
+        "2"
+      ],
+      "exit": 0,
+      "seconds": 2.452999999979511
+    }
+  ],
+  "private_pdb_proof": [
+    {
+      "target": "snapshot_client",
+      "pdb": "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\snapshot_client.pdb",
+      "sha256": "81bdd4c79fa1447b6a9d60e8ad36818ff412cc995e169538d0ab340d8572d4ad",
+      "link_command_sha256": "54773e2e7efe009c2ffbc3e76a49e71203c94c36f46ebb314d458b8073c4bf51",
+      "private_declared_actual_match": true
+    },
+    {
+      "target": "capture",
+      "pdb": "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\capture.pdb",
+      "sha256": "3d7797e0977604d378e4df9f46730066b769effc614ff62102ae594628fdc246",
+      "link_command_sha256": "37e9d36b6a924d919de568d97329ceeb9bde534d4b2fa020b9f000fb0c9801e2",
+      "private_declared_actual_match": true
+    },
+    {
+      "target": "canary",
+      "pdb": "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\canary.pdb",
+      "sha256": "88b660910182fff1383f63a8490b121c7dab1d25088598f9ddd0601b4ac47c21",
+      "link_command_sha256": "0235454cfa10f2f81c18635b525f1c456d6a10644e225b01df35693ee9ef57c6",
+      "private_declared_actual_match": true
+    },
+    {
+      "target": "controller",
+      "pdb": "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\controller.pdb",
+      "sha256": "5f5d88a8096317decead094ffa7b416807f31c339ba268e02c7b238e272e9504",
+      "link_command_sha256": "af6a6d483ee0b23a30cce77187ef8843726451161c1a3494b1a9f1d3984dd65a",
+      "private_declared_actual_match": true
+    }
+  ],
+  "canary": {
+    "scope": "Own canary only, expected native failed result1 stays failed after late increment; wrong birth/image/no-overwrite controls",
+    "program_hashes": {
+      "canary.exe": "fc0469384ef804703a34b2341694ecf97466c3ce14e59195adfff537dbeae304",
+      "capture.exe": "2b73fde79811b9deb69e56815c7b7fcb3d889479275eb484491951a3466e0e22"
+    },
+    "pid": 25528,
+    "birth": 134370499507947466,
+    "commands": [
+      {
+        "label": "wrong-birth",
+        "command": [
+          "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\capture.exe",
+          "25528",
+          "134370499507947467",
+          "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\canary.exe",
+          "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\canary-control\\wrong-birth.dmp"
+        ],
+        "exit": 3,
+        "expected_exit": 3,
+        "seconds": 0.20400000002700835
+      },
+      {
+        "label": "wrong-image",
+        "command": [
+          "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\capture.exe",
+          "25528",
+          "134370499507947466",
+          "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\snapshot_client.exe",
+          "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\canary-control\\wrong-image.dmp"
+        ],
+        "exit": 3,
+        "expected_exit": 3,
+        "seconds": 0.14000000001396984
+      },
+      {
+        "label": "capture",
+        "command": [
+          "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\capture.exe",
+          "25528",
+          "134370499507947466",
+          "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\canary.exe",
+          "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\canary-control\\canary.dmp"
+        ],
+        "exit": 0,
+        "expected_exit": 0,
+        "seconds": 1.077999999979511
+      }
+    ],
+    "child_exit": 1,
+    "dump_inspection": {
+      "bytes": 28737,
+      "streams": 13,
+      "flags": 4096,
+      "modules": [
+        {
+          "base": 140697915359232,
+          "size": 90112,
+          "checksum": 0,
+          "timestamp": 1792576219,
+          "name": "canary.exe"
+        },
+        {
+          "base": 140711600979968,
+          "size": 2523136,
+          "checksum": 2614080,
+          "timestamp": 1607703045,
+          "name": "ntdll.dll"
+        },
+        {
+          "base": 140711595540480,
+          "size": 831488,
+          "checksum": 864179,
+          "timestamp": 117254350,
+          "name": "kernel32.dll"
+        },
+        {
+          "base": 140711559364608,
+          "size": 4198400,
+          "checksum": 4267553,
+          "timestamp": 4220547579,
+          "name": "KERNELBASE.dll"
+        },
+        {
+          "base": 140711488651264,
+          "size": 651264,
+          "checksum": 692002,
+          "timestamp": 2947100353,
+          "name": "apphelp.dll"
+        },
+        {
+          "base": 140709722914816,
+          "size": 196608,
+          "checksum": 232871,
+          "timestamp": 1109832985,
+          "name": "VCRUNTIME140D.dll"
+        },
+        {
+          "base": 140710685507584,
+          "size": 61440,
+          "checksum": 91349,
+          "timestamp": 3035535092,
+          "name": "VCRUNTIME140_1D.dll"
+        },
+        {
+          "base": 140708856528896,
+          "size": 16228352,
+          "checksum": 1136335,
+          "timestamp": 1715920971,
+          "name": "clang_rt.asan_dynamic-x86_64.dll"
+        },
+        {
+          "base": 140709498781696,
+          "size": 2113536,
+          "checksum": 2184356,
+          "timestamp": 270342055,
+          "name": "ucrtbased.dll"
+        },
+        {
+          "base": 140711593967616,
+          "size": 770048,
+          "checksum": 855791,
+          "timestamp": 2543083369,
+          "name": "advapi32.dll"
+        },
+        {
+          "base": 140711594819584,
+          "size": 692224,
+          "checksum": 758904,
+          "timestamp": 1901987956,
+          "name": "msvcrt.dll"
+        },
+        {
+          "base": 140711599996928,
+          "size": 688128,
+          "checksum": 730314,
+          "timestamp": 1458215946,
+          "name": "sechost.dll"
+        },
+        {
+          "base": 140711571750912,
+          "size": 1146880,
+          "checksum": 1204147,
+          "timestamp": 3525981461,
+          "name": "rpcrt4.dll"
+        },
+        {
+          "base": 140711557922816,
+          "size": 1359872,
+          "checksum": 1446690,
+          "timestamp": 1061317723,
+          "name": "ucrtbase.dll"
+        },
+        {
+          "base": 140711113457664,
+          "size": 180224,
+          "checksum": 238695,
+          "timestamp": 3277708404,
+          "name": "VCRUNTIME140.dll"
+        },
+        {
+          "base": 140711156252672,
+          "size": 49152,
+          "checksum": 79179,
+          "timestamp": 3691554600,
+          "name": "VCRUNTIME140_1.dll"
+        }
+      ],
+      "threads": [
+        {
+          "tid": 21088,
+          "pc": 140711602429396,
+          "sp": 962046456936,
+          "context_bytes": 1232,
+          "stack_bytes": 2968,
+          "module": "ntdll.dll",
+          "module_rva": 1449428
+        },
+        {
+          "tid": 3796,
+          "pc": 140711602444836,
+          "sp": 962047506728,
+          "context_bytes": 1232,
+          "stack_bytes": 1752,
+          "module": "ntdll.dll",
+          "module_rva": 1464868
+        },
+        {
+          "tid": 7700,
+          "pc": 140711602444836,
+          "sp": 962048555160,
+          "context_bytes": 1232,
+          "stack_bytes": 1896,
+          "module": "ntdll.dll",
+          "module_rva": 1464868
+        },
+        {
+          "tid": 24972,
+          "pc": 140711602444836,
+          "sp": 962049602600,
+          "context_bytes": 1232,
+          "stack_bytes": 3032,
+          "module": "ntdll.dll",
+          "module_rva": 1464868
+        },
+        {
+          "tid": 37392,
+          "pc": 140711602429396,
+          "sp": 962050653688,
+          "context_bytes": 1232,
+          "stack_bytes": 520,
+          "module": "ntdll.dll",
+          "module_rva": 1449428
+        }
+      ],
+      "thread_info_stream": [
+        1852,
+        332
+      ],
+      "scope": "Validated own normal minidump layout and x64 contexts; no full memory or environment stream requested"
+    },
+    "live_frames": 29,
+    "guard_wrong_birth_no_file": true,
+    "guard_wrong_image_no_file": true,
+    "existing_output_rejected_exit": 2,
+    "canary_late_counter_still_failed": true,
+    "dump_sha256": "136043918c88e5dbb2e7cf750333dc01e9b20af72d6a30df282140c6e4dba91c"
+  },
+  "native_plan": {
+    "scope": "At most two new full native diagnostic workflows using unchanged frozen SDK/hosts and failure-only snapshot client; stop at first naturally failed3000ms wait and keep original failed return",
+    "cases": [
+      {
+        "label": "01-message-sta",
+        "host": "nexaui_uia_message_tests.exe"
+      },
+      {
+        "label": "02-original-sta",
+        "host": "nexaui_uia_tests.exe"
+      }
+    ],
+    "stop_rule": "Stop after first original failed wait (whether captured or missing snapshot), else stop after these two nonreproductions; no green campaign retries",
+    "snapshot": "Only after failed result is latched; bounded2000ms named-event observation; guarded own PID/birth/image; normal/thread-info minidump plus bounded real live x64 unwinding; release in finally, original false unchanged",
+    "traces": "First target-selection private8MiB30s segment then optional new tail segment at existing stress-stop marker after old controllers terminal0; no native input pause or deadline change; gaps/caps explicitly measured",
+    "immutable_inputs": {
+      "out/uia-structure-v3/build/Debug/nexaui_uia_tests.exe": "8d6a4ec5625bf802db09b6961edbfd1ac40a1c556073bb9c7d38d4ab682e5467",
+      "out/uia-structure-v3/build/Debug/nexaui_uia_message_tests.exe": "2a33bc1119bf51b10ed142ad5b4089fcc5b4f4548174c114078e4fb112f40b41",
+      "out/uia-structure-v3/build/Debug/nexaui.dll": "5b50f94fdee5a1edd187dc3c5ea888fe15589cdcf59fe4fd14c983514a474c9c",
+      "out/uia-structure-v3/build/Debug/nexaui.pdb": "5b342a27c287313ab6e7766746814927a4eb18bbc531803137c05a810b14afcc",
+      "out/uia-structure-v3/build/Debug/nexaui_uia_tests.pdb": "3cba5b11d593a2abf3edd4aefb678c049cf72c14e9f562425c9b0982382c98b4",
+      "out/uia-structure-v3/build/Debug/nexaui_uia_message_tests.pdb": "ff8677e1d5be8d87ef2cbe9337fb8aa70c3fe0761061b841d62adb7850a75172",
+      "out/uia-structure-v3/decoder/build/Debug/decode.exe": "34ef95c7922424ffd4e66efeb66d45c1c2c5d4149007c5b31704219e693f5c15"
+    },
+    "snapshot_client_sha256": "12164e70eae3b8298511613638726652ead7f8857c12e3c0653ce5772365d322",
+    "capture_sha256": "2b73fde79811b9deb69e56815c7b7fcb3d889479275eb484491951a3466e0e22"
+  },
+  "native_cases": {
+    "01-message-sta": {
+      "result": {
+        "case": {
+          "label": "01-message-sta",
+          "host": "nexaui_uia_message_tests.exe"
+        },
+        "scope": "At most two new full native diagnostic workflows using unchanged frozen SDK/hosts and failure-only snapshot client; stop at first naturally failed3000ms wait and keep original failed return",
+        "host_command": [
+          "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_message_tests.exe",
+          "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\snapshot_client.exe"
+        ],
+        "controllers": [
+          {
+            "role": "host",
+            "segment": "first",
+            "target_pid": 5860,
+            "target_birth": 134370504095510945,
+            "controller_pid": 15592,
+            "controller_birth": 134370504101070184,
+            "command": [
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\controller.exe",
+              "5860",
+              "134370504095510945",
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\01-message-sta\\first\\host.etl",
+              "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_message_tests.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 5860,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":158,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          },
+          {
+            "role": "client",
+            "segment": "first",
+            "target_pid": 4716,
+            "target_birth": 134370504099031591,
+            "controller_pid": 5848,
+            "controller_birth": 134370504101785623,
+            "command": [
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\controller.exe",
+              "4716",
+              "134370504099031591",
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\01-message-sta\\first\\client.etl",
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\snapshot_client.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 4716,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":92,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          },
+          {
+            "role": "host",
+            "segment": "tail",
+            "target_pid": 5860,
+            "target_birth": 134370504095510945,
+            "controller_pid": 5104,
+            "controller_birth": 134370504132810213,
+            "command": [
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\controller.exe",
+              "5860",
+              "134370504095510945",
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\01-message-sta\\tail\\host.etl",
+              "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_message_tests.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 5860,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          },
+          {
+            "role": "client",
+            "segment": "tail",
+            "target_pid": 4716,
+            "target_birth": 134370504099031591,
+            "controller_pid": 26180,
+            "controller_birth": 134370504134164082,
+            "command": [
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\controller.exe",
+              "4716",
+              "134370504099031591",
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\01-message-sta\\tail\\client.etl",
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\snapshot_client.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 4716,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":0,\"log_buffers_lost\":0,\"client_still_alive\":false}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          }
+        ],
+        "snapshot_signaled": false,
+        "snapshot_attempted": false,
+        "host_pid": 5860,
+        "host_birth": 134370504095510945,
+        "client_pid": 4716,
+        "client_birth": 134370504099031591,
+        "client_ready_marker": "UIADIAG client-ready qpc=5266587201310 frequency=10000000 pid=4716",
+        "loaded_sdk_module": {
+          "path": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui.dll",
+          "sha256": "5b50f94fdee5a1edd187dc3c5ea888fe15589cdcf59fe4fd14c983514a474c9c"
+        },
+        "tail_trigger": "UIADIAG host-command tick=526648515 request=22",
+        "host_exit": 0,
+        "seconds": 6.484000000054948,
+        "selection_failure": false,
+        "structure_failure": false
+      },
+      "first_selection_wait_ms": 47,
+      "trace_segments": [
+        {
+          "segment": "first",
+          "role": "host",
+          "summary": {
+            "count": 35384,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5266588629952,
+          "last_qpc": 5266613076824,
+          "etl_bytes": 5177344,
+          "file_cap_reached": false,
+          "decoded_sha256": "c5026adff36cb16779d681c673c6455cc748e1b19d06c4de0429b6267604f8e6"
+        },
+        {
+          "segment": "first",
+          "role": "client",
+          "summary": {
+            "count": 21466,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5266589343042,
+          "last_qpc": 5266615872705,
+          "etl_bytes": 3014656,
+          "file_cap_reached": false,
+          "decoded_sha256": "781025dd2b81816f8434bb6a910b0c9da8a7690ded2f709cc53818efcc6231f9"
+        },
+        {
+          "segment": "tail",
+          "role": "host",
+          "summary": {
+            "count": 24318,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5266620936435,
+          "last_qpc": 5266640140155,
+          "etl_bytes": 3473408,
+          "file_cap_reached": false,
+          "decoded_sha256": "9403f46acf2d36d5b124b4fe2518b5c30dd29090ca2bd797be77328922ed5870"
+        },
+        {
+          "segment": "tail",
+          "role": "client",
+          "summary": {
+            "count": 18371,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5266621674664,
+          "last_qpc": 5266640073508,
+          "etl_bytes": 2588672,
+          "file_cap_reached": false,
+          "decoded_sha256": "7c74956a32bc7bc7c93e03d8f38601f94ca74ef2f23aae57de9be3765461520b"
+        }
+      ],
+      "native_snapshot_files": 0,
+      "segment_gaps_ms": {
+        "host": 785.9611,
+        "client": 580.1959
+      },
+      "structure_probe_qpc": [
+        5266629544237,
+        5266629807436
+      ],
+      "structure_inside_tail": {
+        "host": true,
+        "client": true
+      }
+    },
+    "02-original-sta": {
+      "result": {
+        "case": {
+          "label": "02-original-sta",
+          "host": "nexaui_uia_tests.exe"
+        },
+        "scope": "At most two new full native diagnostic workflows using unchanged frozen SDK/hosts and failure-only snapshot client; stop at first naturally failed3000ms wait and keep original failed return",
+        "host_command": [
+          "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe",
+          "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\snapshot_client.exe"
+        ],
+        "controllers": [
+          {
+            "role": "host",
+            "segment": "first",
+            "target_pid": 36664,
+            "target_birth": 134370505147398075,
+            "controller_pid": 20892,
+            "controller_birth": 134370505152165733,
+            "command": [
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\controller.exe",
+              "36664",
+              "134370505147398075",
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\02-original-sta\\first\\host.etl",
+              "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 36664,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":163,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          },
+          {
+            "role": "client",
+            "segment": "first",
+            "target_pid": 18404,
+            "target_birth": 134370505148848070,
+            "controller_pid": 31420,
+            "controller_birth": 134370505152837664,
+            "command": [
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\controller.exe",
+              "18404",
+              "134370505148848070",
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\02-original-sta\\first\\client.etl",
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\snapshot_client.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 18404,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":109,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          },
+          {
+            "role": "host",
+            "segment": "tail",
+            "target_pid": 36664,
+            "target_birth": 134370505147398075,
+            "controller_pid": 12540,
+            "controller_birth": 134370505455754799,
+            "command": [
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\controller.exe",
+              "36664",
+              "134370505147398075",
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\02-original-sta\\tail\\host.etl",
+              "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui_uia_tests.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 36664,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":173,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          },
+          {
+            "role": "client",
+            "segment": "tail",
+            "target_pid": 18404,
+            "target_birth": 134370505148848070,
+            "controller_pid": 30692,
+            "controller_birth": 134370505456406490,
+            "command": [
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\controller.exe",
+              "18404",
+              "134370505148848070",
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\02-original-sta\\tail\\client.etl",
+              "D:\\NexaUI\\out\\uia-failure-snapshot-v6\\build\\Debug\\snapshot_client.exe"
+            ],
+            "headers": [
+              {
+                "start": 0,
+                "target_pid": 18404,
+                "identity_guard": true,
+                "maximum_seconds": 30
+              },
+              {
+                "enable": 0
+              }
+            ],
+            "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":94,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+            "stderr": "",
+            "exit": 0,
+            "decode_exit": 0
+          }
+        ],
+        "snapshot_signaled": false,
+        "snapshot_attempted": false,
+        "host_pid": 36664,
+        "host_birth": 134370505147398075,
+        "client_pid": 18404,
+        "client_birth": 134370505148848070,
+        "client_ready_marker": "UIADIAG client-ready qpc=5267638624157 frequency=10000000 pid=18404",
+        "loaded_sdk_module": {
+          "path": "D:\\NexaUI\\out\\uia-structure-v3\\build\\Debug\\nexaui.dll",
+          "sha256": "5b50f94fdee5a1edd187dc3c5ea888fe15589cdcf59fe4fd14c983514a474c9c"
+        },
+        "tail_trigger": "UIADIAG host-command tick=526780781 request=22",
+        "host_exit": 0,
+        "seconds": 62.35999999998603,
+        "selection_failure": false,
+        "structure_failure": false
+      },
+      "first_selection_wait_ms": 703,
+      "trace_segments": [
+        {
+          "segment": "first",
+          "role": "host",
+          "summary": {
+            "count": 36946,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5267639647631,
+          "last_qpc": 5267935780657,
+          "etl_bytes": 5341184,
+          "file_cap_reached": false,
+          "decoded_sha256": "5d28ce1a4cdd0d2608106da1ce670c077d154b73d148f5aa6dfb6832be14ea39"
+        },
+        {
+          "segment": "first",
+          "role": "client",
+          "summary": {
+            "count": 25139,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5267640277216,
+          "last_qpc": 5267939084343,
+          "etl_bytes": 3571712,
+          "file_cap_reached": false,
+          "decoded_sha256": "784bc945c2d6c0a460930b0aa9ee037b72c6156a33014a863e4fc54cea7e14c3"
+        },
+        {
+          "segment": "tail",
+          "role": "host",
+          "summary": {
+            "count": 38903,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5267943189990,
+          "last_qpc": 5268243035731,
+          "etl_bytes": 5668864,
+          "file_cap_reached": false,
+          "decoded_sha256": "7585e358418b07a7c7453700c4e34d2c55c40683a0b6284f2d036a801b1bea0f"
+        },
+        {
+          "segment": "tail",
+          "role": "client",
+          "summary": {
+            "count": 22468,
+            "other_provider_count": 2,
+            "foreign_pid_count": 0,
+            "metadata_errors": 0,
+            "process_trace": 0,
+            "close_trace": 0,
+            "frequency": 10000000,
+            "events_lost_header": 0
+          },
+          "first_qpc": 5267943987739,
+          "last_qpc": 5268243516056,
+          "etl_bytes": 3080192,
+          "file_cap_reached": false,
+          "decoded_sha256": "dde0b3e9e575c7c6479033644af35b947ac2f03826482a067d2e849713b1597b"
+        }
+      ],
+      "native_snapshot_files": 0,
+      "segment_gaps_ms": {
+        "host": 740.9333,
+        "client": 490.3396
+      },
+      "structure_probe_qpc": [
+        5268149075386,
+        5268151430084
+      ],
+      "structure_inside_tail": {
+        "host": true,
+        "client": true
+      }
+    }
+  },
+  "capture_contract": [
+    "Failure result already latched before any hook; original3000ms check and short circuit unchanged",
+    "Temporary own ready/release events; release wait maximum2000ms after failure only; caller returns original false even if counter changes",
+    "Separate process enforces exact own PID/birth/image and non-existing own output path; no privilege change or foreign process capture",
+    "Normal/thread-info minidump only; real live StackWalk64 with remote own x64 PE runtime tables/module bases, no raw stack scanning or symbol downloads",
+    "Each thread owner checked before suspend and every suspended observed context resumed; bounded64threads/32walksteps/1000ms walk window; partial/dynamic-module limits remain"
+  ],
+  "control_result": {
+    "child_exit": 1,
+    "late_counter": 1,
+    "wrong_birth_exit": 3,
+    "wrong_image_exit": 3,
+    "existing_output_exit": 2,
+    "dump_bytes": 28737,
+    "dump_thread_contexts": 5,
+    "live_unwound_frames": 29,
+    "canary_reruns": 0
+  },
+  "setup_analysis_failures": [
+    "Initial offline parser rejected repeated zero UnusedStream padding; fixed narrowly and original dump reused",
+    "Resume script reached successful assertions/saved data then had undefined rows in final print; fixed without native canary rerun",
+    "Offline summary initially compared tuple and JSON list representations; normalized JSON before unchanged payload comparison"
+  ],
+  "limits": [
+    "No failed original Selected3000ms internal trace or actual native UIA fault dump captured; native cases pass and hook stays inactive",
+    "Canary failure is deliberate control, not reproduced UIA failure; do not mix child1/late1 control with UIA acceptance",
+    "Live unwinding is later than minidump and already-failed deadline, with module/RVA addresses and possible missing dynamic tables/partial thread coverage, no invented private function names or causal thread identity",
+    "Segment transition gaps/caps and maximum30s per8MiB file remain explicit; first Selected is in actual trace, full62s workflow not automatically covered",
+    "Original116/118, v1Selected and v3StructureChanged failures remain; no whole SDK/macOS/CI/physical/Release/App acceptance"
+  ],
+  "next": "No identical passing diagnostic campaigns. Reuse guarded capture on the next actual original native failed gate; retain missing-fault boundary. Separate explicitly handed-off software-raster SDK slice remains next after this bounded UIA observability step, without claiming UIA acceptance.",
+  "primary_sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump",
+    "https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nf-dbghelp-stackwalk64",
+    "https://learn.microsoft.com/en-us/windows/win32/api/dbghelp/nc-dbghelp-pfunction_table_access_routine64"
+  ],
+  "no_changes": [
+    "Regular SDK production/test sources",
+    "NexaCloud source/pin",
+    "global OS/driver/WSLg/security/cache/timer settings",
+    "commit/push/publication"
+  ]
+}

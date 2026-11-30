@@ -1,0 +1,464 @@
+{
+  "date": "2026-10-22T20:59:01.194757+00:00",
+  "base": "d9368b76b15a7b34293284522a9d20a0c8100c43",
+  "branch": "codex/native-multiselection",
+  "worktree": "C:\\Users\\angel\\.codex\\worktrees\\native-multiselection\\NexaUI",
+  "scope": "Whole-set private model/core foundation only; no new native adapters",
+  "sources": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "f22f1a7cec55f477e0e5b0ba19c316562865fa6c5a06055d07643197fc8ea71f"
+    },
+    {
+      "path": "src/nexaui.c",
+      "sha256": "8f7aa3384ff7171b6b5e78142b07325ea9bd727bce5bb9c53b16441fef38f4e8"
+    },
+    {
+      "path": "src/selection_model.c",
+      "sha256": "a1ca9eda3397a037e9f0dc1338e9026787e363f648a369183991a82e11b1e5c5"
+    },
+    {
+      "path": "src/selection_model.h",
+      "sha256": "4ad6e21111ee58ef32046da1595907374d7c60d9200a0185ddb0806bb040be15"
+    },
+    {
+      "path": "tests/test_selection_replace.c",
+      "sha256": "2adadf83ee543de62b182ec4630b4939bfc8805cfe4897b586ebd323626b5651"
+    },
+    {
+      "path": "tests/test_selection_set.c",
+      "sha256": "dbbc938a0e72da483686d6ab1883874f6162c20831942828e7ce9ddd019f3c76"
+    }
+  ],
+  "core": [
+    {
+      "host": "Windows",
+      "mode": "static-asan",
+      "passed": 4,
+      "skips": 0,
+      "direct_private_core": true,
+      "xml_sha256": "230838a65e7a9e236924fcbb927c345e10a95fac06c14bbaa646318b23120cf2"
+    },
+    {
+      "host": "Windows",
+      "mode": "static-release",
+      "passed": 4,
+      "skips": 0,
+      "direct_private_core": true,
+      "xml_sha256": "07a18556c6d6291877a36b4817b09d688ea47bd75491d20ae84dd25b8394a428"
+    },
+    {
+      "host": "Windows",
+      "mode": "shared-asan",
+      "passed": 3,
+      "skips": 0,
+      "direct_private_core": false,
+      "xml_sha256": "090a158f38969301c933ff92cb08aafeb9149a962576d06a5fc97148ccc50d39"
+    },
+    {
+      "host": "macOS",
+      "mode": "shared-release",
+      "passed": 3,
+      "skips": 0,
+      "direct_private_core": false,
+      "xml_sha256": "bdbbcd65479bb083ef65194db40d5a4e6752934c95995b0f011b5955599413dc",
+      "compiler_commands_verified": 6
+    },
+    {
+      "host": "macOS",
+      "mode": "static-asan",
+      "passed": 4,
+      "skips": 0,
+      "direct_private_core": true,
+      "xml_sha256": "59285b47e7f745443aeef50ea9c775ee4ed98c6411b286340ff681f026fd1ada",
+      "compiler_commands_verified": 7
+    }
+  ],
+  "program_pdb_compiler_proof": [
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\Debug\\nexaui_selection_model_tests.exe",
+      "exe_sha256": "2391f9e569222e79c9e8cab9cdb70b455960cd3e338f38cad1b8d291a9ba951e",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\Debug\\nexaui_selection_model_tests.pdb",
+      "pdb_sha256": "616025b8aacc115320796e48c0ef4c7e02569310d90cd14e3470fac0342c4a46",
+      "RSDS": {
+        "guid": "737a0fa9a1020e409a8f9441c587139c",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\Debug\\nexaui_selection_model_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\nexaui_selection_model_tests.dir\\Debug\\nexaui_s.B440B9D6.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "1018b46946a7d0cb3919b445cbd7652729a0dfe8e1808a908d2e944ed2a300ae",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\nexaui_selection_model_tests.dir\\Debug\\nexaui_s.B440B9D6.tlog\\link.command.1.tlog",
+      "link_sha256": "09ae4ffe63dbef70c0f2c615348bd1aaea41dd42164dbbfb0009cf56e9be6331",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\Debug\\nexaui_selection_replace_tests.exe",
+      "exe_sha256": "8a17a951e8fa639e59426db5763b8f32f874130b8460c7c5ad46858b98936239",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\Debug\\nexaui_selection_replace_tests.pdb",
+      "pdb_sha256": "8add866469930fbc695e7babe5a50a701960b4f14da8fa5fa67d6c42c3c36d26",
+      "RSDS": {
+        "guid": "93343769fc30994e86749d935ae25c47",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\Debug\\nexaui_selection_replace_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\nexaui_selection_replace_tests.dir\\Debug\\nexaui_s.A486A7D8.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "9834db338af93b51ae74a3d1b6b1a21f661f894fdd168e11377559fc90fb8799",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\nexaui_selection_replace_tests.dir\\Debug\\nexaui_s.A486A7D8.tlog\\link.command.1.tlog",
+      "link_sha256": "1b91a3f7078f3707a215fabeb47352df94c7be3a4e3d925a4eae1c2caab78c00",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\Debug\\nexaui_multiselection_tests.exe",
+      "exe_sha256": "823ad2812e741ad87fc61699f0c8808f712b6b7ccc5d2c3acc1135efffa18de4",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\Debug\\nexaui_multiselection_tests.pdb",
+      "pdb_sha256": "5653f25df189051d315b770b956639d1d640a591d5ea9f9587c4ed9505ba24e9",
+      "RSDS": {
+        "guid": "87928bdd731e964e87bf1d2d3c186e44",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\Debug\\nexaui_multiselection_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\nexaui_multiselection_tests.dir\\Debug\\nexaui_m.FCF105DD.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "392d95049950d23677897798ba404f0c7acddba03201f5d0d3825e85aa151d6a",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\nexaui_multiselection_tests.dir\\Debug\\nexaui_m.FCF105DD.tlog\\link.command.1.tlog",
+      "link_sha256": "8d7bcc47e3cffcb9862ed7b68c8f30565630d7691295769ab2f51e0de99024fb",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\Debug\\nexaui_selection_set_tests.exe",
+      "exe_sha256": "21994272c5098e0d0056c4c6081ae67bed8d96f385124063ea30ce170f8087b3",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\Debug\\nexaui_selection_set_tests.pdb",
+      "pdb_sha256": "09a30c140fe0a991e840d38cea002dbaf1922a58f8286d7bd77e736acb5a2fa4",
+      "RSDS": {
+        "guid": "9f2b2ca24977f540ab6092ff2a438f5e",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\Debug\\nexaui_selection_set_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\nexaui_selection_set_tests.dir\\Debug\\nexaui_s.303D2630.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "ab4e0bceebffc59532a802cc0c34f26b0bdbd48faa0fdb97b7d7e5366285884c",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\nexaui_selection_set_tests.dir\\Debug\\nexaui_s.303D2630.tlog\\link.command.1.tlog",
+      "link_sha256": "a18ff56390f7ce3a3593f14a3afc33abd60956645a82aed689142c85df93d9d9",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\Release\\nexaui_selection_model_tests.exe",
+      "exe_sha256": "c31588ccb8773bf8d806489d83fb08dbb0a33207cbb0d5a315d630f341383820",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\Release\\nexaui_selection_model_tests.pdb",
+      "pdb_sha256": "0f9a634b21cc36cf54fb71027d5e08d8a3c1141850ed994b4d41de146f37915e",
+      "RSDS": {
+        "guid": "98cacac45cdfba449f3a27d71bbe84f0",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\Release\\nexaui_selection_model_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\nexaui_selection_model_tests.dir\\Release\\nexaui_s.4878379A.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "605a1de41b29112e5027aea8bbfc3e26749554036e7c41654f3596e36c8ed2cc",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\nexaui_selection_model_tests.dir\\Release\\nexaui_s.4878379A.tlog\\link.command.1.tlog",
+      "link_sha256": "d6b62dc8c72d61961b641a600dfeee92f1908d8dd7fa0478bc054c1ffe826013",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\Release\\nexaui_selection_replace_tests.exe",
+      "exe_sha256": "14750ef2f6cd7b200c3c991cc818fb0610e48c26a1d485d2244a5cda4d462df9",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\Release\\nexaui_selection_replace_tests.pdb",
+      "pdb_sha256": "2fc8ff76368156e1a7c59e606dedc28168999e5e94717f9fc8592d68103d51f1",
+      "RSDS": {
+        "guid": "1a326914657aa64d8b9151316546e8bc",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\Release\\nexaui_selection_replace_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\nexaui_selection_replace_tests.dir\\Release\\nexaui_s.F622D0F7.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "ef14e99b0584a6a4dc1ddddf3c82faabe7ac2630b8b41a04c1e9342224b85365",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\nexaui_selection_replace_tests.dir\\Release\\nexaui_s.F622D0F7.tlog\\link.command.1.tlog",
+      "link_sha256": "2f7bf40ce93505aa4907b270531a41d053c3183ee65588eabeda2cf515e16b11",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\Release\\nexaui_multiselection_tests.exe",
+      "exe_sha256": "88daef27e7e040c93fb6b5669d1e0b6ad4cf65dab68f3a048630f345e2e19dc2",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\Release\\nexaui_multiselection_tests.pdb",
+      "pdb_sha256": "557318901a5d12824f74d7e101be58c48cf3c417bb8698bf410fb44b58c83961",
+      "RSDS": {
+        "guid": "0f63a1ce08f6254aab530137838eeb5b",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\Release\\nexaui_multiselection_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\nexaui_multiselection_tests.dir\\Release\\nexaui_m.9F9AD7CB.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "407bb266d2197921a91ab05c67eea07d651f73c7e793f019ac1e9d3c242ee4d1",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\nexaui_multiselection_tests.dir\\Release\\nexaui_m.9F9AD7CB.tlog\\link.command.1.tlog",
+      "link_sha256": "9786f9a3be10c9192fdbd948d595a1bbf4f19cddae0f22ffa2e3aa0d643a03bd",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\Release\\nexaui_selection_set_tests.exe",
+      "exe_sha256": "0d7f2666410d53bd121ca64647428345ce589b2b14c871662451263c583cf06b",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\Release\\nexaui_selection_set_tests.pdb",
+      "pdb_sha256": "29049b11224208038588dc2e946e8476e90e6787f2a3d127466dee3c6009cb2a",
+      "RSDS": {
+        "guid": "7b03b6fa4ff58a4e8c27870f1511386d",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\Release\\nexaui_selection_set_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\nexaui_selection_set_tests.dir\\Release\\nexaui_s.B8619310.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "2ad3f2f09be9917a460894e1c81ba48b52f1511fdd79abc815aa5682a904bce4",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\nexaui_selection_set_tests.dir\\Release\\nexaui_s.B8619310.tlog\\link.command.1.tlog",
+      "link_sha256": "a52d53b5b0938fbe4461fd9964f105c1075f06da321b913101bd12e08c5fa79d",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\Debug\\nexaui_selection_model_tests.exe",
+      "exe_sha256": "258dfe1ac8aab28b0c77727f2ce5240574d7eeedf481ac12297e461fcc483bbe",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\Debug\\nexaui_selection_model_tests.pdb",
+      "pdb_sha256": "ef40a8fafe805c6958fc502d8b2efb0781c9f3304223e97034c25c7240d0d973",
+      "RSDS": {
+        "guid": "249c9fc481dc7f439b17f5b803ba30f1",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\Debug\\nexaui_selection_model_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\nexaui_selection_model_tests.dir\\Debug\\nexaui_s.4F7A744A.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "f6fe3a8c143d795919cff430b848f84c9cf59920b599f3e84d530c3e38044ad4",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\nexaui_selection_model_tests.dir\\Debug\\nexaui_s.4F7A744A.tlog\\link.command.1.tlog",
+      "link_sha256": "bb2285e981f2e1153c260e6da014bcdc8c541e50e982994ea9f658b6624ff62b",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\Debug\\nexaui_selection_replace_tests.exe",
+      "exe_sha256": "deb085d39e7f30a51070f23f2ae197fe9389383d5bbca5f38fe0917b16372299",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\Debug\\nexaui_selection_replace_tests.pdb",
+      "pdb_sha256": "c41bfe1dbbc62b61c99b9f65aa47e9eb4e6ac99c3ae2b18f413ae625b5df069a",
+      "RSDS": {
+        "guid": "09fd21e8ed8b6641a90753b5626c5679",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\Debug\\nexaui_selection_replace_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\nexaui_selection_replace_tests.dir\\Debug\\nexaui_s.5E56FDAC.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "9834db338af93b51ae74a3d1b6b1a21f661f894fdd168e11377559fc90fb8799",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\nexaui_selection_replace_tests.dir\\Debug\\nexaui_s.5E56FDAC.tlog\\link.command.1.tlog",
+      "link_sha256": "c255f6e029695dbbb6af0b62b607937e6949b06040424588623b0d6d7ff24746",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\Debug\\nexaui_multiselection_tests.exe",
+      "exe_sha256": "fdce929a97774d7e665a79d6af80b5f05d7c2a97ff2a8389c23584b4683172d4",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\Debug\\nexaui_multiselection_tests.pdb",
+      "pdb_sha256": "f588c959851ff973c3d6899e5d9e90f4122465aa1a5527ff042198066f7132f4",
+      "RSDS": {
+        "guid": "78840cd815b6a24784dec290f4297766",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\Debug\\nexaui_multiselection_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\nexaui_multiselection_tests.dir\\Debug\\nexaui_m.FCAF8FBF.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "54452419b51d41a84d0de47011fe1f20efae53e6e55e7222318f11effada1c18",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\nexaui_multiselection_tests.dir\\Debug\\nexaui_m.FCAF8FBF.tlog\\link.command.1.tlog",
+      "link_sha256": "f4a0dda12ee2927c56eab17721f08d5d7970cd96a530206a2ad1ac076cddaca8",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-post-allocator-lease\\build\\Debug\\nexaui_selection_set_tests.exe",
+      "exe_sha256": "caaf6ff74c5cc712e7d3a227f7dbe6a8c983d049bc42f542c6c03fcc80048972",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-post-allocator-lease\\build\\Debug\\nexaui_selection_set_tests.pdb",
+      "pdb_sha256": "12eb54c0c6e594a27c9814eb599c0d454fd0641f9f27b8602ec7778b5a8e84a5",
+      "RSDS": {
+        "guid": "9216d2f27894d24aa35f9f6376ac8265",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-post-allocator-lease\\build\\Debug\\nexaui_selection_set_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-post-allocator-lease\\build\\nexaui_selection_set_tests.dir\\Debug\\nexaui_s.13903825.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "412d8e41b92f26d07f50759ebda919d4b4148603dd14187b4f351912921b1a2f",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-post-allocator-lease\\build\\nexaui_selection_set_tests.dir\\Debug\\nexaui_s.13903825.tlog\\link.command.1.tlog",
+      "link_sha256": "914d2c45a587cd87211dce3e722c88b3abd30faa4ee7ca097cd2bfb52e7760d5",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-pre-commit-lease\\build\\Debug\\nexaui_selection_set_tests.exe",
+      "exe_sha256": "f1ccb3421e5c217218c567b95968a6f3df4c11c5c901e4375e621cff6e970ccd",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-pre-commit-lease\\build\\Debug\\nexaui_selection_set_tests.pdb",
+      "pdb_sha256": "71e18de7b6d4972a7fb8dcb308237680390e9efdfac6b6f7b92a87c44d8639b7",
+      "RSDS": {
+        "guid": "7aca4348d48cea4a9ebbe8ae075ff453",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-pre-commit-lease\\build\\Debug\\nexaui_selection_set_tests.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-pre-commit-lease\\build\\nexaui_selection_set_tests.dir\\Debug\\nexaui_s.B80652E0.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "47bf9b0624b49169c43d0f85b0b0fec705f1fc5a0dad070bcb08ddcb98fef049",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-pre-commit-lease\\build\\nexaui_selection_set_tests.dir\\Debug\\nexaui_s.B80652E0.tlog\\link.command.1.tlog",
+      "link_sha256": "dd1906eb966d615a6a8f522e8ef0b858e3cfa5bc29cede4271f885d0927b3bd4",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\native-multiselection-core-v1\\reentrant-repro\\build\\Debug\\repro.exe",
+      "exe_sha256": "582cee67c84654f8b18f266ecabaafe31b02f6bd822a77f7c3dce5744ba3f183",
+      "pdb": "D:\\NexaUI\\out\\native-multiselection-core-v1\\reentrant-repro\\build\\Debug\\repro.pdb",
+      "pdb_sha256": "799319f600fb4afd6f7fd030f865982ac0d325c3eebb0601f271ea3c2e0f2814",
+      "RSDS": {
+        "guid": "52b4e184ab479847ab5b0bb7d5e30af1",
+        "path": "D:\\NexaUI\\out\\native-multiselection-core-v1\\reentrant-repro\\build\\Debug\\repro.pdb"
+      },
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v1\\reentrant-repro\\build\\repro.dir\\Debug\\repro.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "a17f67fe1cf3e86b00b0ed188d768c886982482d5abd66c30f6f89ad12f39b05",
+      "link_log": "D:\\NexaUI\\out\\native-multiselection-core-v1\\reentrant-repro\\build\\repro.dir\\Debug\\repro.tlog\\link.command.1.tlog",
+      "link_sha256": "db9bd397b8b1bb976ee5955dc6ec7e672d142b4b6d9e966e3e89d0bdaaeeb4f4",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    }
+  ],
+  "sdk_compiler_proof": [
+    {
+      "build": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan",
+      "library_sha256": "2de9b441f493fd07a7364cca93eb6fc5d4388c68b106e64452f59d6daeac7b54",
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-asan\\nexaui.dir\\Debug\\nexaui.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "1d41c7ddde962ba41ec192ccee85705cd7d9754a3a45903759025088e5c42846",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "build": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release",
+      "library_sha256": "1031031182de80a561a4b63f7b88c530e6ed69acd015ce4c91e5e1d2796f5a23",
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\static-release\\nexaui.dir\\Release\\nexaui.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "850b806a1cc3de945bea393a3d0beeeabf3e6facd018f088396a6a8ddc49ea1e",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "build": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan",
+      "library_sha256": "db48b60ec143ac33f96506b8c81f376568ee21fd0deda22360ab87cdd283e80c",
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\shared-asan\\nexaui.dir\\Debug\\nexaui.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "908af33c0aac8392e2fc2f01c891f572790e038f7e6eb6317c1d8ab303f9bf0b",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "build": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-post-allocator-lease\\build",
+      "library_sha256": "0f58f277705c295c078aed0cb37fc64d9abc3ffb8f58fcf350ea4937bf69180e",
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-post-allocator-lease\\build\\nexaui.dir\\Debug\\nexaui.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "d84d2db1c82de767ce19605ef5f2c7f9b88a1d6d994546f56b7c8846adde47c5",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "build": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-pre-commit-lease\\build",
+      "library_sha256": "3d11b18f2832143bb0820b09c80c6f471dedbf6f4fab4891635b15e6f5488e43",
+      "compiler_log": "D:\\NexaUI\\out\\native-multiselection-core-v2\\negative-pre-commit-lease\\build\\nexaui.dir\\Debug\\nexaui.tlog\\CL.command.1.tlog",
+      "compiler_sha256": "92472b03764b9b1cbb98c33be710f3500d8108693b4cf8bc406182dcc97a1655",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    }
+  ],
+  "mac_programs": {
+    "source_files_rehashed": 745,
+    "manifest_sha256": "95c0da53c4a3c7c6783b9027a3fbd7529ae54869a95beb0c49332ca36824d92f",
+    "programs": [
+      {
+        "mode": "shared-release",
+        "target": "nexaui_selection_model_tests",
+        "sha256": "8f8cb9623e011f778af27d8f74218a12f30a88b13957c8ccdfe93510dfc0c331",
+        "bytes": 51072,
+        "linked": "/Users/leoniewinter/Developer/NexaUI-multiselection-core-8b25520e3347/shared-release/nexaui_selection_model_tests:\n\t@rpath/libnexaui.0.dylib (compatibility version 0.0.0, current version 0.1.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n"
+      },
+      {
+        "mode": "shared-release",
+        "target": "nexaui_selection_replace_tests",
+        "sha256": "e4cd0121045b9bd95a798d9086c1f09351d3551ad88a087121182b5f3bb81d58",
+        "bytes": 51648,
+        "linked": "/Users/leoniewinter/Developer/NexaUI-multiselection-core-8b25520e3347/shared-release/nexaui_selection_replace_tests:\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n"
+      },
+      {
+        "mode": "shared-release",
+        "target": "nexaui_multiselection_tests",
+        "sha256": "1ac63fb748d59aef8c2e5f88be714c89ce1e2271b1aa3ccab41048c223d2a3ee",
+        "bytes": 52472,
+        "linked": "/Users/leoniewinter/Developer/NexaUI-multiselection-core-8b25520e3347/shared-release/nexaui_multiselection_tests:\n\t@rpath/libnexaui.0.dylib (compatibility version 0.0.0, current version 0.1.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n"
+      },
+      {
+        "mode": "static-asan",
+        "target": "nexaui_selection_model_tests",
+        "sha256": "3b0c65e51c6de97da1868f19bd55fe4d3d3bb612ba423b49d02180ea04176a1d",
+        "bytes": 3887696,
+        "linked": "/Users/leoniewinter/Developer/NexaUI-multiselection-core-8b25520e3347/static-asan/nexaui_selection_model_tests:\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t@rpath/libclang_rt.asan_osx_dynamic.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n"
+      },
+      {
+        "mode": "static-asan",
+        "target": "nexaui_selection_replace_tests",
+        "sha256": "bcc0fa228b490014b2668f57af88f53ad5939887bebaa1fff40b4263b73ed950",
+        "bytes": 164992,
+        "linked": "/Users/leoniewinter/Developer/NexaUI-multiselection-core-8b25520e3347/static-asan/nexaui_selection_replace_tests:\n\t@rpath/libclang_rt.asan_osx_dynamic.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n"
+      },
+      {
+        "mode": "static-asan",
+        "target": "nexaui_multiselection_tests",
+        "sha256": "d26fe0b73b607e6bbac6e71109367874279dce10958a82605d8209cb4ab9979e",
+        "bytes": 3924424,
+        "linked": "/Users/leoniewinter/Developer/NexaUI-multiselection-core-8b25520e3347/static-asan/nexaui_multiselection_tests:\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t@rpath/libclang_rt.asan_osx_dynamic.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n"
+      },
+      {
+        "mode": "static-asan",
+        "target": "nexaui_selection_set_tests",
+        "sha256": "66f253afe1d10a120d382277aa1d81f15f094fc84399412f8b4a2367472dc5b3",
+        "bytes": 3920904,
+        "linked": "/Users/leoniewinter/Developer/NexaUI-multiselection-core-8b25520e3347/static-asan/nexaui_selection_set_tests:\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t@rpath/libclang_rt.asan_osx_dynamic.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n"
+      }
+    ],
+    "libraries": [
+      {
+        "mode": "shared-release",
+        "path": "/Users/leoniewinter/Developer/NexaUI-multiselection-core-8b25520e3347/shared-release/libnexaui.dylib",
+        "sha256": "59fe4ae9e032edfd7f3743d7a383da8edf4eaaf580babd8b456de92e67d2b242",
+        "bytes": 600336
+      },
+      {
+        "mode": "static-asan",
+        "path": "/Users/leoniewinter/Developer/NexaUI-multiselection-core-8b25520e3347/static-asan/libnexaui.a",
+        "sha256": "980d0415d2845898e45f460e6e8d2e55217992a80964681dd85ebae105e84630",
+        "bytes": 8106064
+      }
+    ],
+    "own_exact_pid_births_still_live": [],
+    "no_tests_rerun": true
+  },
+  "negative_controls": [
+    "post-allocator native lease revoked",
+    "pre-commit native lease revoked"
+  ],
+  "negative_test_sources_identical": true,
+  "negative_program_limit": "Separately linked static component/full SDK executables; not identical-program native DLL controls",
+  "original_reentrant_failure": {
+    "prior_sdk_sha256": "c2e16b3831bf005f3317f420e9b9b141c0e215b153830dd80feb2c5a9d517816",
+    "final_test_sha256": "dbbc938a0e72da483686d6ab1883874f6162c20831942828e7ce9ddd019f3c76",
+    "slots": "outer LIMIT/nested OK; expected outer OK/nested LIMIT",
+    "bytes": "outer LIMIT/nested OK with two allocations; in-flight bytes were unreserved",
+    "fix": "Reserve slot and bytes before allocator, retain reservation through failure deallocation and frame reentry, transfer atomically to pending queue",
+    "raw": "D:\\NexaUI\\out\\native-multiselection-core-v1\\reentrant-repro"
+  },
+  "exports": {
+    "current": 295,
+    "removed": [],
+    "added": []
+  },
+  "mac_source_sha256": "95c0da53c4a3c7c6783b9027a3fbd7529ae54869a95beb0c49332ca36824d92f",
+  "mac_zip_sha256": "8b25520e33479cd295f237b59d52f8af69873e6af2b0192e60222f0729e4c2b0",
+  "mac_results_sha256": "cff241c440e629e6eb7449d29def139109797e889dfdd2a8a377fda7c0a3fc4b",
+  "limits": [
+    "Private direct routing tests are static only; shared regression cases do not prove new native adapter calls",
+    "AppKit AT-SPI snapshot getter action event and independent clients still required",
+    "No independent exact-package review or complete CI for six changed files",
+    "No physical manual IME DPI assistive AX acceptance",
+    "Reviewed d9368b7 candidate/CI39847892418 separate; main5ede unchanged"
+  ]
+}

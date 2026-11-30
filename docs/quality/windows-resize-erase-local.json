@@ -1,0 +1,142 @@
+{
+  "date": "2026-10-21T15:17:02.147742+00:00",
+  "head": "4b3bcb433672e3bd6a15375eba48c82906554a20",
+  "probe": {
+    "steps": [
+      {
+        "name": "configure",
+        "command": [
+          "cmake",
+          "-S",
+          "D:\\NexaUI\\out\\resize-erase-v1\\project",
+          "-B",
+          "D:\\NexaUI\\out\\resize-erase-v1\\build",
+          "-G",
+          "Visual Studio 17 2022",
+          "-A",
+          "x64",
+          "-T",
+          "v143,version=14.38.33130",
+          "-DCMAKE_SYSTEM_VERSION=10.0.26100.0"
+        ],
+        "exit": 0,
+        "seconds": 3.51500000001397
+      },
+      {
+        "name": "build",
+        "command": [
+          "cmake",
+          "--build",
+          "D:\\NexaUI\\out\\resize-erase-v1\\build",
+          "--config",
+          "Debug",
+          "--parallel",
+          "2"
+        ],
+        "exit": 0,
+        "seconds": 2.202999999979511
+      },
+      {
+        "name": "probe",
+        "command": [
+          "D:\\NexaUI\\out\\resize-erase-v1\\build\\Debug\\erase.exe"
+        ],
+        "exit": 0,
+        "seconds": 0.15700000000651926
+      }
+    ],
+    "scope": "Hidden window plus owned memory DIB only; never ShowWindow or interactive sizing. No production change; not a reproduction of composed edge flicker.",
+    "observations": [
+      {
+        "phase": 0,
+        "hidden": true,
+        "handled": 1,
+        "blue_pixels": 0,
+        "system_background_pixels": 4096,
+        "class_styles": 3,
+        "system_color_rgb": 16777215
+      },
+      {
+        "phase": 1,
+        "hidden": true,
+        "handled": 0,
+        "blue_pixels": 4096,
+        "system_background_pixels": 0,
+        "class_styles": 3,
+        "system_color_rgb": 16777215
+      },
+      {
+        "phase": 2,
+        "hidden": true,
+        "handled": 1,
+        "blue_pixels": 0,
+        "system_background_pixels": 4096,
+        "class_styles": 3,
+        "system_color_rgb": 16777215
+      }
+    ],
+    "source_sha256": "6d79db2c2fcb69426f9fccbe9199c71d663014402affc481451943daddb55c40",
+    "binary_sha256": "f1f05fa9ea0948151759ca501bbb7d0a42feb13b813c14bcfc01551324bd0cd7",
+    "terminal": true
+  },
+  "pdb": [
+    {
+      "path": "D:\\NEXAUI\\OUT\\RESIZE-ERASE-V1\\BUILD\\DEBUG\\ERASE.PDB",
+      "sha256": "7d4bf101c653abae6b0037822f5b76751222e34008c475ff3c1a6618a4840dd5",
+      "link_log_sha256": "84c31e38b0b458e85b5c3cfdb431edfdf924cf6a97dd0d489c9210f53ab7ad33"
+    }
+  ],
+  "copied_sdk_dll": {
+    "path": "D:\\NexaUI\\out\\resize-erase-v1\\build\\Debug\\nexaui.dll",
+    "sha256": "a0cf24c81cb96239e730b03cdc71dab0bf3fa74c59bcab760f2bd39741f5ef64",
+    "matches_frozen_sdk": true
+  },
+  "source_identity": {
+    "platform/windows/window.c": "25bdd994c456162402003635d68538beb99d7d1ccf62471a7d80637fca00aeba",
+    "renderers/d3d12/renderer.c": "b0d037e0fd85b07d8550622ac9397941b2680ad0ca1d50c0d7ae9441861d2b7a",
+    "examples/nexacloud/native_windows.c": "96bb04d811d50257952c5bebcd67f204f16efdce29e37143fe66e65bacc61d57"
+  },
+  "mechanism_proven": "Explicit WM_ERASEBKGND sent to unchanged hidden NexaUI HWND paints4096ownedDIBpixels with current whiteCOLOR_WINDOW. Temporary per-process class brushNULL preserves all4096blue pixels; restoring original brush reproduceswhiteoverwrite. Originalbrush restored beforewindowdestroy.",
+  "unproven": [
+    "No real shrinking drag or composed desktop edge captured",
+    "No DXGI/DWM presentation involvement in DIB probe",
+    "No proof whiteGDIerase is the sole/actual cause of user-reported lower/right flicker",
+    "No production fix or repaint policy change justified solely by this countercontrol"
+  ],
+  "code_review": [
+    "Window class setsCS_HREDRAW|CS_VREDRAW andCOLOR_WINDOW background brush; no customWM_ERASEBKGND/WM_PAINT branch",
+    "Host renders after nx_window_poll returns; DefWindowProc owns modal sizing loop untilreturn",
+    "D3D12 flip-discard chain usesDXGI_SCALING_STRETCH and explicit GPU-retired ResizeBuffers; no source change made"
+  ],
+  "next_measurement": "After explicit user manual resumption, correlate ownWM_ENTERSIZEMOVE/SIZING/SIZE/ERASEBKGND/PAINT/EXITSIZEMOVE with QPC, client dimensions and renderer frame/Present progress. Separate client erase, nonclient edge and modal-loop starvation before choosing correction.",
+  "official_sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-erasebkgnd",
+      "checked": "2026-10-21",
+      "read": "Default handling uses class brush, return0 leaves erase pending; resize can generate message."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/winmsg/window-class-styles",
+      "checked": "2026-10-21",
+      "read": "CS_HREDRAW/CS_VREDRAW invalidate wholeclient on width/height changes."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-entersizemove",
+      "checked": "2026-10-21",
+      "read": "Native move/size operation completes whenDefWindowProc returns."
+    }
+  ],
+  "mac_preflight": {
+    "date": "2026-10-21T15:17:02.146742+00:00",
+    "host": "172.20.10.7",
+    "tool_session": 79415,
+    "exit": 1,
+    "stderr": "ssh: connect to host 172.20.10.7 port 22: Connection timed out",
+    "scope": "One SSH connectivity attempt; remote diagnostic did not execute, no Mac files created or changed. No repeated same failed connection."
+  },
+  "manual_pause_honored": true,
+  "desktop_window_shown": false,
+  "production_changed": false,
+  "local_dialog_sources_preserved": true,
+  "no_new_commit_push": true
+}

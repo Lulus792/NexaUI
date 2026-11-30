@@ -1,0 +1,4691 @@
+{
+  "date": "2026-10-21T18:33:20.087811+00:00",
+  "base": "98eac72f65b99cb1646bd1556cc01f2faa1386d2",
+  "branch": "codex/sdk-text-raster-validation",
+  "decision": "Private classic-STA CoWait candidate NOT adopted: actual general COM owner callback during wait; renderer has no active/reentrancy lifetime guard; no renderer UAF demonstrated",
+  "source_proof": {
+    "baseline": "out/uia-private-desktop-v1",
+    "client_source_identical": true,
+    "runner_source_identical": true,
+    "original_native_uia_reconstructs": true,
+    "original_frame_reconstructs": true,
+    "phase_names": {
+      "1": "poll",
+      "2": "window_info",
+      "3": "route",
+      "4": "pixel_scale",
+      "5": "scene",
+      "6": "publish_semantics",
+      "7": "cursor",
+      "8": "frame_commands",
+      "9": "client_rect",
+      "10": "renderer",
+      "11": "original_sleep",
+      "12": "client_pipe_log"
+    },
+    "controller_changes": "Only two image allowlist paths and own output-root guard; same provider/PID/birth/8MiB/30s scope",
+    "native_executed": false,
+    "renderer_source_sha256": "b0d037e0fd85b07d8550622ac9397941b2680ad0ca1d50c0d7ae9441861d2b7a",
+    "renderer_reconstructs_original": true,
+    "renderer_production_unchanged_since_b907": true,
+    "renderer_edits": [
+      [
+        "#include <string.h>",
+        "#include <string.h>\n#include \"render_profile.h\""
+      ],
+      [
+        "DWORD wait = WaitForSingleObject(renderer->fence_event, 5000);",
+        "DWORD wait = RP_DWORD(22,WaitForSingleObject(renderer->fence_event, 5000));"
+      ],
+      [
+        "    if (r->device_lost) return NX_ERROR_STATE;\n    RECT client;",
+        "    if (r->device_lost) return NX_ERROR_STATE;\n    rp_frame=(unsigned)(r->submitted_frames+1u);rp_warp=r->using_warp;rp_gpu_frequency=r->timestamp_frequency;\n    RECT client;"
+      ],
+      [
+        "    result = nx_d3d12_upload_vertices(r, frame, commands, count, scale,",
+        "    rp_begin(21);\n    result = nx_d3d12_upload_vertices(r, frame, commands, count, scale,"
+      ],
+      [
+        "    hr = ID3D12GraphicsCommandList_Close(r->list);\n    if (FAILED(hr)) { result = nx_d3d12_failure(r, hr); goto fail_before_submit; }",
+        "    hr = ID3D12GraphicsCommandList_Close(r->list);\n    rp_end((DWORD)hr);\n    if (FAILED(hr)) { result = nx_d3d12_failure(r, hr); goto fail_before_submit; }"
+      ],
+      [
+        "    ID3D12CommandQueue_ExecuteCommandLists(r->queue, 1, lists);",
+        "    RP_VOID(24,ID3D12CommandQueue_ExecuteCommandLists(r->queue, 1, lists));"
+      ],
+      [
+        "    hr = IDXGISwapChain3_Present(r->swapchain, 1, 0);",
+        "    hr = RP_HR(23,IDXGISwapChain3_Present(r->swapchain, 1, 0));"
+      ],
+      [
+        "    result = nx_d3d12_signal_gpu(r, &frame_value);",
+        "    result = RP_INT(25,nx_d3d12_signal_gpu(r, &frame_value));"
+      ]
+    ],
+    "present_arguments_unchanged": [
+      1,
+      0
+    ],
+    "fence_timeout_unchanged": 5000,
+    "renderer_stage_names": {
+      "21": "command_build_resources_inclusive",
+      "22": "fence_wait_api",
+      "23": "present_api",
+      "24": "queue_execute_api",
+      "25": "queue_signal_helper"
+    },
+    "owner_cycles": "Raw cycle deltas only; never converted to elapsed time",
+    "renderer_inputs": [
+      {
+        "path": "D:\\NexaUI\\renderers\\d3d12\\renderer.c",
+        "sha256": "b0d037e0fd85b07d8550622ac9397941b2680ad0ca1d50c0d7ae9441861d2b7a"
+      },
+      {
+        "path": "D:\\NexaUI\\renderers\\d3d12\\renderer.h",
+        "sha256": "5fed20bcd1f8438647067ddc3ea8b25897ac1593d89502d9af79c6ae58e8ef00"
+      },
+      {
+        "path": "D:\\NexaUI\\renderers\\d3d12\\shader_bytecode.h",
+        "sha256": "6b5c4928048c3270cb42e7367ef6d798ac884eae21151c9cd1719420927c8487"
+      }
+    ],
+    "fence_candidate": {
+      "baseline": "out/uia-render-stage-v1",
+      "semantic_change": "Only eligible classic STA fence event wait uses COWAIT_DEFAULT; native wait for MTA/uninitialized; same5000ms/event/completed-value checks",
+      "renderer_reconstructs_instrumented_reference": true,
+      "client_unchanged": true,
+      "native_host_unchanged": true,
+      "present_arguments_unchanged": [
+        1,
+        0
+      ],
+      "wait_flags": 0,
+      "no_com_initialization_by_wait_helper": true,
+      "collector_repair": "Every encoded root prefix replaced including both explicit image allowlist paths",
+      "source_adopted": false
+    }
+  },
+  "reference_collector": {
+    "question": "Separate renderer command construction, fence API and unchanged Present; one new diagnostic case only",
+    "program_hashes": {
+      "deadline_capture.exe": "e62f4bcdb7aacbc55b4959b60050b9f0c2f6256f8f136f6ff2cb5440a70e2aaf",
+      "deadline_client.exe": "bd5605b1417efbe58d0546464eca4e78f5bf4610ca634bb96d8ce3d1cf8bb2e0",
+      "deadline_native.exe": "903568ac3009ac7fe0e3e633889e16657edeabb5f6552f099da3a1f7073d4ce5",
+      "desktop_probe.exe": "46793ce381ea1c5e784021ceaf23e2f58cf102c00428916b4ea21fdb40b3fec4",
+      "isolation_runner.exe": "63188980f90fca9ed9cf712a878ece3c2046ed004aa2aabd490fd96ec7810645",
+      "phase_controller.exe": "aa6cb1eba0474e0dd5f44ece25f8198c61e8a1a4dbabf8eb6ac55d5f64c6c79d",
+      "phase_probe.exe": "9ec63210b1b01737fffd00bcc1750ea71e9695747ebdc524e5d57beb8e214090",
+      "render_probe.exe": "0c0452755013e178cde12a6b004a86462dd69dc5d71409158cd0227c407f7f19"
+    },
+    "decoder_sha256": "34ef95c7922424ffd4e66efeb66d45c1c2c5d4149007c5b31704219e693f5c15",
+    "controllers": [],
+    "guards": [
+      {
+        "label": "wrong-birth",
+        "exit": 2,
+        "no_file": true
+      }
+    ],
+    "phase_probe": {
+      "exit": 0,
+      "path": "D:\\NexaUI\\out\\uia-render-stage-v1\\host-phases-12008.csv",
+      "single_evaluation_and_result_preserved": true
+    },
+    "render_probe": {
+      "exit": 0,
+      "path": "D:\\NexaUI\\out\\uia-render-stage-v1\\renderer-phases-35600.csv",
+      "typed_results_void_and_nesting_preserved": true
+    },
+    "launch": {
+      "stage": "launch",
+      "runner_pid": 30596,
+      "child_pid": 27332,
+      "launched": true,
+      "assigned": true,
+      "private_desktop": "NexaUIPrivate-30596-5553064608440",
+      "desktop_switch_limit": true,
+      "mode": "native"
+    },
+    "runner_identity": {
+      "pid": 30596,
+      "birth": 134370790577071530,
+      "image": "D:\\NexaUI\\out\\uia-render-stage-v1\\build\\Debug\\isolation_runner.exe"
+    },
+    "host": {
+      "pid": 27332,
+      "birth": 134370790577884471,
+      "image": "D:\\NexaUI\\out\\uia-render-stage-v1\\build\\Debug\\deadline_native.exe"
+    },
+    "seconds": 0.17199999990407377
+  },
+  "reference_limit": "Initial allowlist retained old paths; guard2, no trace/session. Collector exited without draining. Existing native was NOT restarted; full workflow-success text and CSVs retained but native/runner exit codes and complete cleanup receipt were not captured. Repaired controller binary/PDB replaced initial files; initial source/hash retained.",
+  "renderer_analysis": {
+    "reference": {
+      "metadata": {
+        "pid": 27332,
+        "tid": 6484,
+        "frequency": 10000000,
+        "count": 13890,
+        "dropped": 0,
+        "depth": 0,
+        "overflow": 0,
+        "warp": 0,
+        "gpu_frequency": 1000000000
+      },
+      "frames": 2778,
+      "stats": {
+        "command_build_resources_inclusive": {
+          "count": 2778,
+          "wall_ms": 16061.6003,
+          "median_ms": 5.132,
+          "max_ms": 261.6355,
+          "results": {
+            "0": 2778
+          },
+          "raw_thread_cycles": 56911296960,
+          "depth_counts": {
+            "0": 2778
+          }
+        },
+        "fence_wait_api": {
+          "count": 2778,
+          "wall_ms": 19056.2828,
+          "median_ms": 5.83975,
+          "max_ms": 21.5827,
+          "results": {
+            "0": 2778
+          },
+          "raw_thread_cycles": 143306640,
+          "depth_counts": {
+            "0": 2778
+          }
+        },
+        "present_api": {
+          "count": 2778,
+          "wall_ms": 1189.0237,
+          "median_ms": 0.323,
+          "max_ms": 2.5675,
+          "results": {
+            "142213121": 2778
+          },
+          "raw_thread_cycles": 4276055520,
+          "depth_counts": {
+            "0": 2778
+          }
+        },
+        "queue_execute_api": {
+          "count": 2778,
+          "wall_ms": 349.1153,
+          "median_ms": 0.122,
+          "max_ms": 1.8021,
+          "results": {
+            "0": 2778
+          },
+          "raw_thread_cycles": 1257815520,
+          "depth_counts": {
+            "0": 2778
+          }
+        },
+        "queue_signal_helper": {
+          "count": 2778,
+          "wall_ms": 22.5771,
+          "median_ms": 0.0077,
+          "max_ms": 0.0995,
+          "results": {
+            "0": 2778
+          },
+          "raw_thread_cycles": 88920000,
+          "depth_counts": {
+            "0": 2778
+          }
+        }
+      },
+      "csv_sha256": "fefaa4096a443204e3d76ac0d255522f936b7155179c09e8f87ec7bfe8173816"
+    },
+    "candidate": {
+      "metadata": {
+        "pid": 33540,
+        "tid": 16912,
+        "frequency": 10000000,
+        "count": 6239,
+        "dropped": 0,
+        "depth": 0,
+        "overflow": 0,
+        "warp": 0,
+        "gpu_frequency": 1000000000
+      },
+      "frames": 1248,
+      "stats": {
+        "command_build_resources_inclusive": {
+          "count": 1248,
+          "wall_ms": 9064.7005,
+          "median_ms": 6.12155,
+          "max_ms": 135.3356,
+          "results": {
+            "0": 1248
+          },
+          "raw_thread_cycles": 31316097600,
+          "depth_counts": {
+            "0": 1248
+          }
+        },
+        "fence_wait_api": {
+          "count": 1247,
+          "wall_ms": 9635.8203,
+          "median_ms": 5.8934,
+          "max_ms": 107.1857,
+          "results": {
+            "0": 1247
+          },
+          "raw_thread_cycles": 5562479520,
+          "depth_counts": {
+            "0": 1247
+          }
+        },
+        "present_api": {
+          "count": 1248,
+          "wall_ms": 716.383,
+          "median_ms": 0.46004999999999996,
+          "max_ms": 12.2942,
+          "results": {
+            "142213121": 1248
+          },
+          "raw_thread_cycles": 2425366800,
+          "depth_counts": {
+            "0": 1248
+          }
+        },
+        "queue_execute_api": {
+          "count": 1248,
+          "wall_ms": 201.0339,
+          "median_ms": 0.1448,
+          "max_ms": 2.3299,
+          "results": {
+            "0": 1248
+          },
+          "raw_thread_cycles": 706033440,
+          "depth_counts": {
+            "0": 1248
+          }
+        },
+        "queue_signal_helper": {
+          "count": 1248,
+          "wall_ms": 13.5178,
+          "median_ms": 0.0092,
+          "max_ms": 0.2754,
+          "results": {
+            "0": 1248
+          },
+          "raw_thread_cycles": 49760280,
+          "depth_counts": {
+            "0": 1248
+          }
+        }
+      },
+      "csv_sha256": "6ebd89ba21cb6a5e32feb699238c98d272dec1d2b1e268ca3cae8d7e3f7e83bc"
+    },
+    "cross_context_stop_stage_counts": {
+      "22": 476
+    },
+    "cross_context_stop_attribution": [
+      {
+        "instance": 5,
+        "stop_qpc": 5562517387331,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 9,
+        "stop_qpc": 5562517401125,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 11,
+        "stop_qpc": 5562517408427,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 12,
+        "stop_qpc": 5562517428115,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 13,
+        "stop_qpc": 5562517431870,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 14,
+        "stop_qpc": 5562517441920,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 17,
+        "stop_qpc": 5562518151918,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 21,
+        "stop_qpc": 5562518165718,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 23,
+        "stop_qpc": 5562518176320,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 24,
+        "stop_qpc": 5562518194514,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 25,
+        "stop_qpc": 5562518198559,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 26,
+        "stop_qpc": 5562518208585,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 56,
+        "stop_qpc": 5562518281219,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 57,
+        "stop_qpc": 5562518285201,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 60,
+        "stop_qpc": 5562518344880,
+        "renderer_stages": []
+      },
+      {
+        "instance": 62,
+        "stop_qpc": 5562518465598,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 66,
+        "stop_qpc": 5562518489603,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 68,
+        "stop_qpc": 5562518501610,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 72,
+        "stop_qpc": 5562518525886,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 73,
+        "stop_qpc": 5562518532359,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 75,
+        "stop_qpc": 5562518542181,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 79,
+        "stop_qpc": 5562518562471,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 80,
+        "stop_qpc": 5562518566428,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 82,
+        "stop_qpc": 5562518575796,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 87,
+        "stop_qpc": 5562518591130,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 89,
+        "stop_qpc": 5562518596934,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 90,
+        "stop_qpc": 5562518616932,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 91,
+        "stop_qpc": 5562518620289,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 92,
+        "stop_qpc": 5562518657148,
+        "renderer_stages": []
+      },
+      {
+        "instance": 94,
+        "stop_qpc": 5562518807382,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 95,
+        "stop_qpc": 5562518812174,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 98,
+        "stop_qpc": 5562539131395,
+        "renderer_stages": []
+      },
+      {
+        "instance": 100,
+        "stop_qpc": 5562539266011,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 101,
+        "stop_qpc": 5562539275597,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 102,
+        "stop_qpc": 5562539278895,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 103,
+        "stop_qpc": 5562539282924,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 105,
+        "stop_qpc": 5562539292251,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 114,
+        "stop_qpc": 5562541269713,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 118,
+        "stop_qpc": 5562541413503,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 120,
+        "stop_qpc": 5562541419763,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 121,
+        "stop_qpc": 5562541437756,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 122,
+        "stop_qpc": 5562541494240,
+        "renderer_stages": []
+      },
+      {
+        "instance": 123,
+        "stop_qpc": 5562541558394,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 145,
+        "stop_qpc": 5562541665026,
+        "renderer_stages": []
+      },
+      {
+        "instance": 146,
+        "stop_qpc": 5562541730995,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 149,
+        "stop_qpc": 5562541747250,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 152,
+        "stop_qpc": 5562541812599,
+        "renderer_stages": []
+      },
+      {
+        "instance": 154,
+        "stop_qpc": 5562541880666,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 155,
+        "stop_qpc": 5562541887639,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 158,
+        "stop_qpc": 5562542893198,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 162,
+        "stop_qpc": 5562542902667,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 164,
+        "stop_qpc": 5562542987230,
+        "renderer_stages": []
+      },
+      {
+        "instance": 165,
+        "stop_qpc": 5562543060463,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 166,
+        "stop_qpc": 5562543064742,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 167,
+        "stop_qpc": 5562543072128,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 273,
+        "stop_qpc": 5562543317990,
+        "renderer_stages": []
+      },
+      {
+        "instance": 274,
+        "stop_qpc": 5562543384254,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 277,
+        "stop_qpc": 5562543399055,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 280,
+        "stop_qpc": 5562543481387,
+        "renderer_stages": []
+      },
+      {
+        "instance": 282,
+        "stop_qpc": 5562543549801,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 283,
+        "stop_qpc": 5562543556649,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 286,
+        "stop_qpc": 5562544400589,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 290,
+        "stop_qpc": 5562544411535,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 292,
+        "stop_qpc": 5562544483556,
+        "renderer_stages": []
+      },
+      {
+        "instance": 293,
+        "stop_qpc": 5562544546665,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 294,
+        "stop_qpc": 5562544550834,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 295,
+        "stop_qpc": 5562544558979,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 616,
+        "stop_qpc": 5562545384103,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 618,
+        "stop_qpc": 5562545390005,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 619,
+        "stop_qpc": 5562545411145,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 620,
+        "stop_qpc": 5562545474772,
+        "renderer_stages": []
+      },
+      {
+        "instance": 621,
+        "stop_qpc": 5562545536252,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 623,
+        "stop_qpc": 5562545547825,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 624,
+        "stop_qpc": 5562545552136,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 626,
+        "stop_qpc": 5562545561345,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 629,
+        "stop_qpc": 5562546413530,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 633,
+        "stop_qpc": 5562546424116,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 635,
+        "stop_qpc": 5562546430002,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 636,
+        "stop_qpc": 5562546474511,
+        "renderer_stages": []
+      },
+      {
+        "instance": 637,
+        "stop_qpc": 5562546533031,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 638,
+        "stop_qpc": 5562546538837,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 739,
+        "stop_qpc": 5562546785649,
+        "renderer_stages": []
+      },
+      {
+        "instance": 740,
+        "stop_qpc": 5562546848085,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 743,
+        "stop_qpc": 5562546863902,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 745,
+        "stop_qpc": 5562546873562,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 749,
+        "stop_qpc": 5562546997914,
+        "renderer_stages": []
+      },
+      {
+        "instance": 751,
+        "stop_qpc": 5562547062758,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 756,
+        "stop_qpc": 5562547077857,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 758,
+        "stop_qpc": 5562547083342,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 759,
+        "stop_qpc": 5562547212410,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 760,
+        "stop_qpc": 5562547217820,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 762,
+        "stop_qpc": 5562547229643,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 763,
+        "stop_qpc": 5562547233704,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 766,
+        "stop_qpc": 5562567236148,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 768,
+        "stop_qpc": 5562567246155,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 769,
+        "stop_qpc": 5562567254235,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 770,
+        "stop_qpc": 5562567257742,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 771,
+        "stop_qpc": 5562567261738,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 773,
+        "stop_qpc": 5562567271095,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 777,
+        "stop_qpc": 5562568797405,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 781,
+        "stop_qpc": 5562568807732,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 783,
+        "stop_qpc": 5562568813418,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 784,
+        "stop_qpc": 5562568830697,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 785,
+        "stop_qpc": 5562568835080,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 786,
+        "stop_qpc": 5562568843842,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 892,
+        "stop_qpc": 5562569154724,
+        "renderer_stages": []
+      },
+      {
+        "instance": 893,
+        "stop_qpc": 5562569283226,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 896,
+        "stop_qpc": 5562569299161,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 899,
+        "stop_qpc": 5562569326423,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 901,
+        "stop_qpc": 5562569342804,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 902,
+        "stop_qpc": 5562569349907,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 903,
+        "stop_qpc": 5562569356474,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 906,
+        "stop_qpc": 5562570204108,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 910,
+        "stop_qpc": 5562570217151,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 912,
+        "stop_qpc": 5562570225085,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 913,
+        "stop_qpc": 5562570242778,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 914,
+        "stop_qpc": 5562570247916,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 915,
+        "stop_qpc": 5562570259028,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1255,
+        "stop_qpc": 5562571153717,
+        "renderer_stages": []
+      },
+      {
+        "instance": 1256,
+        "stop_qpc": 5562571289629,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1258,
+        "stop_qpc": 5562571303013,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1259,
+        "stop_qpc": 5562571307841,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1262,
+        "stop_qpc": 5562572020652,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1266,
+        "stop_qpc": 5562572277528,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1268,
+        "stop_qpc": 5562572284119,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1269,
+        "stop_qpc": 5562572303141,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1270,
+        "stop_qpc": 5562572306804,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1271,
+        "stop_qpc": 5562572316019,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1732,
+        "stop_qpc": 5562573478427,
+        "renderer_stages": []
+      },
+      {
+        "instance": 1733,
+        "stop_qpc": 5562573602086,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1736,
+        "stop_qpc": 5562573618424,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1738,
+        "stop_qpc": 5562573632947,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1742,
+        "stop_qpc": 5562573654563,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1744,
+        "stop_qpc": 5562573667295,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1749,
+        "stop_qpc": 5562573909223,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1751,
+        "stop_qpc": 5562573915918,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1752,
+        "stop_qpc": 5562573937862,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1753,
+        "stop_qpc": 5562573941603,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1754,
+        "stop_qpc": 5562573948512,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1756,
+        "stop_qpc": 5562573960087,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1757,
+        "stop_qpc": 5562573963958,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1760,
+        "stop_qpc": 5562594013722,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1762,
+        "stop_qpc": 5562594023271,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1763,
+        "stop_qpc": 5562594031044,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1764,
+        "stop_qpc": 5562594034263,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1765,
+        "stop_qpc": 5562594038172,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1767,
+        "stop_qpc": 5562594046971,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1771,
+        "stop_qpc": 5562594735543,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1775,
+        "stop_qpc": 5562594748323,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1777,
+        "stop_qpc": 5562594754100,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1778,
+        "stop_qpc": 5562594775899,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1779,
+        "stop_qpc": 5562594779640,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 1780,
+        "stop_qpc": 5562594814921,
+        "renderer_stages": []
+      },
+      {
+        "instance": 2101,
+        "stop_qpc": 5562595616016,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2103,
+        "stop_qpc": 5562595621489,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2104,
+        "stop_qpc": 5562595641728,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2105,
+        "stop_qpc": 5562595645442,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2106,
+        "stop_qpc": 5562595650074,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2108,
+        "stop_qpc": 5562595661114,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2109,
+        "stop_qpc": 5562595668390,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2112,
+        "stop_qpc": 5562596236362,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2116,
+        "stop_qpc": 5562596246581,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2118,
+        "stop_qpc": 5562596252282,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2119,
+        "stop_qpc": 5562596268531,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2120,
+        "stop_qpc": 5562596272056,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2121,
+        "stop_qpc": 5562596280723,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2236,
+        "stop_qpc": 5562596662076,
+        "renderer_stages": []
+      },
+      {
+        "instance": 2237,
+        "stop_qpc": 5562596722212,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2239,
+        "stop_qpc": 5562596733234,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2240,
+        "stop_qpc": 5562596737649,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2243,
+        "stop_qpc": 5562597196577,
+        "renderer_stages": []
+      },
+      {
+        "instance": 2247,
+        "stop_qpc": 5562597265860,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2249,
+        "stop_qpc": 5562597271991,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2250,
+        "stop_qpc": 5562597290370,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2251,
+        "stop_qpc": 5562597293805,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2252,
+        "stop_qpc": 5562597302977,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2388,
+        "stop_qpc": 5562597653606,
+        "renderer_stages": []
+      },
+      {
+        "instance": 2389,
+        "stop_qpc": 5562597719896,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2392,
+        "stop_qpc": 5562597735327,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2394,
+        "stop_qpc": 5562597746138,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2398,
+        "stop_qpc": 5562597768183,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2400,
+        "stop_qpc": 5562597778170,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2404,
+        "stop_qpc": 5562597804301,
+        "renderer_stages": []
+      },
+      {
+        "instance": 2405,
+        "stop_qpc": 5562597872074,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2407,
+        "stop_qpc": 5562597884038,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2411,
+        "stop_qpc": 5562597904563,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2412,
+        "stop_qpc": 5562597908856,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2414,
+        "stop_qpc": 5562597918353,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2418,
+        "stop_qpc": 5562597938542,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2419,
+        "stop_qpc": 5562597942786,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2421,
+        "stop_qpc": 5562597993217,
+        "renderer_stages": []
+      },
+      {
+        "instance": 2426,
+        "stop_qpc": 5562598064240,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2428,
+        "stop_qpc": 5562598070069,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2429,
+        "stop_qpc": 5562598090430,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2430,
+        "stop_qpc": 5562598093825,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2431,
+        "stop_qpc": 5562598098466,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2433,
+        "stop_qpc": 5562598108803,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2434,
+        "stop_qpc": 5562598112716,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2437,
+        "stop_qpc": 5562618227791,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2439,
+        "stop_qpc": 5562618237939,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2440,
+        "stop_qpc": 5562618246529,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2441,
+        "stop_qpc": 5562618251041,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2442,
+        "stop_qpc": 5562618255445,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2444,
+        "stop_qpc": 5562618264052,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2450,
+        "stop_qpc": 5562619073464,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2454,
+        "stop_qpc": 5562619083884,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2456,
+        "stop_qpc": 5562619089610,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2457,
+        "stop_qpc": 5562619160043,
+        "renderer_stages": []
+      },
+      {
+        "instance": 2458,
+        "stop_qpc": 5562619253254,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2459,
+        "stop_qpc": 5562619259109,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2565,
+        "stop_qpc": 5562619509638,
+        "renderer_stages": []
+      },
+      {
+        "instance": 2566,
+        "stop_qpc": 5562619587659,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2569,
+        "stop_qpc": 5562619602814,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2572,
+        "stop_qpc": 5562619626034,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2574,
+        "stop_qpc": 5562619637750,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2575,
+        "stop_qpc": 5562619667166,
+        "renderer_stages": []
+      },
+      {
+        "instance": 2576,
+        "stop_qpc": 5562619729672,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2579,
+        "stop_qpc": 5562620279228,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2583,
+        "stop_qpc": 5562620292517,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2585,
+        "stop_qpc": 5562620345378,
+        "renderer_stages": []
+      },
+      {
+        "instance": 2586,
+        "stop_qpc": 5562620426928,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2587,
+        "stop_qpc": 5562620432544,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2588,
+        "stop_qpc": 5562620443456,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2909,
+        "stop_qpc": 5562621378333,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2911,
+        "stop_qpc": 5562621384776,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2912,
+        "stop_qpc": 5562621405624,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2913,
+        "stop_qpc": 5562621409718,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2914,
+        "stop_qpc": 5562621416167,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2916,
+        "stop_qpc": 5562621426488,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2917,
+        "stop_qpc": 5562621458049,
+        "renderer_stages": []
+      },
+      {
+        "instance": 2920,
+        "stop_qpc": 5562622068435,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2924,
+        "stop_qpc": 5562622080268,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2926,
+        "stop_qpc": 5562622086107,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2927,
+        "stop_qpc": 5562622157687,
+        "renderer_stages": []
+      },
+      {
+        "instance": 2928,
+        "stop_qpc": 5562622221406,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 2929,
+        "stop_qpc": 5562622226407,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3030,
+        "stop_qpc": 5562622495792,
+        "renderer_stages": []
+      },
+      {
+        "instance": 3031,
+        "stop_qpc": 5562622575859,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3034,
+        "stop_qpc": 5562622590453,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3036,
+        "stop_qpc": 5562622601775,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3040,
+        "stop_qpc": 5562622623580,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3042,
+        "stop_qpc": 5562622660495,
+        "renderer_stages": []
+      },
+      {
+        "instance": 3047,
+        "stop_qpc": 5562622738271,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3049,
+        "stop_qpc": 5562622744200,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3050,
+        "stop_qpc": 5562622764415,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3051,
+        "stop_qpc": 5562622768079,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3052,
+        "stop_qpc": 5562622773284,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3054,
+        "stop_qpc": 5562622784350,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3055,
+        "stop_qpc": 5562622817896,
+        "renderer_stages": []
+      },
+      {
+        "instance": 3058,
+        "stop_qpc": 5562642893992,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3060,
+        "stop_qpc": 5562642903304,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3061,
+        "stop_qpc": 5562642910720,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3062,
+        "stop_qpc": 5562642914091,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3063,
+        "stop_qpc": 5562642918059,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3065,
+        "stop_qpc": 5562642926454,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3069,
+        "stop_qpc": 5562643599094,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3073,
+        "stop_qpc": 5562643609851,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3075,
+        "stop_qpc": 5562643615065,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3076,
+        "stop_qpc": 5562643631732,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3077,
+        "stop_qpc": 5562643635308,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3078,
+        "stop_qpc": 5562643654973,
+        "renderer_stages": []
+      },
+      {
+        "instance": 3184,
+        "stop_qpc": 5562643955233,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3185,
+        "stop_qpc": 5562643959582,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3188,
+        "stop_qpc": 5562643974458,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3191,
+        "stop_qpc": 5562644002467,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3193,
+        "stop_qpc": 5562644019205,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3194,
+        "stop_qpc": 5562644024050,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3195,
+        "stop_qpc": 5562644031222,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3198,
+        "stop_qpc": 5562644792250,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3202,
+        "stop_qpc": 5562644802590,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3204,
+        "stop_qpc": 5562644828168,
+        "renderer_stages": []
+      },
+      {
+        "instance": 3205,
+        "stop_qpc": 5562644918839,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3206,
+        "stop_qpc": 5562644923093,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3207,
+        "stop_qpc": 5562644930473,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3547,
+        "stop_qpc": 5562645818887,
+        "renderer_stages": []
+      },
+      {
+        "instance": 3548,
+        "stop_qpc": 5562645903833,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3550,
+        "stop_qpc": 5562645916028,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3551,
+        "stop_qpc": 5562645920228,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3554,
+        "stop_qpc": 5562646472226,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3558,
+        "stop_qpc": 5562646743536,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3560,
+        "stop_qpc": 5562646749781,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3561,
+        "stop_qpc": 5562646766981,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3562,
+        "stop_qpc": 5562646770985,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 3563,
+        "stop_qpc": 5562646779309,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4024,
+        "stop_qpc": 5562647843745,
+        "renderer_stages": []
+      },
+      {
+        "instance": 4025,
+        "stop_qpc": 5562647937684,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4028,
+        "stop_qpc": 5562647953759,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4030,
+        "stop_qpc": 5562647965585,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4034,
+        "stop_qpc": 5562647985977,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4036,
+        "stop_qpc": 5562647995829,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4041,
+        "stop_qpc": 5562648014406,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4043,
+        "stop_qpc": 5562648020460,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4044,
+        "stop_qpc": 5562648238389,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4045,
+        "stop_qpc": 5562648244115,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4047,
+        "stop_qpc": 5562648257279,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4048,
+        "stop_qpc": 5562648261188,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4051,
+        "stop_qpc": 5562668262934,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4053,
+        "stop_qpc": 5562668274642,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4054,
+        "stop_qpc": 5562668285841,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4055,
+        "stop_qpc": 5562668291162,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4056,
+        "stop_qpc": 5562668297090,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4058,
+        "stop_qpc": 5562668308934,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4062,
+        "stop_qpc": 5562669638592,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4066,
+        "stop_qpc": 5562669657670,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4068,
+        "stop_qpc": 5562669667657,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4069,
+        "stop_qpc": 5562669695753,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4070,
+        "stop_qpc": 5562669701500,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4071,
+        "stop_qpc": 5562669816942,
+        "renderer_stages": []
+      },
+      {
+        "instance": 4392,
+        "stop_qpc": 5562671502973,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4394,
+        "stop_qpc": 5562671511605,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4395,
+        "stop_qpc": 5562671545118,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4396,
+        "stop_qpc": 5562671550469,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4397,
+        "stop_qpc": 5562671557871,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4398,
+        "stop_qpc": 5562671563094,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4400,
+        "stop_qpc": 5562671643048,
+        "renderer_stages": []
+      },
+      {
+        "instance": 4401,
+        "stop_qpc": 5562671767936,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4404,
+        "stop_qpc": 5562672733154,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4408,
+        "stop_qpc": 5562672835837,
+        "renderer_stages": []
+      },
+      {
+        "instance": 4410,
+        "stop_qpc": 5562672958933,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4411,
+        "stop_qpc": 5562672993296,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4412,
+        "stop_qpc": 5562673000788,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4413,
+        "stop_qpc": 5562673021428,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4549,
+        "stop_qpc": 5562673839879,
+        "renderer_stages": []
+      },
+      {
+        "instance": 4550,
+        "stop_qpc": 5562674016521,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4552,
+        "stop_qpc": 5562674038373,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4553,
+        "stop_qpc": 5562674044759,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4555,
+        "stop_qpc": 5562674058299,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4558,
+        "stop_qpc": 5562675498338,
+        "renderer_stages": []
+      },
+      {
+        "instance": 4562,
+        "stop_qpc": 5562675608105,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4564,
+        "stop_qpc": 5562675617210,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4565,
+        "stop_qpc": 5562675648849,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4566,
+        "stop_qpc": 5562675655103,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4567,
+        "stop_qpc": 5562675673847,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4703,
+        "stop_qpc": 5562676312805,
+        "renderer_stages": []
+      },
+      {
+        "instance": 4704,
+        "stop_qpc": 5562676436474,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4707,
+        "stop_qpc": 5562677692398,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4711,
+        "stop_qpc": 5562677714213,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4713,
+        "stop_qpc": 5562677722847,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4714,
+        "stop_qpc": 5562677748905,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4715,
+        "stop_qpc": 5562677755686,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4716,
+        "stop_qpc": 5562677829184,
+        "renderer_stages": []
+      },
+      {
+        "instance": 4852,
+        "stop_qpc": 5562678671414,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4853,
+        "stop_qpc": 5562678679402,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4856,
+        "stop_qpc": 5562678703169,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4858,
+        "stop_qpc": 5562678720393,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4862,
+        "stop_qpc": 5562678822671,
+        "renderer_stages": []
+      },
+      {
+        "instance": 4864,
+        "stop_qpc": 5562678945205,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4868,
+        "stop_qpc": 5562678985989,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4869,
+        "stop_qpc": 5562678997081,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4871,
+        "stop_qpc": 5562679013189,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4875,
+        "stop_qpc": 5562679151567,
+        "renderer_stages": []
+      },
+      {
+        "instance": 4876,
+        "stop_qpc": 5562679287150,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4878,
+        "stop_qpc": 5562679305796,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4882,
+        "stop_qpc": 5562679348190,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4883,
+        "stop_qpc": 5562679355362,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4885,
+        "stop_qpc": 5562679379815,
+        "renderer_stages": []
+      },
+      {
+        "instance": 4890,
+        "stop_qpc": 5562679533694,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4892,
+        "stop_qpc": 5562679543515,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4893,
+        "stop_qpc": 5562679573669,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4894,
+        "stop_qpc": 5562679578622,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4895,
+        "stop_qpc": 5562679585392,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4896,
+        "stop_qpc": 5562679591370,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4898,
+        "stop_qpc": 5562679603828,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4899,
+        "stop_qpc": 5562679609667,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4902,
+        "stop_qpc": 5562699918633,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4904,
+        "stop_qpc": 5562699932895,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4905,
+        "stop_qpc": 5562699944485,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4906,
+        "stop_qpc": 5562699949296,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4907,
+        "stop_qpc": 5562699989086,
+        "renderer_stages": []
+      },
+      {
+        "instance": 4909,
+        "stop_qpc": 5562700087290,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4914,
+        "stop_qpc": 5562701114677,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4918,
+        "stop_qpc": 5562701263812,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4920,
+        "stop_qpc": 5562701271624,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4921,
+        "stop_qpc": 5562701294190,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4922,
+        "stop_qpc": 5562701298773,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 4923,
+        "stop_qpc": 5562701329030,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5029,
+        "stop_qpc": 5562701711925,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5030,
+        "stop_qpc": 5562701717279,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5033,
+        "stop_qpc": 5562701733682,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5035,
+        "stop_qpc": 5562701798403,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5036,
+        "stop_qpc": 5562701887194,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5039,
+        "stop_qpc": 5562702968654,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5043,
+        "stop_qpc": 5562703103466,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5045,
+        "stop_qpc": 5562703111979,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5046,
+        "stop_qpc": 5562703153569,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5047,
+        "stop_qpc": 5562703245063,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5048,
+        "stop_qpc": 5562703252647,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5073,
+        "stop_qpc": 5562703496452,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5074,
+        "stop_qpc": 5562703571023,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5077,
+        "stop_qpc": 5562703587606,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5079,
+        "stop_qpc": 5562703600940,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5083,
+        "stop_qpc": 5562703651522,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5085,
+        "stop_qpc": 5562703724578,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5089,
+        "stop_qpc": 5562703746832,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5090,
+        "stop_qpc": 5562703752610,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5092,
+        "stop_qpc": 5562703802689,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5096,
+        "stop_qpc": 5562703905097,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5097,
+        "stop_qpc": 5562703911660,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5099,
+        "stop_qpc": 5562703923587,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5104,
+        "stop_qpc": 5562703985603,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5106,
+        "stop_qpc": 5562704061321,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5107,
+        "stop_qpc": 5562704087825,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5108,
+        "stop_qpc": 5562704091907,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5109,
+        "stop_qpc": 5562704097428,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5110,
+        "stop_qpc": 5562704146153,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5112,
+        "stop_qpc": 5562704217468,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5113,
+        "stop_qpc": 5562704223697,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5116,
+        "stop_qpc": 5562724354800,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5118,
+        "stop_qpc": 5562724488113,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5119,
+        "stop_qpc": 5562724500703,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5120,
+        "stop_qpc": 5562724505834,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5121,
+        "stop_qpc": 5562724512616,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5123,
+        "stop_qpc": 5562724527207,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5130,
+        "stop_qpc": 5562725606509,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5134,
+        "stop_qpc": 5562725621589,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5136,
+        "stop_qpc": 5562725629600,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5137,
+        "stop_qpc": 5562725655528,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5138,
+        "stop_qpc": 5562725665347,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5139,
+        "stop_qpc": 5562725678279,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5161,
+        "stop_qpc": 5562725772178,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5162,
+        "stop_qpc": 5562725821820,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5165,
+        "stop_qpc": 5562726075647,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5168,
+        "stop_qpc": 5562726208481,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5170,
+        "stop_qpc": 5562726245351,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5171,
+        "stop_qpc": 5562726252295,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5172,
+        "stop_qpc": 5562726259787,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5173,
+        "stop_qpc": 5562726266217,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5175,
+        "stop_qpc": 5562726284496,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5177,
+        "stop_qpc": 5562726298844,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5178,
+        "stop_qpc": 5562726306729,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5181,
+        "stop_qpc": 5562727359301,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5185,
+        "stop_qpc": 5562727379101,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5187,
+        "stop_qpc": 5562727386764,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5188,
+        "stop_qpc": 5562727418344,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5189,
+        "stop_qpc": 5562727424429,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5190,
+        "stop_qpc": 5562727439495,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5220,
+        "stop_qpc": 5562727650041,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5221,
+        "stop_qpc": 5562727919962,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5224,
+        "stop_qpc": 5562727944939,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5226,
+        "stop_qpc": 5562727961536,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5230,
+        "stop_qpc": 5562727998191,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5232,
+        "stop_qpc": 5562728014272,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5236,
+        "stop_qpc": 5562728049554,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5237,
+        "stop_qpc": 5562728056257,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5239,
+        "stop_qpc": 5562728072705,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5243,
+        "stop_qpc": 5562728104419,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5244,
+        "stop_qpc": 5562728110812,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5246,
+        "stop_qpc": 5562728125305,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5251,
+        "stop_qpc": 5562728445628,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5253,
+        "stop_qpc": 5562728455888,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5254,
+        "stop_qpc": 5562728486942,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5255,
+        "stop_qpc": 5562728504586,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5256,
+        "stop_qpc": 5562728512512,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5258,
+        "stop_qpc": 5562728541661,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5259,
+        "stop_qpc": 5562728552239,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5262,
+        "stop_qpc": 5562748690228,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5264,
+        "stop_qpc": 5562748704534,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5265,
+        "stop_qpc": 5562748716021,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5266,
+        "stop_qpc": 5562748723471,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5267,
+        "stop_qpc": 5562748729510,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5269,
+        "stop_qpc": 5562748744734,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5276,
+        "stop_qpc": 5562750194145,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5280,
+        "stop_qpc": 5562750248906,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5282,
+        "stop_qpc": 5562750356987,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5283,
+        "stop_qpc": 5562750381531,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5284,
+        "stop_qpc": 5562750387514,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5285,
+        "stop_qpc": 5562750556489,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5307,
+        "stop_qpc": 5562750752230,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5308,
+        "stop_qpc": 5562750758610,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5311,
+        "stop_qpc": 5562750784180,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5314,
+        "stop_qpc": 5562750831546,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5316,
+        "stop_qpc": 5562750940118,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5317,
+        "stop_qpc": 5562750950201,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5320,
+        "stop_qpc": 5562752100323,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5324,
+        "stop_qpc": 5562752115028,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5326,
+        "stop_qpc": 5562752120971,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5327,
+        "stop_qpc": 5562752175391,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5328,
+        "stop_qpc": 5562752275998,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5329,
+        "stop_qpc": 5562752284739,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5465,
+        "stop_qpc": 5562752814323,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5466,
+        "stop_qpc": 5562752912294,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5469,
+        "stop_qpc": 5562752932062,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5471,
+        "stop_qpc": 5562752974314,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5475,
+        "stop_qpc": 5562753063139,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5477,
+        "stop_qpc": 5562753075110,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5481,
+        "stop_qpc": 5562753099670,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5482,
+        "stop_qpc": 5562753156435,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5484,
+        "stop_qpc": 5562753251217,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5488,
+        "stop_qpc": 5562753277191,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5489,
+        "stop_qpc": 5562753282355,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5491,
+        "stop_qpc": 5562753329024,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5495,
+        "stop_qpc": 5562753425314,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5496,
+        "stop_qpc": 5562753432045,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5498,
+        "stop_qpc": 5562753444938,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5503,
+        "stop_qpc": 5562753496704,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5505,
+        "stop_qpc": 5562753597723,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5506,
+        "stop_qpc": 5562753623743,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5507,
+        "stop_qpc": 5562753630236,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5508,
+        "stop_qpc": 5562753662318,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5510,
+        "stop_qpc": 5562753765308,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5511,
+        "stop_qpc": 5562753772015,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5514,
+        "stop_qpc": 5562773892762,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5516,
+        "stop_qpc": 5562773903074,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5517,
+        "stop_qpc": 5562773911940,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5518,
+        "stop_qpc": 5562773915817,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5519,
+        "stop_qpc": 5562773920429,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5521,
+        "stop_qpc": 5562773929934,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5526,
+        "stop_qpc": 5562774769726,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5530,
+        "stop_qpc": 5562774781976,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5532,
+        "stop_qpc": 5562774788630,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5533,
+        "stop_qpc": 5562774827369,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5534,
+        "stop_qpc": 5562774922152,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5535,
+        "stop_qpc": 5562774929033,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5641,
+        "stop_qpc": 5562775316756,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5642,
+        "stop_qpc": 5562775402985,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5645,
+        "stop_qpc": 5562775422337,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5648,
+        "stop_qpc": 5562775446736,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5650,
+        "stop_qpc": 5562775458931,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5651,
+        "stop_qpc": 5562775482824,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5652,
+        "stop_qpc": 5562775588460,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5655,
+        "stop_qpc": 5562776278337,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5659,
+        "stop_qpc": 5562776289471,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5661,
+        "stop_qpc": 5562776295565,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5662,
+        "stop_qpc": 5562776330070,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5663,
+        "stop_qpc": 5562776406617,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5664,
+        "stop_qpc": 5562776412053,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5985,
+        "stop_qpc": 5562777424738,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5987,
+        "stop_qpc": 5562777431021,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5988,
+        "stop_qpc": 5562777452986,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5989,
+        "stop_qpc": 5562777458798,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5990,
+        "stop_qpc": 5562777463847,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5992,
+        "stop_qpc": 5562777475159,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 5993,
+        "stop_qpc": 5562777647040,
+        "renderer_stages": []
+      },
+      {
+        "instance": 5996,
+        "stop_qpc": 5562778232263,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6000,
+        "stop_qpc": 5562778243843,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6002,
+        "stop_qpc": 5562778250049,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6003,
+        "stop_qpc": 5562778269633,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6004,
+        "stop_qpc": 5562778274136,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6005,
+        "stop_qpc": 5562778283817,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6106,
+        "stop_qpc": 5562778621715,
+        "renderer_stages": []
+      },
+      {
+        "instance": 6107,
+        "stop_qpc": 5562778728009,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6110,
+        "stop_qpc": 5562778747910,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6112,
+        "stop_qpc": 5562778760184,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6116,
+        "stop_qpc": 5562778828951,
+        "renderer_stages": []
+      },
+      {
+        "instance": 6118,
+        "stop_qpc": 5562778944216,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6123,
+        "stop_qpc": 5562778968587,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6125,
+        "stop_qpc": 5562778974353,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6126,
+        "stop_qpc": 5562779000255,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6127,
+        "stop_qpc": 5562779005650,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6128,
+        "stop_qpc": 5562779013924,
+        "renderer_stages": [
+          22
+        ]
+      },
+      {
+        "instance": 6130,
+        "stop_qpc": 5562779162578,
+        "renderer_stages": []
+      },
+      {
+        "instance": 6131,
+        "stop_qpc": 5562779254077,
+        "renderer_stages": [
+          22
+        ]
+      }
+    ],
+    "candidate_provider_pairs": 18253,
+    "limits": [
+      "Raw QueryThreadCycleTime values are not converted to time and are not GPU timings",
+      "Command construction region is inclusive of nested wait/resource work; do not add nested times twice",
+      "Both runs are hardware-backed hidden/occluded private desktop Debug/ASan workloads; every Present reports DXGI_STATUS_OCCLUDED, not visible rendering",
+      "Reference collector exited before native termination and did not record native/runner exit codes; workflow-success text and full flushes are weaker evidence",
+      "Only one reference and one candidate, different natural frame/poll counts; not a release benchmark or original CI150s cause proof",
+      "476 stop timestamps inside stage22 prove this candidate dispatch behavior, not all consumer COM lifetime safety"
+    ]
+  },
+  "candidate_recording": {
+    "question": "One eligible STA COM-aware fence wait candidate; unchanged native/UIA workload and5000ms event wait",
+    "program_hashes": {
+      "deadline_capture.exe": "5a65691cb80fdd43d1f23e2406f9ff4129da3896f2008841beef54691668defa",
+      "deadline_client.exe": "9a50d2a0cf4d119eddea33dacbe922fdb52239c3c9a83191828de6e2fb404b6f",
+      "deadline_native.exe": "c1b5c2af0d46378cec2a78248ff077e128ab9e8cbca240d05f72aecee4d88d17",
+      "desktop_probe.exe": "ad044b0d942a199e2f91c6b19fcb3b6313795d7846978d7b7a3f60996e36cf35",
+      "isolation_runner.exe": "022df38ddae8e45f120fafb055b4910052de737953f746ba261cd4538ae019ae",
+      "phase_controller.exe": "9355b91404ff9ac09bb9620149d344870eafbbc23e87ecab99395b9293028d5f",
+      "phase_probe.exe": "85dc641d3d8e78e0857d0dac5c0bb9d3136d7ccb6f01418a1fe3df7956317377",
+      "render_probe.exe": "a57c4ab166730aa52c72d08ffb8ce3b777e32c8ae5aae52f64f0438914d1d37d"
+    },
+    "decoder_sha256": "34ef95c7922424ffd4e66efeb66d45c1c2c5d4149007c5b31704219e693f5c15",
+    "controllers": [
+      {
+        "role": "host",
+        "target": {
+          "pid": 33540,
+          "birth": 134370799992674008,
+          "image": "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\deadline_native.exe"
+        },
+        "controller": {
+          "pid": 37076,
+          "birth": 134370799993946891,
+          "image": "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\phase_controller.exe"
+        },
+        "headers": [
+          {
+            "start": 0,
+            "target_pid": 33540,
+            "identity_guard": true,
+            "maximum_seconds": 30
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "command": [
+          "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\phase_controller.exe",
+          "33540",
+          "134370799992674008",
+          "D:\\NexaUI\\out\\uia-fence-com-v1\\recording\\host.etl",
+          "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\deadline_native.exe"
+        ],
+        "exit": 0,
+        "tail": [
+          {
+            "disable": 0,
+            "stop": 0,
+            "events_lost": 0,
+            "buffers_written": 254,
+            "log_buffers_lost": 0,
+            "client_still_alive": true
+          }
+        ],
+        "stderr": "",
+        "decode_exit": 0
+      },
+      {
+        "role": "client",
+        "target": {
+          "pid": 24232,
+          "birth": 134370800028238120,
+          "image": "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\deadline_client.exe"
+        },
+        "controller": {
+          "pid": 15952,
+          "birth": 134370800028532233,
+          "image": "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\phase_controller.exe"
+        },
+        "headers": [
+          {
+            "start": 0,
+            "target_pid": 24232,
+            "identity_guard": true,
+            "maximum_seconds": 30
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "command": [
+          "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\phase_controller.exe",
+          "24232",
+          "134370800028238120",
+          "D:\\NexaUI\\out\\uia-fence-com-v1\\recording\\client.etl",
+          "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\deadline_client.exe"
+        ],
+        "exit": 0,
+        "tail": [
+          {
+            "disable": 0,
+            "stop": 0,
+            "events_lost": 0,
+            "buffers_written": 160,
+            "log_buffers_lost": 0,
+            "client_still_alive": true
+          }
+        ],
+        "stderr": "",
+        "decode_exit": 0
+      }
+    ],
+    "guards": [
+      {
+        "label": "wrong-birth",
+        "exit": 3,
+        "no_file": true
+      },
+      {
+        "label": "wrong-image",
+        "exit": 3,
+        "no_file": true
+      }
+    ],
+    "wait_controls": {
+      "verified": true,
+      "command": [
+        "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\isolation_runner.exe",
+        "probe"
+      ],
+      "runner_exit": 0,
+      "seconds": 0.5309999999590218,
+      "launch": {
+        "stage": "launch",
+        "runner_pid": 2804,
+        "child_pid": 23160,
+        "launched": true,
+        "assigned": true,
+        "private_desktop": "NexaUIPrivate-2804-5562168730130",
+        "desktop_switch_limit": true,
+        "mode": "probe"
+      },
+      "terminal": {
+        "stage": "terminal",
+        "runner_pid": 2804,
+        "child_exit": 0,
+        "timed_out": false,
+        "input_unchanged": true,
+        "active_before_job_close": 0,
+        "job_total_processes": 2,
+        "desktop_handle_closed": true,
+        "desktop_still_openable": false,
+        "desktop_open_error": 2
+      },
+      "wait_controls": [
+        {
+          "mode": 0,
+          "before_hr": 2147746288,
+          "after_hr": 2147746288,
+          "ready": 0,
+          "timeout": 258,
+          "invalid": 4294967295,
+          "delayed": 0,
+          "worker_exit": 0,
+          "okay": true
+        },
+        {
+          "mode": 1,
+          "before_hr": 0,
+          "after_hr": 0,
+          "ready": 0,
+          "timeout": 258,
+          "invalid": 4294967295,
+          "delayed": 0,
+          "worker_exit": 0,
+          "okay": true
+        },
+        {
+          "mode": 2,
+          "before_hr": 0,
+          "after_hr": 0,
+          "ready": 0,
+          "timeout": 258,
+          "invalid": 4294967295,
+          "delayed": 0,
+          "worker_exit": 0,
+          "okay": true
+        },
+        {
+          "posted_during_wait": 0,
+          "posted_after_pump": 1,
+          "result": 0,
+          "worker_wait": 0,
+          "destroyed": true,
+          "unregistered": true,
+          "com_waits": 3,
+          "native_waits": 4
+        }
+      ],
+      "normal_posted_window_message_not_dispatched_in_this_control": true,
+      "program_hashes": {
+        "isolation_runner.exe": "022df38ddae8e45f120fafb055b4910052de737953f746ba261cd4538ae019ae",
+        "desktop_probe.exe": "ad044b0d942a199e2f91c6b19fcb3b6313795d7846978d7b7a3f60996e36cf35"
+      },
+      "scope": "Uninitialized/STA/MTA signaled/timeout/invalid/delayed event and no extra COM initialization; private hidden window posted message waits for explicit pump; not general reentrancy proof"
+    },
+    "launch": {
+      "stage": "launch",
+      "runner_pid": 1512,
+      "child_pid": 33540,
+      "launched": true,
+      "assigned": true,
+      "private_desktop": "NexaUIPrivate-1512-5562479455712",
+      "desktop_switch_limit": true,
+      "mode": "native"
+    },
+    "runner_identity": {
+      "pid": 1512,
+      "birth": 134370799991861527,
+      "image": "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\isolation_runner.exe"
+    },
+    "host": {
+      "pid": 33540,
+      "birth": 134370799992674008,
+      "image": "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\deadline_native.exe"
+    },
+    "client": {
+      "pid": 24232,
+      "birth": 134370800028238120,
+      "image": "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\deadline_client.exe"
+    },
+    "runner_tail": "{\"stage\":\"terminal\",\"runner_pid\":1512,\"child_exit\":0,\"timed_out\":false,\"input_unchanged\":true,\"active_before_job_close\":0,\"job_total_processes\":4,\"desktop_handle_closed\":true,\"desktop_still_openable\":false,\"desktop_open_error\":2}\n",
+    "runner_exit": 0,
+    "terminal": {
+      "stage": "terminal",
+      "runner_pid": 1512,
+      "child_exit": 0,
+      "timed_out": false,
+      "input_unchanged": true,
+      "active_before_job_close": 0,
+      "job_total_processes": 4,
+      "desktop_handle_closed": true,
+      "desktop_still_openable": false,
+      "desktop_open_error": 2
+    },
+    "seconds": 35.57799999997951
+  },
+  "candidate_context_summary": {
+    "paired": 6133,
+    "unpaired": [],
+    "cross_thread_to_owner": 552,
+    "cross_wall_ms_median": 0.19640000000000002,
+    "cross_wall_ms_max": 27.4869,
+    "cross_union_wall_ms": 1313.2218,
+    "cross_union_overlap_ms": {
+      "renderer": 782.6233,
+      "original_sleep": 403.8768,
+      "client_pipe_log": 9.923,
+      "poll": 7.9452,
+      "scene": 77.665,
+      "publish_semantics": 17.1452,
+      "cursor": 2.7785,
+      "frame_commands": 0.0341,
+      "client_rect": 0.0239,
+      "window_info": 0.0011,
+      "route": 0.0166,
+      "pixel_scale": 0.0011
+    },
+    "stop_phase_counts": {
+      "renderer": 476,
+      "poll": 76
+    }
+  },
+  "candidate_provider_pairs": 18253,
+  "candidate_provider_unmatched": [],
+  "candidate_trace_summaries": {
+    "host": {
+      "count": 55136,
+      "other_provider_count": 2,
+      "foreign_pid_count": 0,
+      "metadata_errors": 0,
+      "process_trace": 0,
+      "close_trace": 0,
+      "frequency": 10000000,
+      "events_lost_header": 0
+    },
+    "client": {
+      "count": 34801,
+      "other_provider_count": 2,
+      "foreign_pid_count": 0,
+      "metadata_errors": 0,
+      "process_trace": 0,
+      "close_trace": 0,
+      "frequency": 10000000,
+      "events_lost_header": 0
+    }
+  },
+  "explicit_ipc_counts": {
+    "client_complete_pairs": 526,
+    "host_complete_pairs": 268,
+    "explicit_peer_request_method_object_joins": 267,
+    "not_joined": {
+      "no-complete-host-pair": 259
+    },
+    "open_request_scopes": {},
+    "contexts_attributed_by_same_thread_incoming_scope": 267
+  },
+  "independent_raw_event_linear_validation": {
+    "all_context_pairs": 6133,
+    "stage22_owner_stops": 476,
+    "same_ids": true
+  },
+  "wait_return_controls": {
+    "verified": true,
+    "command": [
+      "D:\\NexaUI\\out\\uia-fence-com-v1\\build\\Debug\\isolation_runner.exe",
+      "probe"
+    ],
+    "runner_exit": 0,
+    "seconds": 0.5309999999590218,
+    "launch": {
+      "stage": "launch",
+      "runner_pid": 2804,
+      "child_pid": 23160,
+      "launched": true,
+      "assigned": true,
+      "private_desktop": "NexaUIPrivate-2804-5562168730130",
+      "desktop_switch_limit": true,
+      "mode": "probe"
+    },
+    "terminal": {
+      "stage": "terminal",
+      "runner_pid": 2804,
+      "child_exit": 0,
+      "timed_out": false,
+      "input_unchanged": true,
+      "active_before_job_close": 0,
+      "job_total_processes": 2,
+      "desktop_handle_closed": true,
+      "desktop_still_openable": false,
+      "desktop_open_error": 2
+    },
+    "wait_controls": [
+      {
+        "mode": 0,
+        "before_hr": 2147746288,
+        "after_hr": 2147746288,
+        "ready": 0,
+        "timeout": 258,
+        "invalid": 4294967295,
+        "delayed": 0,
+        "worker_exit": 0,
+        "okay": true
+      },
+      {
+        "mode": 1,
+        "before_hr": 0,
+        "after_hr": 0,
+        "ready": 0,
+        "timeout": 258,
+        "invalid": 4294967295,
+        "delayed": 0,
+        "worker_exit": 0,
+        "okay": true
+      },
+      {
+        "mode": 2,
+        "before_hr": 0,
+        "after_hr": 0,
+        "ready": 0,
+        "timeout": 258,
+        "invalid": 4294967295,
+        "delayed": 0,
+        "worker_exit": 0,
+        "okay": true
+      },
+      {
+        "posted_during_wait": 0,
+        "posted_after_pump": 1,
+        "result": 0,
+        "worker_wait": 0,
+        "destroyed": true,
+        "unregistered": true,
+        "com_waits": 3,
+        "native_waits": 4
+      }
+    ],
+    "normal_posted_window_message_not_dispatched_in_this_control": true,
+    "program_hashes": {
+      "isolation_runner.exe": "022df38ddae8e45f120fafb055b4910052de737953f746ba261cd4538ae019ae",
+      "desktop_probe.exe": "ad044b0d942a199e2f91c6b19fcb3b6313795d7846978d7b7a3f60996e36cf35"
+    },
+    "scope": "Uninitialized/STA/MTA signaled/timeout/invalid/delayed event and no extra COM initialization; private hidden window posted message waits for explicit pump; not general reentrancy proof"
+  },
+  "ordinary_com_reentry_control": {
+    "command": [
+      "D:\\NexaUI\\out\\uia-fence-reentry-v1\\build\\Debug\\isolation_runner.exe",
+      "probe"
+    ],
+    "exit": 0,
+    "seconds": 0.3280000000959262,
+    "rows": [
+      {
+        "stage": "launch",
+        "runner_pid": 9480,
+        "child_pid": 24456,
+        "launched": true,
+        "assigned": true,
+        "private_desktop": "NexaUIPrivate-9480-5571287451834",
+        "desktop_switch_limit": true,
+        "mode": "probe"
+      },
+      {
+        "stage": "terminal",
+        "runner_pid": 9480,
+        "child_exit": 0,
+        "timed_out": false,
+        "input_unchanged": true,
+        "active_before_job_close": 0,
+        "job_total_processes": 2,
+        "desktop_handle_closed": true,
+        "desktop_still_openable": false,
+        "desktop_open_error": 2
+      }
+    ],
+    "program_hashes": {
+      "desktop_probe.exe": "cee6a6b732a0c2dd8b7aa05abb1003c9ff19f88233ca55c6fd655215d691c03d",
+      "desktop_probe.pdb": "afdad5bf2db13affce65da6fa6de9773e827a0a2a690442cfe6f3e48bda0690b",
+      "isolation_runner.exe": "cbbbffd99a575414952563e0ea1ea4a34e65b069bf08fda912e4afa177afb229",
+      "isolation_runner.pdb": "555ac9362b953444729802a1da32fbb2a935cbae329f0bd2a8fe4407ab408229"
+    },
+    "prior_launch_failed_before_execution": 3221225781
+  },
+  "ordinary_com_reentry_rows": [
+    {
+      "use_com": false,
+      "ready": 0,
+      "first_wait": 258,
+      "calls_during_first_wait": 0,
+      "callback_stage": 2,
+      "calls_total": 1,
+      "owner_callbacks": 1,
+      "drain": 0,
+      "worker_wait": 0,
+      "worker_exit": 0,
+      "init_hr": 0,
+      "unmarshal_hr": 0,
+      "call_hr": 0,
+      "okay": true
+    },
+    {
+      "use_com": true,
+      "ready": 0,
+      "first_wait": 0,
+      "calls_during_first_wait": 1,
+      "callback_stage": 3,
+      "calls_total": 1,
+      "owner_callbacks": 1,
+      "drain": 0,
+      "worker_wait": 0,
+      "worker_exit": 0,
+      "init_hr": 0,
+      "unmarshal_hr": 0,
+      "call_hr": 0,
+      "okay": true
+    }
+  ],
+  "first_control_failures_preserved": {
+    "invalid_null_handle": "First CoWait helper returned258 rather than native WAIT_FAILED; old helper/program/PDB under failed-wait-v1. Wait0 preflight fixed control semantics; no assertion weakening.",
+    "probe_launch_missing_asan_dll": "Reentry control first OS launch exit0xC0000135 before runner/COM execution; original files retained; only child PATH repaired, exact binaries unchanged."
+  },
+  "program_pdbs": [
+    {
+      "program": "out\\uia-render-stage-v1\\build\\Debug\\deadline_native.exe",
+      "sha256": "903568ac3009ac7fe0e3e633889e16657edeabb5f6552f099da3a1f7073d4ce5",
+      "pdb": "out\\uia-render-stage-v1\\build\\Debug\\deadline_native.pdb",
+      "pdb_sha256": "4df136c4df7ad19fe3fd0bd475c2b072ac5e2012a492059f028fed26d0d20dbf",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-render-stage-v1\\build\\Debug\\deadline_client.exe",
+      "sha256": "bd5605b1417efbe58d0546464eca4e78f5bf4610ca634bb96d8ce3d1cf8bb2e0",
+      "pdb": "out\\uia-render-stage-v1\\build\\Debug\\deadline_client.pdb",
+      "pdb_sha256": "f25adc30bdf78e33432114d2d118110d9777bb8987d24b17754e2d208f749e87",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-render-stage-v1\\build\\Debug\\deadline_capture.exe",
+      "sha256": "e62f4bcdb7aacbc55b4959b60050b9f0c2f6256f8f136f6ff2cb5440a70e2aaf",
+      "pdb": "out\\uia-render-stage-v1\\build\\Debug\\deadline_capture.pdb",
+      "pdb_sha256": "f6d65cfe97636f35330a91e1de1054c94cc8fcb95d7a6b229a6f1946f894e9c3",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-render-stage-v1\\build\\Debug\\isolation_runner.exe",
+      "sha256": "63188980f90fca9ed9cf712a878ece3c2046ed004aa2aabd490fd96ec7810645",
+      "pdb": "out\\uia-render-stage-v1\\build\\Debug\\isolation_runner.pdb",
+      "pdb_sha256": "8f9fbb56e7c3d156a6b45567705000b0f4a87379da6a4b6ebd17c65f3c640474",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-render-stage-v1\\build\\Debug\\phase_controller.exe",
+      "sha256": "69552815b1a9dbac610ab1ee4f75bf0c60a2707bc31cc2cad26630920da5fab2",
+      "pdb": "out\\uia-render-stage-v1\\build\\Debug\\phase_controller.pdb",
+      "pdb_sha256": "bd7edf83b3766f7b6271f4e99b742d6f4ed5ff68d6ceb078c6d0ca13c3bffe0a",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-render-stage-v1\\build\\Debug\\phase_probe.exe",
+      "sha256": "9ec63210b1b01737fffd00bcc1750ea71e9695747ebdc524e5d57beb8e214090",
+      "pdb": "out\\uia-render-stage-v1\\build\\Debug\\phase_probe.pdb",
+      "pdb_sha256": "55768f1cb7f0ff0071d33a4122e45dad70188f86ffb4231d7fc7bbb27719680a",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-render-stage-v1\\build\\Debug\\render_probe.exe",
+      "sha256": "0c0452755013e178cde12a6b004a86462dd69dc5d71409158cd0227c407f7f19",
+      "pdb": "out\\uia-render-stage-v1\\build\\Debug\\render_probe.pdb",
+      "pdb_sha256": "317ec7ff111b9a9ea599afd6f14ff72758d5dadd3c11b883c7d9f0628e0f7170",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-render-stage-v1\\build\\Debug\\desktop_probe.exe",
+      "sha256": "46793ce381ea1c5e784021ceaf23e2f58cf102c00428916b4ea21fdb40b3fec4",
+      "pdb": "out\\uia-render-stage-v1\\build\\Debug\\desktop_probe.pdb",
+      "pdb_sha256": "2904400cc562921d71a2820ec35ded4067516f5f7d8dd3c1c2d2800cbd4dd4db",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-fence-com-v1\\build\\Debug\\deadline_native.exe",
+      "sha256": "c1b5c2af0d46378cec2a78248ff077e128ab9e8cbca240d05f72aecee4d88d17",
+      "pdb": "out\\uia-fence-com-v1\\build\\Debug\\deadline_native.pdb",
+      "pdb_sha256": "ee994a73b14ac245b5de97930a04b854ab3512695f129bbb9234146ae1dda02d",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-fence-com-v1\\build\\Debug\\deadline_client.exe",
+      "sha256": "9a50d2a0cf4d119eddea33dacbe922fdb52239c3c9a83191828de6e2fb404b6f",
+      "pdb": "out\\uia-fence-com-v1\\build\\Debug\\deadline_client.pdb",
+      "pdb_sha256": "ab5c57918214bf81503dbb3dec9a7a1f3fc63cf4141555943ac5ecb1aebc1187",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-fence-com-v1\\build\\Debug\\deadline_capture.exe",
+      "sha256": "5a65691cb80fdd43d1f23e2406f9ff4129da3896f2008841beef54691668defa",
+      "pdb": "out\\uia-fence-com-v1\\build\\Debug\\deadline_capture.pdb",
+      "pdb_sha256": "482b0dc617c36f74becf1f276e3fcf33d41ac926ab52b9ce75f735320f77e7cb",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-fence-com-v1\\build\\Debug\\isolation_runner.exe",
+      "sha256": "022df38ddae8e45f120fafb055b4910052de737953f746ba261cd4538ae019ae",
+      "pdb": "out\\uia-fence-com-v1\\build\\Debug\\isolation_runner.pdb",
+      "pdb_sha256": "b4caf7fecc196f764c42d28731d7605a3930379488a03a1eeecda028366d114e",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-fence-com-v1\\build\\Debug\\phase_controller.exe",
+      "sha256": "9355b91404ff9ac09bb9620149d344870eafbbc23e87ecab99395b9293028d5f",
+      "pdb": "out\\uia-fence-com-v1\\build\\Debug\\phase_controller.pdb",
+      "pdb_sha256": "bd1698eb942057bbf7afbbf2a72e4ea79e9049b6b5b5bbad7844fb330693e689",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-fence-com-v1\\build\\Debug\\phase_probe.exe",
+      "sha256": "85dc641d3d8e78e0857d0dac5c0bb9d3136d7ccb6f01418a1fe3df7956317377",
+      "pdb": "out\\uia-fence-com-v1\\build\\Debug\\phase_probe.pdb",
+      "pdb_sha256": "3d17f4605727144545faeed80ef69cf6763647102fb9f5372c33a1893e6f8021",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-fence-com-v1\\build\\Debug\\render_probe.exe",
+      "sha256": "a57c4ab166730aa52c72d08ffb8ce3b777e32c8ae5aae52f64f0438914d1d37d",
+      "pdb": "out\\uia-fence-com-v1\\build\\Debug\\render_probe.pdb",
+      "pdb_sha256": "7728906f9ae870aa22a376e104e30560f002e8b46fe5a1042b630a77eb3509cc",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-fence-com-v1\\build\\Debug\\desktop_probe.exe",
+      "sha256": "ad044b0d942a199e2f91c6b19fcb3b6313795d7846978d7b7a3f60996e36cf35",
+      "pdb": "out\\uia-fence-com-v1\\build\\Debug\\desktop_probe.pdb",
+      "pdb_sha256": "51dd60bfb39ce48af60df44d6d6a08e0dddb17f525878d4ff8334ee941a6d70d",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-fence-reentry-v1\\build\\Debug\\desktop_probe.exe",
+      "sha256": "cee6a6b732a0c2dd8b7aa05abb1003c9ff19f88233ca55c6fd655215d691c03d",
+      "pdb": "out\\uia-fence-reentry-v1\\build\\Debug\\desktop_probe.pdb",
+      "pdb_sha256": "afdad5bf2db13affce65da6fa6de9773e827a0a2a690442cfe6f3e48bda0690b",
+      "actual_link_pdb_path_verified": true
+    },
+    {
+      "program": "out\\uia-fence-reentry-v1\\build\\Debug\\isolation_runner.exe",
+      "sha256": "cbbbffd99a575414952563e0ea1ea4a34e65b069bf08fda912e4afa177afb229",
+      "pdb": "out\\uia-fence-reentry-v1\\build\\Debug\\isolation_runner.pdb",
+      "pdb_sha256": "555ac9362b953444729802a1da32fbb2a935cbae329f0bd2a8fe4407ab408229",
+      "actual_link_pdb_path_verified": true
+    }
+  ],
+  "preserved_prior_manifests": [
+    {
+      "manifest": "out\\dialog-ci-v1\\evidence-manifest.json",
+      "sha256": "bf218f351b43c541801670a3affdae52e01e32ec5ab9588144f25095360cc995",
+      "verified_files": 26
+    },
+    {
+      "manifest": "out\\uia-cloud-deadline-v1\\freeze.json",
+      "sha256": "711afb9e4d34e0fd9abfe35fa612d7be42eb0ac39f7e0982f5e59e13db97e995",
+      "verified_files": 221
+    },
+    {
+      "manifest": "out\\uia-private-desktop-msgwait-v1\\freeze.json",
+      "sha256": "e5beb3eaf53ccd451031d17a02d0ba5a72513ac2a853feb64e6c31a61ff24dfd",
+      "verified_files": 388
+    },
+    {
+      "manifest": "out\\uia-host-phase-v1\\freeze.json",
+      "sha256": "4bc30aaf4e7724feb620606ed25cdfa673d7ffdc0188163b008ad9a116f1b0d6",
+      "verified_files": 256
+    },
+    {
+      "manifest": "out\\uia-render-stage-v1\\stage-reference-freeze.json",
+      "sha256": "d6a9670c39d2844381e8f395192ee0853c984373758fd06c82914a7ec4706e17",
+      "verified_files": 277
+    }
+  ],
+  "approved_sources": [
+    {
+      "path": "examples\\nexacloud\\scene.c",
+      "sha256": "c1e9751a3ae407641904e686117f7ff4f2647783835dcbf260ceeab25980615f"
+    },
+    {
+      "path": "examples\\nexacloud\\CMakeLists.txt",
+      "sha256": "f21459fd22758efa0b679c569ac4205770592d4be147fb714d408748e18edc74"
+    },
+    {
+      "path": "examples\\nexacloud\\dialog_test.c",
+      "sha256": "e5536cfb1c3ffa5040b6627fea0f95cb9474a5853539b4580382c633f3d65af5"
+    }
+  ],
+  "head_unchanged": true,
+  "index_empty": true,
+  "production_source_changed": false,
+  "original_ci": "39627656163 WindowsShared119/120 remains red; no150s failure reproduction/dump or externalCI for this private candidate",
+  "next": "Determine a bounded UIA/owner-dispatch approach preserving serialized rendering, borrowed command/context lifetimes and caller COM semantics; do not drop CoWait into production. Preserve separate pending Edit-ValuePattern request.",
+  "manual_pause": "No visible/interactable user-desktop window. Share/flicker/MixedDPI/IME/assistive/visibleREADY-R01 open. No SSH/global setting/commit/push/merge."
+}

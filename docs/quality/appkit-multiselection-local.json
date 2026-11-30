@@ -1,0 +1,2098 @@
+{
+  "date": "2026-10-22T22:00:42.759992+00:00",
+  "base": "58714d140657ef1e29c4b1fa5eddd5d9839fb6f8",
+  "branch": "codex/native-multiselection",
+  "sources": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "6af2e1b50b09c009e6cff531982087b4842e637d17246e1ada3b3c3095cf8a0e",
+      "git_lf_sha256": "f1d2ad4e802a8933534ec75fa186d8d5015ae75ab79f79e11f98d82e9efc09f4",
+      "bytes": 89244
+    },
+    {
+      "path": "platform/macos/accessibility.m",
+      "sha256": "787c26f661cd480e3a0935b3d7a57e0aaf62cea332bf4778373379231b623058",
+      "git_lf_sha256": "d30d7db7ca9efcebef05d3ad208b5b567f0eb74ebf729590360939e67cbe52f5",
+      "bytes": 46679
+    },
+    {
+      "path": "platform/macos/window.m",
+      "sha256": "ba6ff97a1bf57e5b7c57a7f0235a46dd672628977ac3385053b8b933b07de555",
+      "git_lf_sha256": "3a840142c84f54e4ee3c5abef54d947c19247565f613dfa1163decd2fbf53947",
+      "bytes": 49789
+    },
+    {
+      "path": "src/nexaui.c",
+      "sha256": "15d894ca9a63526db56b677952a69858d27f121c201e8a89eb4451d510acc92d",
+      "git_lf_sha256": "15d894ca9a63526db56b677952a69858d27f121c201e8a89eb4451d510acc92d",
+      "bytes": 398977
+    },
+    {
+      "path": "src/selection_model.c",
+      "sha256": "a1ca9eda3397a037e9f0dc1338e9026787e363f648a369183991a82e11b1e5c5",
+      "git_lf_sha256": "70c64e3da2f488a6ea51db38652c2a67c4255870f41bdfa9bda12968e4c3145e",
+      "bytes": 14136
+    },
+    {
+      "path": "src/selection_model.h",
+      "sha256": "4ad6e21111ee58ef32046da1595907374d7c60d9200a0185ddb0806bb040be15",
+      "git_lf_sha256": "90e59b19dfdaac950afd925e64cf455eee587f5ca882ca4822a4d198ee1024c0",
+      "bytes": 2816
+    },
+    {
+      "path": "tests/test_macos_multiselection.m",
+      "sha256": "47ca709b979fde6ae574e952c14d22111385df0dad3e3c6cbcba96b0f03920df",
+      "git_lf_sha256": "47ca709b979fde6ae574e952c14d22111385df0dad3e3c6cbcba96b0f03920df",
+      "bytes": 20089
+    },
+    {
+      "path": "tests/test_selection_replace.c",
+      "sha256": "2adadf83ee543de62b182ec4630b4939bfc8805cfe4897b586ebd323626b5651",
+      "git_lf_sha256": "2adadf83ee543de62b182ec4630b4939bfc8805cfe4897b586ebd323626b5651",
+      "bytes": 7726
+    },
+    {
+      "path": "tests/test_selection_set.c",
+      "sha256": "dbbc938a0e72da483686d6ab1883874f6162c20831942828e7ce9ddd019f3c76",
+      "git_lf_sha256": "dbbc938a0e72da483686d6ab1883874f6162c20831942828e7ce9ddd019f3c76",
+      "bytes": 15766
+    }
+  ],
+  "patch_sha256": "46b5b99ec9bb24839bb6a4fed99fd3df30b47ac9956cb4dad788cecd098ee858",
+  "windows": {
+    "date": "2026-10-22T21:58:44.596947+00:00",
+    "base": "58714d140657ef1e29c4b1fa5eddd5d9839fb6f8",
+    "core": [
+      {
+        "host": "Windows",
+        "mode": "static-asan",
+        "passed": 4,
+        "skips": 0,
+        "direct_private_core": true,
+        "xml_sha256": "048b50660d481b0cd25888a7125dc111555c6efeffb2a1bb5035b41a361e7885"
+      },
+      {
+        "host": "Windows",
+        "mode": "static-release",
+        "passed": 4,
+        "skips": 0,
+        "direct_private_core": true,
+        "xml_sha256": "7f5423973a3f1ed64b59e0da3f2c30526ea8a835c2c6fafe142b4e8b5b2556a4"
+      },
+      {
+        "host": "Windows",
+        "mode": "shared-asan",
+        "passed": 3,
+        "skips": 0,
+        "direct_private_core": false,
+        "xml_sha256": "98afadfcb7be035e2582ef31c03f6d01ddb45382b4370f15d9eed4e7f1a61396"
+      }
+    ],
+    "programs": [
+      {
+        "exe": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\Debug\\nexaui_selection_model_tests.exe",
+        "exe_sha256": "5b6062c20155cf227179b5f94773ac93e0899ed180e16db1257ebb5f222466f7",
+        "pdb": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\Debug\\nexaui_selection_model_tests.pdb",
+        "pdb_sha256": "2281047c010ae218b171ef2b4ddec2629de4f73526b716cef063bf93c200179a",
+        "RSDS": {
+          "guid": "bf49a04b4f7080478441ee3e8838fdf8",
+          "path": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\Debug\\nexaui_selection_model_tests.pdb"
+        },
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\nexaui_selection_model_tests.dir\\Debug\\nexaui_s.EFCCBA41.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "1018b46946a7d0cb3919b445cbd7652729a0dfe8e1808a908d2e944ed2a300ae",
+        "link_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\nexaui_selection_model_tests.dir\\Debug\\nexaui_s.EFCCBA41.tlog\\link.command.1.tlog",
+        "link_sha256": "01025c1728df3ce38cc917609dd106aed7242aa23c826dfdc876f8089650ce3a",
+        "C17": true,
+        "ASan": true,
+        "O2_NDEBUG": false
+      },
+      {
+        "exe": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\Debug\\nexaui_selection_replace_tests.exe",
+        "exe_sha256": "54e98d4fae15ee8e1f4bf200fea5d5d90a64099af3affc8979dbd1760a69fcae",
+        "pdb": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\Debug\\nexaui_selection_replace_tests.pdb",
+        "pdb_sha256": "1ba8f105a78a8ac8b5e2d6e0efde93a240af8513f6e0b713a3a6ef6c9a2409a1",
+        "RSDS": {
+          "guid": "b5564dd5c604b44884ca63e9d8a30c0e",
+          "path": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\Debug\\nexaui_selection_replace_tests.pdb"
+        },
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\nexaui_selection_replace_tests.dir\\Debug\\nexaui_s.82A7CACA.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "9834db338af93b51ae74a3d1b6b1a21f661f894fdd168e11377559fc90fb8799",
+        "link_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\nexaui_selection_replace_tests.dir\\Debug\\nexaui_s.82A7CACA.tlog\\link.command.1.tlog",
+        "link_sha256": "fd2fb5b0ae133017f58558ec6975cba6f840e1fd5e49cbf18ed85cc4a133e9d2",
+        "C17": true,
+        "ASan": true,
+        "O2_NDEBUG": false
+      },
+      {
+        "exe": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\Debug\\nexaui_multiselection_tests.exe",
+        "exe_sha256": "02c3fafb52538cafaee260f6d4e6a4ad58d60345d089b8a612e1c3ead82b8c35",
+        "pdb": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\Debug\\nexaui_multiselection_tests.pdb",
+        "pdb_sha256": "df48c1445f0de53da6c046cfe1a7b7a15d0be99fe8f8065a601b502e79185f2e",
+        "RSDS": {
+          "guid": "63d218b90c904940bf21a239209e95ea",
+          "path": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\Debug\\nexaui_multiselection_tests.pdb"
+        },
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\nexaui_multiselection_tests.dir\\Debug\\nexaui_m.A2CE4842.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "392d95049950d23677897798ba404f0c7acddba03201f5d0d3825e85aa151d6a",
+        "link_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\nexaui_multiselection_tests.dir\\Debug\\nexaui_m.A2CE4842.tlog\\link.command.1.tlog",
+        "link_sha256": "07f76b2a0deefc6e3755aea19021d8eb090511d9fab1c58e70c05368b8547006",
+        "C17": true,
+        "ASan": true,
+        "O2_NDEBUG": false
+      },
+      {
+        "exe": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\Debug\\nexaui_selection_set_tests.exe",
+        "exe_sha256": "f1bc82506fbb14066966409cd4e50757f2bc313a4c6dccae91f0f12fb335fd63",
+        "pdb": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\Debug\\nexaui_selection_set_tests.pdb",
+        "pdb_sha256": "0d1f2847f469c520d8dbb52178d55966a4fa46f273dd4e88a096dc1b675b5f37",
+        "RSDS": {
+          "guid": "618f4f28bdffe94f8bac5e51ff7c4e08",
+          "path": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\Debug\\nexaui_selection_set_tests.pdb"
+        },
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\nexaui_selection_set_tests.dir\\Debug\\nexaui_s.446878C1.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "ab4e0bceebffc59532a802cc0c34f26b0bdbd48faa0fdb97b7d7e5366285884c",
+        "link_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\nexaui_selection_set_tests.dir\\Debug\\nexaui_s.446878C1.tlog\\link.command.1.tlog",
+        "link_sha256": "4b68e5dda551b42fcf9cc07e35bee2c9c31feab753f99cbf47b772335a401eed",
+        "C17": true,
+        "ASan": true,
+        "O2_NDEBUG": false
+      },
+      {
+        "exe": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\Release\\nexaui_selection_model_tests.exe",
+        "exe_sha256": "087a803048fa1e8070304d338a9dd8f39ec44277d9dad41af640c77aab571189",
+        "pdb": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\Release\\nexaui_selection_model_tests.pdb",
+        "pdb_sha256": "5817b4ff95fe43187a2b92d458e9436a5234d0be34d11574b81e6655a8b83da8",
+        "RSDS": {
+          "guid": "d096eeade1ea7245a60fdb57439253bb",
+          "path": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\Release\\nexaui_selection_model_tests.pdb"
+        },
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\nexaui_selection_model_tests.dir\\Release\\nexaui_s.FC276242.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "605a1de41b29112e5027aea8bbfc3e26749554036e7c41654f3596e36c8ed2cc",
+        "link_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\nexaui_selection_model_tests.dir\\Release\\nexaui_s.FC276242.tlog\\link.command.1.tlog",
+        "link_sha256": "0b8e20882d1288fcdc57e0dd9e0c3e8edebe694ef77c83c0263220933d7d990e",
+        "C17": true,
+        "ASan": false,
+        "O2_NDEBUG": true
+      },
+      {
+        "exe": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\Release\\nexaui_selection_replace_tests.exe",
+        "exe_sha256": "cb50f8e197dcd96cdd4f772a8abf36f81259225ab06c7c60610f4305e87fa9ac",
+        "pdb": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\Release\\nexaui_selection_replace_tests.pdb",
+        "pdb_sha256": "7e68a54eb71e9b2153bc15399710fad5b02705d184b96578b1dfd5fa83b47b5a",
+        "RSDS": {
+          "guid": "c8f9d5804ce7cd40a8d07be2bb3fc9fa",
+          "path": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\Release\\nexaui_selection_replace_tests.pdb"
+        },
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\nexaui_selection_replace_tests.dir\\Release\\nexaui_s.9B3E1230.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "ef14e99b0584a6a4dc1ddddf3c82faabe7ac2630b8b41a04c1e9342224b85365",
+        "link_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\nexaui_selection_replace_tests.dir\\Release\\nexaui_s.9B3E1230.tlog\\link.command.1.tlog",
+        "link_sha256": "046e4f3cf796dff0e2ac9e137dc6fded38b98ebfc810a8f8f64a453962e5ef98",
+        "C17": true,
+        "ASan": false,
+        "O2_NDEBUG": true
+      },
+      {
+        "exe": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\Release\\nexaui_multiselection_tests.exe",
+        "exe_sha256": "4061d27c46c5f8375ee83720bb38f82232c21a52a2a23946fd0990b64551482b",
+        "pdb": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\Release\\nexaui_multiselection_tests.pdb",
+        "pdb_sha256": "48730d31c87eb0733aa842d60ae9396cb4444bfc21c7a13750833569e6d92d2c",
+        "RSDS": {
+          "guid": "f924ca0a3da73f4ab134094c4776812a",
+          "path": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\Release\\nexaui_multiselection_tests.pdb"
+        },
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\nexaui_multiselection_tests.dir\\Release\\nexaui_m.EC9B9166.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "407bb266d2197921a91ab05c67eea07d651f73c7e793f019ac1e9d3c242ee4d1",
+        "link_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\nexaui_multiselection_tests.dir\\Release\\nexaui_m.EC9B9166.tlog\\link.command.1.tlog",
+        "link_sha256": "3b837fe811bf0a87266f2481f4f5ed267739563248ce3687ab3e9cce5cc8ebba",
+        "C17": true,
+        "ASan": false,
+        "O2_NDEBUG": true
+      },
+      {
+        "exe": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\Release\\nexaui_selection_set_tests.exe",
+        "exe_sha256": "549b484d5620825e95e8f9fb3eb37113d846afbcef5e1f72a7254a07985db0e2",
+        "pdb": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\Release\\nexaui_selection_set_tests.pdb",
+        "pdb_sha256": "867d9c9674e733408abaf9df5a79dedbcb7814baf7b40ab0f29eb2f28d6b72ed",
+        "RSDS": {
+          "guid": "cae4f791f9458e408939d76666a12630",
+          "path": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\Release\\nexaui_selection_set_tests.pdb"
+        },
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\nexaui_selection_set_tests.dir\\Release\\nexaui_s.41BB97CF.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "2ad3f2f09be9917a460894e1c81ba48b52f1511fdd79abc815aa5682a904bce4",
+        "link_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\nexaui_selection_set_tests.dir\\Release\\nexaui_s.41BB97CF.tlog\\link.command.1.tlog",
+        "link_sha256": "bc0c6e1446e8aa81cbb44ddd7ac2454cac7fe6d6b9a2d2d1b15759f9b4f8f290",
+        "C17": true,
+        "ASan": false,
+        "O2_NDEBUG": true
+      },
+      {
+        "exe": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\Debug\\nexaui_selection_model_tests.exe",
+        "exe_sha256": "87d6f4cf31b7337f55498210a8254830f78330eba539ecfad261df7e6aaba255",
+        "pdb": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\Debug\\nexaui_selection_model_tests.pdb",
+        "pdb_sha256": "2f5afd1e8c7a813e22c8862d8a603cd5bc51d900c3520903b13638d4207a35e2",
+        "RSDS": {
+          "guid": "5797597260137b4e88f3b78bd137907f",
+          "path": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\Debug\\nexaui_selection_model_tests.pdb"
+        },
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\nexaui_selection_model_tests.dir\\Debug\\nexaui_s.2D12E739.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "f6fe3a8c143d795919cff430b848f84c9cf59920b599f3e84d530c3e38044ad4",
+        "link_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\nexaui_selection_model_tests.dir\\Debug\\nexaui_s.2D12E739.tlog\\link.command.1.tlog",
+        "link_sha256": "b8f6d659dba8edaa429d5f5ac47734bdc300acfde43304ec393e9455d509285c",
+        "C17": true,
+        "ASan": true,
+        "O2_NDEBUG": false
+      },
+      {
+        "exe": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\Debug\\nexaui_selection_replace_tests.exe",
+        "exe_sha256": "c291bdef5aec1c8b83370b8b10c4fd0cb79057d344ee06c6d2fdcc11d773ef78",
+        "pdb": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\Debug\\nexaui_selection_replace_tests.pdb",
+        "pdb_sha256": "0bfac2458867444daa43c224b5b292589cd7a4575d81b305279b1fa1aadf229b",
+        "RSDS": {
+          "guid": "ec7f87af2f8aef4d8e2721e90a346c30",
+          "path": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\Debug\\nexaui_selection_replace_tests.pdb"
+        },
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\nexaui_selection_replace_tests.dir\\Debug\\nexaui_s.9B5E53C3.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "9834db338af93b51ae74a3d1b6b1a21f661f894fdd168e11377559fc90fb8799",
+        "link_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\nexaui_selection_replace_tests.dir\\Debug\\nexaui_s.9B5E53C3.tlog\\link.command.1.tlog",
+        "link_sha256": "5624f74a8307d78c065c3a4ca19ee5e01ee21c57a6f907eacaf6e0c3ad2270f7",
+        "C17": true,
+        "ASan": true,
+        "O2_NDEBUG": false
+      },
+      {
+        "exe": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\Debug\\nexaui_multiselection_tests.exe",
+        "exe_sha256": "cd1e82b9a3e9eefc2135f6fd1d6aa7a079a83d60690f43261c1250b3071b3542",
+        "pdb": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\Debug\\nexaui_multiselection_tests.pdb",
+        "pdb_sha256": "a7601a94d29672b61d665c6e801d18694e6f7574edd65f4f6b7549271364fb0f",
+        "RSDS": {
+          "guid": "3a0553b775b0fb4abb379ed469f9a089",
+          "path": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\Debug\\nexaui_multiselection_tests.pdb"
+        },
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\nexaui_multiselection_tests.dir\\Debug\\nexaui_m.9C51CF50.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "54452419b51d41a84d0de47011fe1f20efae53e6e55e7222318f11effada1c18",
+        "link_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\nexaui_multiselection_tests.dir\\Debug\\nexaui_m.9C51CF50.tlog\\link.command.1.tlog",
+        "link_sha256": "03b70b0d49ae207a8d49e5f6c8d3be3bdfdf8965ba4832fbbe5bce07ea6190d3",
+        "C17": true,
+        "ASan": true,
+        "O2_NDEBUG": false
+      }
+    ],
+    "sdk_compilers": [
+      {
+        "build": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan",
+        "library_sha256": "2ccd56e23f3d6d6db784a2c9792eaa8e34e30c923826379fe48bd125bdd2058f",
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-asan\\nexaui.dir\\Debug\\nexaui.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "8142603619567dc7893030824d423b8ef793781a4249cd1db092bf9be57ea108",
+        "C17": true,
+        "ASan": true,
+        "O2_NDEBUG": false
+      },
+      {
+        "build": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release",
+        "library_sha256": "f166f36a147f3057de7209ea2bf3ded3b4259bfc9c6d30d6a11b6658a1b8cf64",
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\static-release\\nexaui.dir\\Release\\nexaui.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "30a69235f23680dfcd803cc8ef9cb8c43269d3c030965f452c7de7a29ecf7e86",
+        "C17": true,
+        "ASan": false,
+        "O2_NDEBUG": true
+      },
+      {
+        "build": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan",
+        "library_sha256": "db48b60ec143ac33f96506b8c81f376568ee21fd0deda22360ab87cdd283e80c",
+        "compiler_log": "D:\\NexaUI\\out\\appkit-multiselection-windows-v1\\shared-asan\\nexaui.dir\\Debug\\nexaui.tlog\\CL.command.1.tlog",
+        "compiler_sha256": "908af33c0aac8392e2fc2f01c891f572790e038f7e6eb6317c1d8ab303f9bf0b",
+        "C17": true,
+        "ASan": true,
+        "O2_NDEBUG": false
+      }
+    ],
+    "exports_retained": 295,
+    "limits": [
+      "Only actual Windows C sources/build/test fixtures compared to current source; later macOS-only fixture/selectedRows guard edits not compiled by Windows",
+      "No new full Windows native campaign or full SDK CI for this future private-core/AppKit candidate"
+    ]
+  },
+  "mac_native": {
+    "source_manifest_sha256": "849f37fd71ff7fd0525410b9bf4957c3175530d71c06fb7747a23864b07a0a02",
+    "source_files_verified": 746,
+    "base": "58714d140657ef1e29c4b1fa5eddd5d9839fb6f8",
+    "scope": "Hidden native AppKit multi-selection; no window fronting/focus/external AX/physical acceptance",
+    "steps": [
+      {
+        "name": "shared-release-compiler",
+        "command": [
+          "/usr/bin/clang",
+          "--version"
+        ],
+        "started_unix": 1792706172.353494,
+        "pid": 10765,
+        "birth": "Thu Oct 22 23:56:12 2026",
+        "exit": 0,
+        "seconds": 0.014007091522216797
+      },
+      {
+        "name": "shared-release-configure",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "-S",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source",
+          "-B",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release",
+          "-G",
+          "Unix Makefiles",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_SHARED_LIBS=ON",
+          "-DNEXAUI_BUILD_TESTS=ON",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_C_COMPILER=/usr/bin/clang",
+          "-DCMAKE_OBJC_COMPILER=/usr/bin/clang",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+        ],
+        "started_unix": 1792706172.367693,
+        "pid": 10767,
+        "birth": "Thu Oct 22 23:56:12 2026",
+        "exit": 0,
+        "seconds": 0.5651102066040039
+      },
+      {
+        "name": "shared-release-build",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "--build",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release",
+          "--parallel",
+          "2",
+          "--target",
+          "nexaui_macos_multiselection_tests"
+        ],
+        "started_unix": 1792706172.93303,
+        "pid": 10868,
+        "birth": "Thu Oct 22 23:56:12 2026",
+        "exit": 0,
+        "seconds": 2.2864749431610107
+      },
+      {
+        "name": "shared-release-test",
+        "command": [
+          "/opt/homebrew/bin/ctest",
+          "--test-dir",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release",
+          "-R",
+          "^nexaui_macos_multiselection$",
+          "--no-tests=error",
+          "--output-on-failure",
+          "--output-junit",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release/focused.xml"
+        ],
+        "started_unix": 1792706175.219744,
+        "pid": 11057,
+        "birth": "Thu Oct 22 23:56:15 2026",
+        "exit": 0,
+        "seconds": 1.097985029220581
+      },
+      {
+        "name": "static-asan-compiler",
+        "command": [
+          "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang",
+          "--version"
+        ],
+        "started_unix": 1792706176.3284988,
+        "pid": 11071,
+        "birth": "Thu Oct 22 23:56:16 2026",
+        "exit": 0,
+        "seconds": 0.015367984771728516
+      },
+      {
+        "name": "static-asan-configure",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "-S",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source",
+          "-B",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan",
+          "-G",
+          "Unix Makefiles",
+          "-DCMAKE_BUILD_TYPE=Debug",
+          "-DBUILD_SHARED_LIBS=OFF",
+          "-DNEXAUI_BUILD_TESTS=ON",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_C_COMPILER=/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang",
+          "-DCMAKE_OBJC_COMPILER=/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+          "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-DCMAKE_OBJC_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer"
+        ],
+        "started_unix": 1792706176.344055,
+        "pid": 11073,
+        "birth": "Thu Oct 22 23:56:16 2026",
+        "exit": 0,
+        "seconds": 0.7382380962371826
+      },
+      {
+        "name": "static-asan-build",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "--build",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan",
+          "--parallel",
+          "2",
+          "--target",
+          "nexaui_macos_multiselection_tests"
+        ],
+        "started_unix": 1792706177.082591,
+        "pid": 11190,
+        "birth": "Thu Oct 22 23:56:17 2026",
+        "exit": 0,
+        "seconds": 1.9408187866210938
+      },
+      {
+        "name": "static-asan-test",
+        "command": [
+          "/opt/homebrew/bin/ctest",
+          "--test-dir",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan",
+          "-R",
+          "^nexaui_macos_multiselection$",
+          "--no-tests=error",
+          "--output-on-failure",
+          "--output-junit",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan/focused.xml"
+        ],
+        "started_unix": 1792706179.023731,
+        "pid": 11312,
+        "birth": "Thu Oct 22 23:56:19 2026",
+        "exit": 0,
+        "seconds": 1.411013126373291
+      }
+    ],
+    "terminal": true,
+    "cases": [
+      {
+        "mode": "shared-release",
+        "cases": [
+          {
+            "name": "nexaui_macos_multiselection",
+            "classname": "nexaui_macos_multiselection",
+            "time": "1.03303",
+            "status": "run"
+          }
+        ],
+        "skips": 0
+      },
+      {
+        "mode": "static-asan",
+        "cases": [
+          {
+            "name": "nexaui_macos_multiselection",
+            "classname": "nexaui_macos_multiselection",
+            "time": "1.40139",
+            "status": "run"
+          }
+        ],
+        "skips": 0
+      }
+    ],
+    "compiler_commands": [
+      {
+        "mode": "shared-release",
+        "commands": [
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release",
+            "command": "/usr/bin/clang -DNEXAUI_BUILDING_SHARED -DNEXAUI_SHARED -Dnexaui_EXPORTS -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/common -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/src -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/include -x objective-c -O3 -DNDEBUG -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -fPIC -fno-objc-arc -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui.dir/platform/macos/window.m.o -c /Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/macos/window.m",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/macos/window.m",
+            "output": "CMakeFiles/nexaui.dir/platform/macos/window.m.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release",
+            "command": "/usr/bin/clang -DNEXAUI_BUILDING_SHARED -DNEXAUI_SHARED -Dnexaui_EXPORTS -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/common -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/src -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/include -x objective-c -O3 -DNDEBUG -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -fPIC -fno-objc-arc -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui.dir/platform/macos/accessibility.m.o -c /Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/macos/accessibility.m",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/macos/accessibility.m",
+            "output": "CMakeFiles/nexaui.dir/platform/macos/accessibility.m.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release",
+            "command": "/usr/bin/clang -DNEXAUI_SHARED -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/macos -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/include -x objective-c -O3 -DNDEBUG -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -fno-objc-arc -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_macos_multiselection_tests.dir/tests/test_macos_multiselection.m.o -c /Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/tests/test_macos_multiselection.m",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/tests/test_macos_multiselection.m",
+            "output": "CMakeFiles/nexaui_macos_multiselection_tests.dir/tests/test_macos_multiselection.m.o"
+          }
+        ]
+      },
+      {
+        "mode": "static-asan",
+        "commands": [
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan",
+            "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/common -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/src -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/include -x objective-c -fsanitize=address,undefined -fno-omit-frame-pointer -g -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -fno-objc-arc -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui.dir/platform/macos/window.m.o -c /Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/macos/window.m",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/macos/window.m",
+            "output": "CMakeFiles/nexaui.dir/platform/macos/window.m.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan",
+            "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/common -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/src -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/include -x objective-c -fsanitize=address,undefined -fno-omit-frame-pointer -g -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -fno-objc-arc -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui.dir/platform/macos/accessibility.m.o -c /Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/macos/accessibility.m",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/macos/accessibility.m",
+            "output": "CMakeFiles/nexaui.dir/platform/macos/accessibility.m.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan",
+            "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/platform/macos -I/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/include -x objective-c -fsanitize=address,undefined -fno-omit-frame-pointer -g -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -fno-objc-arc -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_macos_multiselection_tests.dir/tests/test_macos_multiselection.m.o -c /Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/tests/test_macos_multiselection.m",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/source/tests/test_macos_multiselection.m",
+            "output": "CMakeFiles/nexaui_macos_multiselection_tests.dir/tests/test_macos_multiselection.m.o"
+          }
+        ]
+      }
+    ],
+    "programs": [
+      {
+        "mode": "shared-release",
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release/nexaui_macos_multiselection_tests",
+        "sha256": "5e362488042a53cb1604b3c5860080b29fb772e47b3e13ada7d309aabf27df9b",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release/nexaui_macos_multiselection_tests:\n\t@rpath/libnexaui.0.dylib (compatibility version 0.0.0, current version 0.1.0)\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n"
+      },
+      {
+        "mode": "static-asan",
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan/nexaui_macos_multiselection_tests",
+        "sha256": "b2b3e875b7105f1827f6fdeb2bb4b75e8fb182b8b25e702351b364b67f25e003",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan/nexaui_macos_multiselection_tests:\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t@rpath/libclang_rt.asan_osx_dynamic.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n"
+      }
+    ],
+    "success": true
+  },
+  "mac_headless": {
+    "source_manifest_sha256": "21429c74ca347dc5340fc51708b02b245f6ea446ee9eba148fc85ab8465029b2",
+    "source_files_verified": 745,
+    "base": "d9368b76b15a7b34293284522a9d20a0c8100c43",
+    "scope": "AppKit compilation plus headless model/core regression only; no native object/AX/window/input/settings checks",
+    "steps": [
+      {
+        "name": "shared-release-compiler",
+        "command": [
+          "/usr/bin/clang",
+          "--version"
+        ],
+        "started_unix": 1792705299.7414742,
+        "pid": 6912,
+        "birth": "Thu Oct 22 23:41:39 2026",
+        "exit": 0,
+        "seconds": 0.014293909072875977
+      },
+      {
+        "name": "shared-release-configure",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "-S",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source",
+          "-B",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/shared-release",
+          "-G",
+          "Unix Makefiles",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_SHARED_LIBS=ON",
+          "-DNEXAUI_BUILD_TESTS=ON",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_C_COMPILER=/usr/bin/clang",
+          "-DCMAKE_OBJC_COMPILER=/usr/bin/clang",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+        ],
+        "started_unix": 1792705299.755958,
+        "pid": 6914,
+        "birth": "Thu Oct 22 23:41:39 2026",
+        "exit": 0,
+        "seconds": 0.5646188259124756
+      },
+      {
+        "name": "shared-release-build",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "--build",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/shared-release",
+          "--parallel",
+          "2",
+          "--target",
+          "nexaui_selection_model_tests",
+          "nexaui_multiselection_tests",
+          "nexaui_selection_replace_tests"
+        ],
+        "started_unix": 1792705300.320809,
+        "pid": 7015,
+        "birth": "Thu Oct 22 23:41:40 2026",
+        "exit": 0,
+        "seconds": 2.337721109390259
+      },
+      {
+        "name": "shared-release-test",
+        "command": [
+          "/opt/homebrew/bin/ctest",
+          "--test-dir",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/shared-release",
+          "-R",
+          "^nexaui_(selection_model|multiselection|selection_replace|selection_set)$",
+          "--no-tests=error",
+          "--output-on-failure",
+          "--output-junit",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/shared-release/focused.xml"
+        ],
+        "started_unix": 1792705302.658761,
+        "pid": 7244,
+        "birth": "Thu Oct 22 23:41:42 2026",
+        "exit": 0,
+        "seconds": 1.4286129474639893
+      },
+      {
+        "name": "static-asan-compiler",
+        "command": [
+          "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang",
+          "--version"
+        ],
+        "started_unix": 1792705304.127054,
+        "pid": 7269,
+        "birth": "Thu Oct 22 23:41:44 2026",
+        "exit": 0,
+        "seconds": 0.030017852783203125
+      },
+      {
+        "name": "static-asan-configure",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "-S",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source",
+          "-B",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan",
+          "-G",
+          "Unix Makefiles",
+          "-DCMAKE_BUILD_TYPE=Debug",
+          "-DBUILD_SHARED_LIBS=OFF",
+          "-DNEXAUI_BUILD_TESTS=ON",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_C_COMPILER=/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang",
+          "-DCMAKE_OBJC_COMPILER=/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+          "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-DCMAKE_OBJC_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer"
+        ],
+        "started_unix": 1792705304.157365,
+        "pid": 7271,
+        "birth": "Thu Oct 22 23:41:44 2026",
+        "exit": 0,
+        "seconds": 0.6762979030609131
+      },
+      {
+        "name": "static-asan-build",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "--build",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan",
+          "--parallel",
+          "2",
+          "--target",
+          "nexaui_selection_model_tests",
+          "nexaui_multiselection_tests",
+          "nexaui_selection_replace_tests",
+          "nexaui_selection_set_tests"
+        ],
+        "started_unix": 1792705304.833952,
+        "pid": 7380,
+        "birth": "Thu Oct 22 23:41:44 2026",
+        "exit": 0,
+        "seconds": 2.2997472286224365
+      },
+      {
+        "name": "static-asan-test",
+        "command": [
+          "/opt/homebrew/bin/ctest",
+          "--test-dir",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan",
+          "-R",
+          "^nexaui_(selection_model|multiselection|selection_replace|selection_set)$",
+          "--no-tests=error",
+          "--output-on-failure",
+          "--output-junit",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan/focused.xml"
+        ],
+        "started_unix": 1792705307.134054,
+        "pid": 7567,
+        "birth": "Thu Oct 22 23:41:47 2026",
+        "exit": 0,
+        "seconds": 1.9041719436645508
+      }
+    ],
+    "terminal": true,
+    "cases": [
+      {
+        "mode": "shared-release",
+        "cases": [
+          {
+            "name": "nexaui_selection_model",
+            "classname": "nexaui_selection_model",
+            "time": "0.845036",
+            "status": "run"
+          },
+          {
+            "name": "nexaui_selection_replace",
+            "classname": "nexaui_selection_replace",
+            "time": "0.305651",
+            "status": "run"
+          },
+          {
+            "name": "nexaui_multiselection",
+            "classname": "nexaui_multiselection",
+            "time": "0.255715",
+            "status": "run"
+          }
+        ],
+        "skips": 0
+      },
+      {
+        "mode": "static-asan",
+        "cases": [
+          {
+            "name": "nexaui_selection_model",
+            "classname": "nexaui_selection_model",
+            "time": "0.398482",
+            "status": "run"
+          },
+          {
+            "name": "nexaui_selection_replace",
+            "classname": "nexaui_selection_replace",
+            "time": "0.47119",
+            "status": "run"
+          },
+          {
+            "name": "nexaui_selection_set",
+            "classname": "nexaui_selection_set",
+            "time": "0.649258",
+            "status": "run"
+          },
+          {
+            "name": "nexaui_multiselection",
+            "classname": "nexaui_multiselection",
+            "time": "0.374531",
+            "status": "run"
+          }
+        ],
+        "skips": 0
+      }
+    ],
+    "compiler_commands": [
+      {
+        "mode": "shared-release",
+        "commands": [
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/shared-release",
+            "command": "/usr/bin/clang -DNEXAUI_BUILDING_SHARED -DNEXAUI_SHARED -Dnexaui_EXPORTS -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/platform/common -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -O3 -DNDEBUG -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -fPIC -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui.dir/src/nexaui.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src/nexaui.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src/nexaui.c",
+            "output": "CMakeFiles/nexaui.dir/src/nexaui.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/shared-release",
+            "command": "/usr/bin/clang -DNEXAUI_BUILDING_SHARED -DNEXAUI_SHARED -Dnexaui_EXPORTS -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/platform/common -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -O3 -DNDEBUG -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -fPIC -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui.dir/src/selection_model.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src/selection_model.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src/selection_model.c",
+            "output": "CMakeFiles/nexaui.dir/src/selection_model.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/shared-release",
+            "command": "/usr/bin/clang -DNEXAUI_SHARED -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -O3 -DNDEBUG -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_selection_model_tests.dir/tests/test_selection_model.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_selection_model.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_selection_model.c",
+            "output": "CMakeFiles/nexaui_selection_model_tests.dir/tests/test_selection_model.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/shared-release",
+            "command": "/usr/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src -O3 -DNDEBUG -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_selection_replace_tests.dir/tests/test_selection_replace.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_selection_replace.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_selection_replace.c",
+            "output": "CMakeFiles/nexaui_selection_replace_tests.dir/tests/test_selection_replace.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/shared-release",
+            "command": "/usr/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src -O3 -DNDEBUG -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_selection_replace_tests.dir/src/selection_model.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src/selection_model.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src/selection_model.c",
+            "output": "CMakeFiles/nexaui_selection_replace_tests.dir/src/selection_model.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/shared-release",
+            "command": "/usr/bin/clang -DNEXAUI_SHARED -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -O3 -DNDEBUG -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_multiselection_tests.dir/tests/test_multiselection.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_multiselection.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_multiselection.c",
+            "output": "CMakeFiles/nexaui_multiselection_tests.dir/tests/test_multiselection.c.o"
+          }
+        ]
+      },
+      {
+        "mode": "static-asan",
+        "commands": [
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan",
+            "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/platform/common -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -fsanitize=address,undefined -fno-omit-frame-pointer -g -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui.dir/src/nexaui.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src/nexaui.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src/nexaui.c",
+            "output": "CMakeFiles/nexaui.dir/src/nexaui.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan",
+            "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/platform/common -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -fsanitize=address,undefined -fno-omit-frame-pointer -g -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui.dir/src/selection_model.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src/selection_model.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src/selection_model.c",
+            "output": "CMakeFiles/nexaui.dir/src/selection_model.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan",
+            "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -fsanitize=address,undefined -fno-omit-frame-pointer -g -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_selection_model_tests.dir/tests/test_selection_model.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_selection_model.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_selection_model.c",
+            "output": "CMakeFiles/nexaui_selection_model_tests.dir/tests/test_selection_model.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan",
+            "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src -fsanitize=address,undefined -fno-omit-frame-pointer -g -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_selection_replace_tests.dir/tests/test_selection_replace.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_selection_replace.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_selection_replace.c",
+            "output": "CMakeFiles/nexaui_selection_replace_tests.dir/tests/test_selection_replace.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan",
+            "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src -fsanitize=address,undefined -fno-omit-frame-pointer -g -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_selection_replace_tests.dir/src/selection_model.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src/selection_model.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src/selection_model.c",
+            "output": "CMakeFiles/nexaui_selection_replace_tests.dir/src/selection_model.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan",
+            "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/src -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -fsanitize=address,undefined -fno-omit-frame-pointer -g -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_selection_set_tests.dir/tests/test_selection_set.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_selection_set.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_selection_set.c",
+            "output": "CMakeFiles/nexaui_selection_set_tests.dir/tests/test_selection_set.c.o"
+          },
+          {
+            "directory": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan",
+            "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang  -I/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/include -fsanitize=address,undefined -fno-omit-frame-pointer -g -std=c17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui_multiselection_tests.dir/tests/test_multiselection.c.o -c /Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_multiselection.c",
+            "file": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/source/tests/test_multiselection.c",
+            "output": "CMakeFiles/nexaui_multiselection_tests.dir/tests/test_multiselection.c.o"
+          }
+        ]
+      }
+    ],
+    "programs": [
+      {
+        "mode": "shared-release",
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/shared-release/nexaui_selection_replace_tests",
+        "sha256": "f236561884ee12cb4a1416b14984cf79aa0039189bfd31b5d832c3c6b335d62e",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/shared-release/nexaui_selection_replace_tests:\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n"
+      },
+      {
+        "mode": "static-asan",
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan/nexaui_selection_replace_tests",
+        "sha256": "6c4e1bcc6e77d92061116efbe5e0e43dd1022378f81ede5664e611dd558f1d8c",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-appkit-compile-fb519ca6dc46/static-asan/nexaui_selection_replace_tests:\n\t@rpath/libclang_rt.asan_osx_dynamic.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n"
+      }
+    ],
+    "success": true
+  },
+  "native_counterexamples": {
+    "terminal": true,
+    "steps": [
+      {
+        "name": "budget-configure",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "-S",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/budget-source",
+          "-B",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/budget-build",
+          "-G",
+          "Unix Makefiles",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_SHARED_LIBS=ON",
+          "-DNEXAUI_BUILD_TESTS=OFF",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_C_COMPILER=/usr/bin/clang",
+          "-DCMAKE_OBJC_COMPILER=/usr/bin/clang",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+        ],
+        "expected_exit": 0,
+        "started_unix": 1792706239.362096,
+        "pid": 11384,
+        "birth": "Thu Oct 22 23:57:19 2026",
+        "exit": 0,
+        "seconds": 0.4932980537414551
+      },
+      {
+        "name": "budget-build",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "--build",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/budget-build",
+          "--parallel",
+          "2",
+          "--target",
+          "nexaui"
+        ],
+        "expected_exit": 0,
+        "started_unix": 1792706239.855625,
+        "pid": 11486,
+        "birth": "Thu Oct 22 23:57:19 2026",
+        "exit": 0,
+        "seconds": 1.936941146850586
+      },
+      {
+        "name": "commit-lease-configure",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "-S",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/commit-lease-source",
+          "-B",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/commit-lease-build",
+          "-G",
+          "Unix Makefiles",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_SHARED_LIBS=ON",
+          "-DNEXAUI_BUILD_TESTS=OFF",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_C_COMPILER=/usr/bin/clang",
+          "-DCMAKE_OBJC_COMPILER=/usr/bin/clang",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+        ],
+        "expected_exit": 0,
+        "started_unix": 1792706241.9029849,
+        "pid": 11660,
+        "birth": "Thu Oct 22 23:57:21 2026",
+        "exit": 0,
+        "seconds": 0.43186306953430176
+      },
+      {
+        "name": "commit-lease-build",
+        "command": [
+          "/opt/homebrew/bin/cmake",
+          "--build",
+          "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/commit-lease-build",
+          "--parallel",
+          "2",
+          "--target",
+          "nexaui"
+        ],
+        "expected_exit": 0,
+        "started_unix": 1792706242.335028,
+        "pid": 11758,
+        "birth": "Thu Oct 22 23:57:22 2026",
+        "exit": 0,
+        "seconds": 1.9360980987548828
+      },
+      {
+        "name": "positive-probe",
+        "command": [
+          "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/same-native-program",
+          "operations"
+        ],
+        "expected_exit": 0,
+        "started_unix": 1792706244.27959,
+        "pid": 11932,
+        "birth": "Thu Oct 22 23:57:24 2026",
+        "exit": 0,
+        "seconds": 0.6134929656982422,
+        "exact_dylib_loaded": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/positive/libnexaui.0.dylib",
+        "same_program_verified": true
+      },
+      {
+        "name": "previous-probe",
+        "command": [
+          "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/same-native-program",
+          "operations"
+        ],
+        "expected_exit": 1,
+        "started_unix": 1792706244.900755,
+        "pid": 11935,
+        "birth": "Thu Oct 22 23:57:24 2026",
+        "exit": 1,
+        "seconds": 0.3842959403991699,
+        "exact_dylib_loaded": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/previous/libnexaui.0.dylib",
+        "same_program_verified": true
+      },
+      {
+        "name": "budget-probe",
+        "command": [
+          "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/same-native-program",
+          "bytes"
+        ],
+        "expected_exit": 1,
+        "started_unix": 1792706245.293549,
+        "pid": 11949,
+        "birth": "Thu Oct 22 23:57:25 2026",
+        "exit": 1,
+        "seconds": 0.4429609775543213,
+        "exact_dylib_loaded": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/budget/libnexaui.0.dylib",
+        "same_program_verified": true
+      },
+      {
+        "name": "commit-lease-probe",
+        "command": [
+          "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/same-native-program",
+          "stale"
+        ],
+        "expected_exit": 1,
+        "started_unix": 1792706245.7439501,
+        "pid": 11953,
+        "birth": "Thu Oct 22 23:57:25 2026",
+        "exit": 1,
+        "seconds": 0.8835499286651611,
+        "exact_dylib_loaded": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/commit-lease/libnexaui.0.dylib",
+        "same_program_verified": true
+      }
+    ],
+    "scope": "Same final native Release executable with positive/previous SDK and two controlled mutant dylibs; all native windows hidden",
+    "program": {
+      "sha256": "5e362488042a53cb1604b3c5860080b29fb772e47b3e13ada7d309aabf27df9b",
+      "source_sha256": "47ca709b979fde6ae574e952c14d22111385df0dad3e3c6cbcba96b0f03920df",
+      "uuid": "UUID: 448CD9CF-D72B-3E8B-9F2F-42B1BE9579FA (arm64) /Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/same-native-program\n",
+      "linked": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/same-native-program:\n\t@rpath/libnexaui.0.dylib (compatibility version 0.0.0, current version 0.1.0)\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n"
+    },
+    "libraries": [
+      {
+        "case": "positive",
+        "source": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release/libnexaui.0.1.0.dylib",
+        "sha256": "0b422e284dc5aac8858653c26dbf911d79256089df0ff6958b1030a9c4acf325",
+        "uuid": "UUID: 80AB466F-B4AB-347C-AF6B-76931C858F6F (arm64) /Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/positive/libnexaui.0.dylib\n"
+      },
+      {
+        "case": "previous",
+        "source": "/Users/leoniewinter/Developer/NexaUI-multiselection-ancestor-87e021888e05/shared-release/libnexaui.0.1.0.dylib",
+        "sha256": "7cff5eb07728b6f9995a1cd3e1f93e1da8389d40ac0918499c8c507fddbc9beb",
+        "uuid": "UUID: 6E753F56-BB79-3C9B-8EBF-78DC47C1935E (arm64) /Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/previous/libnexaui.0.dylib\n"
+      },
+      {
+        "case": "budget",
+        "source": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/budget-build/libnexaui.0.1.0.dylib",
+        "sha256": "fb9083da8c90682c1b8a148d2f42ee1b30d508117c5e24d10488fcf9ef6814a3",
+        "uuid": "UUID: 5BD14D94-82AC-3807-BFC0-0A6F9707091B (arm64) /Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/budget/libnexaui.0.dylib\n"
+      },
+      {
+        "case": "commit-lease",
+        "source": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/commit-lease-build/libnexaui.0.1.0.dylib",
+        "sha256": "0db9a07886e06ef6b9cd8070effa1c3325523ccaee2705f03efaf5557f506895",
+        "uuid": "UUID: CD999FF4-17AB-3F5A-A61B-B4D1EA79789E (arm64) /Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/commit-lease/libnexaui.0.dylib\n"
+      }
+    ],
+    "success": true
+  },
+  "identity": {
+    "files": [
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release/nexaui_macos_multiselection_tests",
+        "member": "shared-release/nexaui_macos_multiselection_tests",
+        "sha256": "5e362488042a53cb1604b3c5860080b29fb772e47b3e13ada7d309aabf27df9b",
+        "bytes": 89568,
+        "uuid": "UUID: 448CD9CF-D72B-3E8B-9F2F-42B1BE9579FA (arm64) /Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release/nexaui_macos_multiselection_tests\n",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release/nexaui_macos_multiselection_tests:\n\t@rpath/libnexaui.0.dylib (compatibility version 0.0.0, current version 0.1.0)\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n"
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release/compile_commands.json",
+        "member": "shared-release/compile_commands.json",
+        "sha256": "8d34fd2456b934041bb18193257db3695f461d3d202f0e91e2ddfbdae7fbe487",
+        "bytes": 117515
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release/libnexaui.0.1.0.dylib",
+        "member": "shared-release/libnexaui.0.1.0.dylib",
+        "sha256": "0b422e284dc5aac8858653c26dbf911d79256089df0ff6958b1030a9c4acf325",
+        "bytes": 617936,
+        "uuid": "UUID: 80AB466F-B4AB-347C-AF6B-76931C858F6F (arm64) /Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release/libnexaui.0.1.0.dylib\n",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release/libnexaui.0.1.0.dylib:\n\t@rpath/libnexaui.0.dylib (compatibility version 0.0.0, current version 0.1.0)\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n"
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan/nexaui_macos_multiselection_tests",
+        "member": "static-asan/nexaui_macos_multiselection_tests",
+        "sha256": "b2b3e875b7105f1827f6fdeb2bb4b75e8fb182b8b25e702351b364b67f25e003",
+        "bytes": 4074736,
+        "uuid": "UUID: F69632E8-0327-3508-A8E8-792E6F786BC0 (arm64) /Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan/nexaui_macos_multiselection_tests\n",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan/nexaui_macos_multiselection_tests:\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t@rpath/libclang_rt.asan_osx_dynamic.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n"
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan/compile_commands.json",
+        "member": "static-asan/compile_commands.json",
+        "sha256": "915f6d915e016976dd6a15906c5d309642232aa35de4470d7a5485b7b9c28ca8",
+        "bytes": 131805
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/static-asan/libnexaui.a",
+        "member": "static-asan/libnexaui.a",
+        "sha256": "66e41214cc58d8575d5b0ae455a5d9b990bdda87bda69b0aca42af308bd4b19c",
+        "bytes": 8318712,
+        "uuid": ""
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/positive/libnexaui.0.dylib",
+        "member": "counter/bindings/positive/libnexaui.0.dylib",
+        "sha256": "0b422e284dc5aac8858653c26dbf911d79256089df0ff6958b1030a9c4acf325",
+        "bytes": 617936,
+        "uuid": "UUID: 80AB466F-B4AB-347C-AF6B-76931C858F6F (arm64) /Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/positive/libnexaui.0.dylib\n",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/positive/libnexaui.0.dylib:\n\t@rpath/libnexaui.0.dylib (compatibility version 0.0.0, current version 0.1.0)\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n"
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/previous/libnexaui.0.dylib",
+        "member": "counter/bindings/previous/libnexaui.0.dylib",
+        "sha256": "7cff5eb07728b6f9995a1cd3e1f93e1da8389d40ac0918499c8c507fddbc9beb",
+        "bytes": 600096,
+        "uuid": "UUID: 6E753F56-BB79-3C9B-8EBF-78DC47C1935E (arm64) /Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/previous/libnexaui.0.dylib\n",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/previous/libnexaui.0.dylib:\n\t@rpath/libnexaui.0.dylib (compatibility version 0.0.0, current version 0.1.0)\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n"
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/commit-lease/libnexaui.0.dylib",
+        "member": "counter/bindings/commit-lease/libnexaui.0.dylib",
+        "sha256": "0db9a07886e06ef6b9cd8070effa1c3325523ccaee2705f03efaf5557f506895",
+        "bytes": 617936,
+        "uuid": "UUID: CD999FF4-17AB-3F5A-A61B-B4D1EA79789E (arm64) /Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/commit-lease/libnexaui.0.dylib\n",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/commit-lease/libnexaui.0.dylib:\n\t@rpath/libnexaui.0.dylib (compatibility version 0.0.0, current version 0.1.0)\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n"
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/budget/libnexaui.0.dylib",
+        "member": "counter/bindings/budget/libnexaui.0.dylib",
+        "sha256": "fb9083da8c90682c1b8a148d2f42ee1b30d508117c5e24d10488fcf9ef6814a3",
+        "bytes": 617936,
+        "uuid": "UUID: 5BD14D94-82AC-3807-BFC0-0A6F9707091B (arm64) /Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/budget/libnexaui.0.dylib\n",
+        "linked": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/bindings/budget/libnexaui.0.dylib:\n\t@rpath/libnexaui.0.dylib (compatibility version 0.0.0, current version 0.1.0)\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.30.107)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4201.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4201.0.0)\n"
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/same-native-program",
+        "member": "counter/same-native-program",
+        "sha256": "5e362488042a53cb1604b3c5860080b29fb772e47b3e13ada7d309aabf27df9b",
+        "bytes": 89568
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/budget.patch",
+        "member": "counter/budget.patch",
+        "sha256": "9bba6c7db0011969443c287a67397ef8b220eadabc15776e73ce189b9d54c3ce",
+        "bytes": 573
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/budget-source/platform/macos/accessibility.m",
+        "member": "counter/budget-source/platform/macos/accessibility.m",
+        "sha256": "90293e3e360cb3d0c09b367fa8caa6bb0abd74f3e3b51b0f833f87b503ef6450",
+        "bytes": 45800
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/budget-build/compile_commands.json",
+        "member": "counter/budget-compile_commands.json",
+        "sha256": "c0c1c253754fccbe754b8da6420c4c68a06099d447d1e3a3b50c3c1567026f36",
+        "bytes": 42806
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/commit-lease.patch",
+        "member": "counter/commit-lease.patch",
+        "sha256": "6cc61b2e06968bdba008866d14a3bc4b0c03ae89489bff454d3e4ec8fca3d25e",
+        "bytes": 409
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/commit-lease-source/src/nexaui.c",
+        "member": "counter/commit-lease-source/src/nexaui.c",
+        "sha256": "7bb4740c9ed8a170a235445d880740d100f7a9b1315021106b92322eadccb6d8",
+        "bytes": 398952
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/commit-lease-build/compile_commands.json",
+        "member": "counter/commit-lease-compile_commands.json",
+        "sha256": "00cc250c4b2222266a94a833fa264e1529b2bcbbd27655466735056e3632b8f8",
+        "bytes": 44534
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/ax-trust.c",
+        "member": "ax-trust.c",
+        "sha256": "58c5f72a5d8898ace511753cff95f3393375c6b1b8f1f291663cbe4c93f7cda9",
+        "bytes": 190
+      },
+      {
+        "path": "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/ax-trust",
+        "member": "ax-trust",
+        "sha256": "dc33b0f239fd3a1807979a4b0c0b5a2e6020a8e1e4d8cfa63fc625361ebbe5d8",
+        "bytes": 33496
+      }
+    ],
+    "processes": [
+      {
+        "pid": 10758,
+        "birth": "Thu Oct 22 23:56:12 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 10765,
+        "birth": "Thu Oct 22 23:56:12 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 10767,
+        "birth": "Thu Oct 22 23:56:12 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 10868,
+        "birth": "Thu Oct 22 23:56:12 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11057,
+        "birth": "Thu Oct 22 23:56:15 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11071,
+        "birth": "Thu Oct 22 23:56:16 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11073,
+        "birth": "Thu Oct 22 23:56:16 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11190,
+        "birth": "Thu Oct 22 23:56:17 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11312,
+        "birth": "Thu Oct 22 23:56:19 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11373,
+        "birth": "Thu Oct 22 23:57:19 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11384,
+        "birth": "Thu Oct 22 23:57:19 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11486,
+        "birth": "Thu Oct 22 23:57:19 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11660,
+        "birth": "Thu Oct 22 23:57:21 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11758,
+        "birth": "Thu Oct 22 23:57:22 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11932,
+        "birth": "Thu Oct 22 23:57:24 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11935,
+        "birth": "Thu Oct 22 23:57:24 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11949,
+        "birth": "Thu Oct 22 23:57:25 2026",
+        "live_exact_pid_birth": false
+      },
+      {
+        "pid": 11953,
+        "birth": "Thu Oct 22 23:57:25 2026",
+        "live_exact_pid_birth": false
+      }
+    ],
+    "source_files_verified": 746,
+    "native_source_manifest_sha256": "849f37fd71ff7fd0525410b9bf4957c3175530d71c06fb7747a23864b07a0a02",
+    "ax_trust": {
+      "result": {
+        "trusted": false,
+        "prompt_requested": false
+      },
+      "source_sha256": "58c5f72a5d8898ace511753cff95f3393375c6b1b8f1f291663cbe4c93f7cda9",
+      "program_sha256": "dc33b0f239fd3a1807979a4b0c0b5a2e6020a8e1e4d8cfa63fc625361ebbe5d8",
+      "compiler_command": [
+        "/usr/bin/clang",
+        "-std=c17",
+        "-O2",
+        "-DNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/ax-trust.c",
+        "-framework",
+        "ApplicationServices",
+        "-o",
+        "/Users/leoniewinter/Developer/NexaUI-appkit-probes-ee1ec0df459c/ax-trust"
+      ],
+      "external_client_or_observer_run": false
+    }
+  },
+  "mac_link_and_symbol_evidence": {
+    "sdk_symbols": {
+      "current": [
+        "_nx_action",
+        "_nx_arena_alloc",
+        "_nx_arena_capacity",
+        "_nx_arena_create",
+        "_nx_arena_destroy",
+        "_nx_arena_reset",
+        "_nx_arena_used",
+        "_nx_begin_frame",
+        "_nx_bidi_analyze",
+        "_nx_button",
+        "_nx_card",
+        "_nx_checkbox",
+        "_nx_collapsible_section",
+        "_nx_color_format_hex",
+        "_nx_color_from_hsv",
+        "_nx_color_parse_hex",
+        "_nx_color_picker",
+        "_nx_color_to_hsv",
+        "_nx_command_palette",
+        "_nx_context_create",
+        "_nx_context_destroy",
+        "_nx_context_frame_serial",
+        "_nx_context_get_reduced_motion",
+        "_nx_context_get_text_raster_scale",
+        "_nx_context_identity",
+        "_nx_context_queue_event",
+        "_nx_context_selection_membership",
+        "_nx_context_selection_target",
+        "_nx_context_set_reduced_motion",
+        "_nx_context_set_text_raster_scale",
+        "_nx_context_set_theme",
+        "_nx_context_text_value_target",
+        "_nx_dock_add_tab",
+        "_nx_dock_decode",
+        "_nx_dock_encode",
+        "_nx_dock_init",
+        "_nx_dock_move",
+        "_nx_dock_select",
+        "_nx_dock_set_ratio",
+        "_nx_dock_split",
+        "_nx_dock_validate",
+        "_nx_drag_value",
+        "_nx_draw_bitmap",
+        "_nx_draw_icon",
+        "_nx_draw_line",
+        "_nx_draw_paint_image",
+        "_nx_draw_rich_text_layout",
+        "_nx_draw_surface",
+        "_nx_draw_text_layout",
+        "_nx_draw_text_layout_pixels",
+        "_nx_draw_text_layout_scaled",
+        "_nx_draw_text_stamp",
+        "_nx_end_frame",
+        "_nx_fill_rect",
+        "_nx_fill_round_rect",
+        "_nx_fill_triangle",
+        "_nx_focus_id",
+        "_nx_focus_set",
+        "_nx_font_close",
+        "_nx_font_collection_add",
+        "_nx_font_collection_clear",
+        "_nx_font_collection_count",
+        "_nx_font_collection_create",
+        "_nx_font_collection_destroy",
+        "_nx_font_collection_font_at",
+        "_nx_font_collection_resolve",
+        "_nx_font_find_table",
+        "_nx_font_get_glyph_outline",
+        "_nx_font_get_metrics",
+        "_nx_font_glyph_hmetrics",
+        "_nx_font_glyph_index",
+        "_nx_font_kerning",
+        "_nx_font_open",
+        "_nx_font_scratch_allocate",
+        "_nx_font_scratch_deallocate",
+        "_nx_font_table_at",
+        "_nx_font_table_count",
+        "_nx_frame_commands",
+        "_nx_frame_events",
+        "_nx_frame_input",
+        "_nx_glyph_cache_clear",
+        "_nx_glyph_cache_create",
+        "_nx_glyph_cache_destroy",
+        "_nx_glyph_cache_get",
+        "_nx_glyph_cache_get_fractional",
+        "_nx_glyph_cache_get_stats",
+        "_nx_gpos_apply",
+        "_nx_gpos_apply_state",
+        "_nx_gpos_mark_apply",
+        "_nx_gpos_mark_validate",
+        "_nx_grapheme_next",
+        "_nx_group",
+        "_nx_gsub_apply",
+        "_nx_gsub_apply_state",
+        "_nx_gsub_context_apply",
+        "_nx_headless_render",
+        "_nx_id",
+        "_nx_image",
+        "_nx_interact_region",
+        "_nx_key_down",
+        "_nx_key_pressed",
+        "_nx_key_released",
+        "_nx_label",
+        "_nx_label_stamp",
+        "_nx_layout_add",
+        "_nx_layout_add_grid",
+        "_nx_layout_arrange",
+        "_nx_layout_create",
+        "_nx_layout_default_desc",
+        "_nx_layout_destroy",
+        "_nx_layout_get_rect",
+        "_nx_layout_get_scroll_info",
+        "_nx_layout_get_split_info",
+        "_nx_layout_grid_configure",
+        "_nx_layout_measure",
+        "_nx_layout_reset",
+        "_nx_layout_set_scroll",
+        "_nx_layout_set_split",
+        "_nx_layout_spacer",
+        "_nx_line_breaks",
+        "_nx_mac_ax_children",
+        "_nx_mac_ax_create",
+        "_nx_mac_ax_destroy",
+        "_nx_mac_ax_focus",
+        "_nx_mac_ax_hit",
+        "_nx_mac_ax_matches",
+        "_nx_mac_ax_publish",
+        "_nx_mac_ax_route",
+        "_nx_menu",
+        "_nx_menu_bar",
+        "_nx_menu_item",
+        "_nx_modal_begin",
+        "_nx_native_next_identity",
+        "_nx_numeric_field_create",
+        "_nx_numeric_field_destroy",
+        "_nx_numeric_field_set_value",
+        "_nx_numeric_field_text",
+        "_nx_numeric_field_value",
+        "_nx_numeric_field_widget",
+        "_nx_numeric_input_apply_event",
+        "_nx_numeric_parse",
+        "_nx_ot_class_at",
+        "_nx_ot_class_validate",
+        "_nx_ot_coverage_index",
+        "_nx_ot_coverage_validate",
+        "_nx_ot_filter_validate",
+        "_nx_ot_gdef_load",
+        "_nx_ot_glyph_class",
+        "_nx_ot_ignored",
+        "_nx_ot_resolve",
+        "_nx_ot_state_init",
+        "_nx_overlay_close",
+        "_nx_overlay_end",
+        "_nx_paint_image_destroy",
+        "_nx_paint_image_view",
+        "_nx_panel",
+        "_nx_platform_drop_queue_append_batch",
+        "_nx_platform_drop_queue_destroy",
+        "_nx_platform_drop_queue_init",
+        "_nx_platform_drop_queue_next",
+        "_nx_platform_event_queue_destroy",
+        "_nx_platform_event_queue_init",
+        "_nx_platform_event_queue_next",
+        "_nx_platform_event_queue_push",
+        "_nx_platform_event_queue_route",
+        "_nx_platform_uri_list_append",
+        "_nx_plot",
+        "_nx_plot_multi",
+        "_nx_pop_clip",
+        "_nx_pop_id",
+        "_nx_pop_theme",
+        "_nx_popup_begin",
+        "_nx_profiler_panel",
+        "_nx_progress",
+        "_nx_property_row",
+        "_nx_push_clip",
+        "_nx_push_id",
+        "_nx_push_theme",
+        "_nx_radio",
+        "_nx_rasterize_glyph_a8",
+        "_nx_render_validate_commands",
+        "_nx_renderer_close",
+        "_nx_renderer_open",
+        "_nx_renderer_recover",
+        "_nx_renderer_run",
+        "_nx_rich_label",
+        "_nx_scroll_area_begin",
+        "_nx_scroll_area_end",
+        "_nx_search_filter",
+        "_nx_searchable_select",
+        "_nx_selection_apply",
+        "_nx_selection_bind_item",
+        "_nx_selection_bind_owner",
+        "_nx_selection_group",
+        "_nx_selection_model_apply",
+        "_nx_selection_model_commit",
+        "_nx_selection_model_create",
+        "_nx_selection_model_destroy",
+        "_nx_selection_model_get",
+        "_nx_selection_model_item",
+        "_nx_selection_model_membership",
+        "_nx_selection_model_prepare",
+        "_nx_selection_model_prepare_set",
+        "_nx_selection_model_set_active",
+        "_nx_selection_model_set_items",
+        "_nx_selection_model_set_selected",
+        "_nx_selection_model_target",
+        "_nx_semantics_add",
+        "_nx_semantics_count",
+        "_nx_semantics_find",
+        "_nx_semantics_get",
+        "_nx_semantics_request_action",
+        "_nx_semantics_request_selection_guarded",
+        "_nx_semantics_request_selection_set_guarded",
+        "_nx_semantics_request_text_value",
+        "_nx_semantics_request_text_value_guarded",
+        "_nx_separator",
+        "_nx_series_decimate",
+        "_nx_shadow_image_create",
+        "_nx_shape_text",
+        "_nx_sim_channel_create",
+        "_nx_sim_channel_destroy",
+        "_nx_sim_channel_post_command",
+        "_nx_sim_channel_post_completion",
+        "_nx_sim_channel_take_command",
+        "_nx_sim_channel_take_completion",
+        "_nx_sim_message_dispose",
+        "_nx_slider",
+        "_nx_snapshot_exchange_acquire",
+        "_nx_snapshot_exchange_create",
+        "_nx_snapshot_exchange_destroy",
+        "_nx_snapshot_exchange_publish",
+        "_nx_snapshot_exchange_release",
+        "_nx_snapshot_lock_create",
+        "_nx_snapshot_lock_destroy",
+        "_nx_snapshot_lock_enter",
+        "_nx_snapshot_lock_leave",
+        "_nx_splitter",
+        "_nx_status_bar",
+        "_nx_stroke_rect",
+        "_nx_surface_image_create",
+        "_nx_tab",
+        "_nx_tab_panel",
+        "_nx_table_cell",
+        "_nx_table_headers",
+        "_nx_table_row",
+        "_nx_table_sort_indices",
+        "_nx_telemetry_panel",
+        "_nx_text_buffer_apply_event",
+        "_nx_text_buffer_can_redo",
+        "_nx_text_buffer_can_undo",
+        "_nx_text_buffer_create",
+        "_nx_text_buffer_create_sensitive",
+        "_nx_text_buffer_delete_backward",
+        "_nx_text_buffer_delete_forward",
+        "_nx_text_buffer_delete_relative",
+        "_nx_text_buffer_delete_surrounding",
+        "_nx_text_buffer_destroy",
+        "_nx_text_buffer_erase_internal",
+        "_nx_text_buffer_move_cursor",
+        "_nx_text_buffer_redo",
+        "_nx_text_buffer_replace",
+        "_nx_text_buffer_replace_all",
+        "_nx_text_buffer_selected_span",
+        "_nx_text_buffer_selection",
+        "_nx_text_buffer_set_selection",
+        "_nx_text_buffer_text",
+        "_nx_text_buffer_undo",
+        "_nx_text_buffer_word_boundary_internal",
+        "_nx_text_clipboard_for_window",
+        "_nx_text_field_create",
+        "_nx_text_field_create_password",
+        "_nx_text_field_destroy",
+        "_nx_text_field_selection",
+        "_nx_text_field_set_read_only",
+        "_nx_text_field_set_text",
+        "_nx_text_field_text",
+        "_nx_text_field_widget",
+        "_nx_text_layout_caret_at",
+        "_nx_text_layout_caret_count",
+        "_nx_text_layout_create",
+        "_nx_text_layout_destroy",
+        "_nx_text_layout_glyph_at",
+        "_nx_text_layout_glyph_count",
+        "_nx_text_layout_height",
+        "_nx_text_layout_hit_test",
+        "_nx_text_layout_is_grapheme_boundary",
+        "_nx_text_layout_line_at",
+        "_nx_text_layout_line_count",
+        "_nx_text_layout_pixels_per_em",
+        "_nx_text_layout_selection",
+        "_nx_text_layout_text",
+        "_nx_text_layout_width",
+        "_nx_text_stamp_bounds",
+        "_nx_text_stamp_create",
+        "_nx_text_stamp_create_scaled",
+        "_nx_text_stamp_destroy",
+        "_nx_text_stamp_text",
+        "_nx_text_stamp_view",
+        "_nx_theme_color",
+        "_nx_theme_metric",
+        "_nx_theme_preset",
+        "_nx_theme_resolve",
+        "_nx_theme_selector",
+        "_nx_theme_set_color",
+        "_nx_theme_set_metric",
+        "_nx_toggle",
+        "_nx_toolbar",
+        "_nx_tooltip",
+        "_nx_transition_reset",
+        "_nx_transition_update",
+        "_nx_tree",
+        "_nx_tree_flatten",
+        "_nx_tree_item",
+        "_nx_ucd_bidi",
+        "_nx_ucd_bidi_bracket",
+        "_nx_ucd_di",
+        "_nx_ucd_eaw",
+        "_nx_ucd_ep",
+        "_nx_ucd_gc",
+        "_nx_ucd_gcb",
+        "_nx_ucd_incb",
+        "_nx_ucd_lb",
+        "_nx_ucd_script",
+        "_nx_ucd_script_tag",
+        "_nx_ucd_wb",
+        "_nx_utf8_decode",
+        "_nx_utf8_validate",
+        "_nx_viewport",
+        "_nx_viewport_surface_complete",
+        "_nx_viewport_surface_create",
+        "_nx_viewport_surface_destroy",
+        "_nx_virtual_list_create",
+        "_nx_virtual_list_destroy",
+        "_nx_virtual_list_offset_at",
+        "_nx_virtual_list_range",
+        "_nx_virtual_list_rebuild",
+        "_nx_virtual_list_set_height",
+        "_nx_virtual_list_visit",
+        "_nx_widget_register",
+        "_nx_window_begin_move",
+        "_nx_window_begin_resize",
+        "_nx_window_clipboard_get_text",
+        "_nx_window_clipboard_set_text",
+        "_nx_window_create",
+        "_nx_window_destroy",
+        "_nx_window_get_ime_preedit",
+        "_nx_window_get_info",
+        "_nx_window_get_reduced_motion",
+        "_nx_window_get_status",
+        "_nx_window_maximize",
+        "_nx_window_minimize",
+        "_nx_window_native_nsview",
+        "_nx_window_native_nswindow",
+        "_nx_window_next_event",
+        "_nx_window_next_file_drop",
+        "_nx_window_poll",
+        "_nx_window_publish_semantics",
+        "_nx_window_renderer_acquire",
+        "_nx_window_renderer_release",
+        "_nx_window_restore",
+        "_nx_window_route_events",
+        "_nx_window_set_cursor",
+        "_nx_window_set_ime_enabled",
+        "_nx_window_set_ime_purpose",
+        "_nx_window_set_ime_rect",
+        "_nx_window_set_ime_surrounding_text",
+        "_nx_word_next"
+      ],
+      "previous": [
+        "_nx_action",
+        "_nx_arena_alloc",
+        "_nx_arena_capacity",
+        "_nx_arena_create",
+        "_nx_arena_destroy",
+        "_nx_arena_reset",
+        "_nx_arena_used",
+        "_nx_begin_frame",
+        "_nx_bidi_analyze",
+        "_nx_button",
+        "_nx_card",
+        "_nx_checkbox",
+        "_nx_collapsible_section",
+        "_nx_color_format_hex",
+        "_nx_color_from_hsv",
+        "_nx_color_parse_hex",
+        "_nx_color_picker",
+        "_nx_color_to_hsv",
+        "_nx_command_palette",
+        "_nx_context_create",
+        "_nx_context_destroy",
+        "_nx_context_frame_serial",
+        "_nx_context_get_reduced_motion",
+        "_nx_context_get_text_raster_scale",
+        "_nx_context_identity",
+        "_nx_context_queue_event",
+        "_nx_context_selection_membership",
+        "_nx_context_selection_target",
+        "_nx_context_set_reduced_motion",
+        "_nx_context_set_text_raster_scale",
+        "_nx_context_set_theme",
+        "_nx_context_text_value_target",
+        "_nx_dock_add_tab",
+        "_nx_dock_decode",
+        "_nx_dock_encode",
+        "_nx_dock_init",
+        "_nx_dock_move",
+        "_nx_dock_select",
+        "_nx_dock_set_ratio",
+        "_nx_dock_split",
+        "_nx_dock_validate",
+        "_nx_drag_value",
+        "_nx_draw_bitmap",
+        "_nx_draw_icon",
+        "_nx_draw_line",
+        "_nx_draw_paint_image",
+        "_nx_draw_rich_text_layout",
+        "_nx_draw_surface",
+        "_nx_draw_text_layout",
+        "_nx_draw_text_layout_pixels",
+        "_nx_draw_text_layout_scaled",
+        "_nx_draw_text_stamp",
+        "_nx_end_frame",
+        "_nx_fill_rect",
+        "_nx_fill_round_rect",
+        "_nx_fill_triangle",
+        "_nx_focus_id",
+        "_nx_focus_set",
+        "_nx_font_close",
+        "_nx_font_collection_add",
+        "_nx_font_collection_clear",
+        "_nx_font_collection_count",
+        "_nx_font_collection_create",
+        "_nx_font_collection_destroy",
+        "_nx_font_collection_font_at",
+        "_nx_font_collection_resolve",
+        "_nx_font_find_table",
+        "_nx_font_get_glyph_outline",
+        "_nx_font_get_metrics",
+        "_nx_font_glyph_hmetrics",
+        "_nx_font_glyph_index",
+        "_nx_font_kerning",
+        "_nx_font_open",
+        "_nx_font_scratch_allocate",
+        "_nx_font_scratch_deallocate",
+        "_nx_font_table_at",
+        "_nx_font_table_count",
+        "_nx_frame_commands",
+        "_nx_frame_events",
+        "_nx_frame_input",
+        "_nx_glyph_cache_clear",
+        "_nx_glyph_cache_create",
+        "_nx_glyph_cache_destroy",
+        "_nx_glyph_cache_get",
+        "_nx_glyph_cache_get_fractional",
+        "_nx_glyph_cache_get_stats",
+        "_nx_gpos_apply",
+        "_nx_gpos_apply_state",
+        "_nx_gpos_mark_apply",
+        "_nx_gpos_mark_validate",
+        "_nx_grapheme_next",
+        "_nx_group",
+        "_nx_gsub_apply",
+        "_nx_gsub_apply_state",
+        "_nx_gsub_context_apply",
+        "_nx_headless_render",
+        "_nx_id",
+        "_nx_image",
+        "_nx_interact_region",
+        "_nx_key_down",
+        "_nx_key_pressed",
+        "_nx_key_released",
+        "_nx_label",
+        "_nx_label_stamp",
+        "_nx_layout_add",
+        "_nx_layout_add_grid",
+        "_nx_layout_arrange",
+        "_nx_layout_create",
+        "_nx_layout_default_desc",
+        "_nx_layout_destroy",
+        "_nx_layout_get_rect",
+        "_nx_layout_get_scroll_info",
+        "_nx_layout_get_split_info",
+        "_nx_layout_grid_configure",
+        "_nx_layout_measure",
+        "_nx_layout_reset",
+        "_nx_layout_set_scroll",
+        "_nx_layout_set_split",
+        "_nx_layout_spacer",
+        "_nx_line_breaks",
+        "_nx_mac_ax_children",
+        "_nx_mac_ax_create",
+        "_nx_mac_ax_destroy",
+        "_nx_mac_ax_focus",
+        "_nx_mac_ax_hit",
+        "_nx_mac_ax_matches",
+        "_nx_mac_ax_publish",
+        "_nx_mac_ax_route",
+        "_nx_menu",
+        "_nx_menu_bar",
+        "_nx_menu_item",
+        "_nx_modal_begin",
+        "_nx_native_next_identity",
+        "_nx_numeric_field_create",
+        "_nx_numeric_field_destroy",
+        "_nx_numeric_field_set_value",
+        "_nx_numeric_field_text",
+        "_nx_numeric_field_value",
+        "_nx_numeric_field_widget",
+        "_nx_numeric_input_apply_event",
+        "_nx_numeric_parse",
+        "_nx_ot_class_at",
+        "_nx_ot_class_validate",
+        "_nx_ot_coverage_index",
+        "_nx_ot_coverage_validate",
+        "_nx_ot_filter_validate",
+        "_nx_ot_gdef_load",
+        "_nx_ot_glyph_class",
+        "_nx_ot_ignored",
+        "_nx_ot_resolve",
+        "_nx_ot_state_init",
+        "_nx_overlay_close",
+        "_nx_overlay_end",
+        "_nx_paint_image_destroy",
+        "_nx_paint_image_view",
+        "_nx_panel",
+        "_nx_platform_drop_queue_append_batch",
+        "_nx_platform_drop_queue_destroy",
+        "_nx_platform_drop_queue_init",
+        "_nx_platform_drop_queue_next",
+        "_nx_platform_event_queue_destroy",
+        "_nx_platform_event_queue_init",
+        "_nx_platform_event_queue_next",
+        "_nx_platform_event_queue_push",
+        "_nx_platform_event_queue_route",
+        "_nx_platform_uri_list_append",
+        "_nx_plot",
+        "_nx_plot_multi",
+        "_nx_pop_clip",
+        "_nx_pop_id",
+        "_nx_pop_theme",
+        "_nx_popup_begin",
+        "_nx_profiler_panel",
+        "_nx_progress",
+        "_nx_property_row",
+        "_nx_push_clip",
+        "_nx_push_id",
+        "_nx_push_theme",
+        "_nx_radio",
+        "_nx_rasterize_glyph_a8",
+        "_nx_render_validate_commands",
+        "_nx_renderer_close",
+        "_nx_renderer_open",
+        "_nx_renderer_recover",
+        "_nx_renderer_run",
+        "_nx_rich_label",
+        "_nx_scroll_area_begin",
+        "_nx_scroll_area_end",
+        "_nx_search_filter",
+        "_nx_searchable_select",
+        "_nx_selection_apply",
+        "_nx_selection_bind_item",
+        "_nx_selection_bind_owner",
+        "_nx_selection_group",
+        "_nx_selection_model_apply",
+        "_nx_selection_model_commit",
+        "_nx_selection_model_create",
+        "_nx_selection_model_destroy",
+        "_nx_selection_model_get",
+        "_nx_selection_model_item",
+        "_nx_selection_model_membership",
+        "_nx_selection_model_prepare",
+        "_nx_selection_model_set_active",
+        "_nx_selection_model_set_items",
+        "_nx_selection_model_set_selected",
+        "_nx_selection_model_target",
+        "_nx_semantics_add",
+        "_nx_semantics_count",
+        "_nx_semantics_find",
+        "_nx_semantics_get",
+        "_nx_semantics_request_action",
+        "_nx_semantics_request_selection_guarded",
+        "_nx_semantics_request_text_value",
+        "_nx_semantics_request_text_value_guarded",
+        "_nx_separator",
+        "_nx_series_decimate",
+        "_nx_shadow_image_create",
+        "_nx_shape_text",
+        "_nx_sim_channel_create",
+        "_nx_sim_channel_destroy",
+        "_nx_sim_channel_post_command",
+        "_nx_sim_channel_post_completion",
+        "_nx_sim_channel_take_command",
+        "_nx_sim_channel_take_completion",
+        "_nx_sim_message_dispose",
+        "_nx_slider",
+        "_nx_snapshot_exchange_acquire",
+        "_nx_snapshot_exchange_create",
+        "_nx_snapshot_exchange_destroy",
+        "_nx_snapshot_exchange_publish",
+        "_nx_snapshot_exchange_release",
+        "_nx_snapshot_lock_create",
+        "_nx_snapshot_lock_destroy",
+        "_nx_snapshot_lock_enter",
+        "_nx_snapshot_lock_leave",
+        "_nx_splitter",
+        "_nx_status_bar",
+        "_nx_stroke_rect",
+        "_nx_surface_image_create",
+        "_nx_tab",
+        "_nx_tab_panel",
+        "_nx_table_cell",
+        "_nx_table_headers",
+        "_nx_table_row",
+        "_nx_table_sort_indices",
+        "_nx_telemetry_panel",
+        "_nx_text_buffer_apply_event",
+        "_nx_text_buffer_can_redo",
+        "_nx_text_buffer_can_undo",
+        "_nx_text_buffer_create",
+        "_nx_text_buffer_create_sensitive",
+        "_nx_text_buffer_delete_backward",
+        "_nx_text_buffer_delete_forward",
+        "_nx_text_buffer_delete_relative",
+        "_nx_text_buffer_delete_surrounding",
+        "_nx_text_buffer_destroy",
+        "_nx_text_buffer_erase_internal",
+        "_nx_text_buffer_move_cursor",
+        "_nx_text_buffer_redo",
+        "_nx_text_buffer_replace",
+        "_nx_text_buffer_replace_all",
+        "_nx_text_buffer_selected_span",
+        "_nx_text_buffer_selection",
+        "_nx_text_buffer_set_selection",
+        "_nx_text_buffer_text",
+        "_nx_text_buffer_undo",
+        "_nx_text_buffer_word_boundary_internal",
+        "_nx_text_clipboard_for_window",
+        "_nx_text_field_create",
+        "_nx_text_field_create_password",
+        "_nx_text_field_destroy",
+        "_nx_text_field_selection",
+        "_nx_text_field_set_read_only",
+        "_nx_text_field_set_text",
+        "_nx_text_field_text",
+        "_nx_text_field_widget",
+        "_nx_text_layout_caret_at",
+        "_nx_text_layout_caret_count",
+        "_nx_text_layout_create",
+        "_nx_text_layout_destroy",
+        "_nx_text_layout_glyph_at",
+        "_nx_text_layout_glyph_count",
+        "_nx_text_layout_height",
+        "_nx_text_layout_hit_test",
+        "_nx_text_layout_is_grapheme_boundary",
+        "_nx_text_layout_line_at",
+        "_nx_text_layout_line_count",
+        "_nx_text_layout_pixels_per_em",
+        "_nx_text_layout_selection",
+        "_nx_text_layout_text",
+        "_nx_text_layout_width",
+        "_nx_text_stamp_bounds",
+        "_nx_text_stamp_create",
+        "_nx_text_stamp_create_scaled",
+        "_nx_text_stamp_destroy",
+        "_nx_text_stamp_text",
+        "_nx_text_stamp_view",
+        "_nx_theme_color",
+        "_nx_theme_metric",
+        "_nx_theme_preset",
+        "_nx_theme_resolve",
+        "_nx_theme_selector",
+        "_nx_theme_set_color",
+        "_nx_theme_set_metric",
+        "_nx_toggle",
+        "_nx_toolbar",
+        "_nx_tooltip",
+        "_nx_transition_reset",
+        "_nx_transition_update",
+        "_nx_tree",
+        "_nx_tree_flatten",
+        "_nx_tree_item",
+        "_nx_ucd_bidi",
+        "_nx_ucd_bidi_bracket",
+        "_nx_ucd_di",
+        "_nx_ucd_eaw",
+        "_nx_ucd_ep",
+        "_nx_ucd_gc",
+        "_nx_ucd_gcb",
+        "_nx_ucd_incb",
+        "_nx_ucd_lb",
+        "_nx_ucd_script",
+        "_nx_ucd_script_tag",
+        "_nx_ucd_wb",
+        "_nx_utf8_decode",
+        "_nx_utf8_validate",
+        "_nx_viewport",
+        "_nx_viewport_surface_complete",
+        "_nx_viewport_surface_create",
+        "_nx_viewport_surface_destroy",
+        "_nx_virtual_list_create",
+        "_nx_virtual_list_destroy",
+        "_nx_virtual_list_offset_at",
+        "_nx_virtual_list_range",
+        "_nx_virtual_list_rebuild",
+        "_nx_virtual_list_set_height",
+        "_nx_virtual_list_visit",
+        "_nx_widget_register",
+        "_nx_window_begin_move",
+        "_nx_window_begin_resize",
+        "_nx_window_clipboard_get_text",
+        "_nx_window_clipboard_set_text",
+        "_nx_window_create",
+        "_nx_window_destroy",
+        "_nx_window_get_ime_preedit",
+        "_nx_window_get_info",
+        "_nx_window_get_reduced_motion",
+        "_nx_window_get_status",
+        "_nx_window_maximize",
+        "_nx_window_minimize",
+        "_nx_window_native_nsview",
+        "_nx_window_native_nswindow",
+        "_nx_window_next_event",
+        "_nx_window_next_file_drop",
+        "_nx_window_poll",
+        "_nx_window_publish_semantics",
+        "_nx_window_renderer_acquire",
+        "_nx_window_renderer_release",
+        "_nx_window_restore",
+        "_nx_window_route_events",
+        "_nx_window_set_cursor",
+        "_nx_window_set_ime_enabled",
+        "_nx_window_set_ime_purpose",
+        "_nx_window_set_ime_rect",
+        "_nx_window_set_ime_surrounding_text",
+        "_nx_word_next"
+      ]
+    },
+    "link_commands": [
+      {
+        "mode": "shared-release",
+        "command": "/usr/bin/clang -O3 -DNDEBUG -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/nexaui_macos_multiselection_tests.dir/tests/test_macos_multiselection.m.o -o nexaui_macos_multiselection_tests  -Wl,-rpath,/Users/leoniewinter/Developer/NexaUI-appkit-multi-ee1ec0df459c/shared-release libnexaui.0.1.0.dylib -framework AppKit\n",
+        "sha256": "babcadc7296fd464b053a816da804bb7dcb1a4798c4f36643483ec92c5ee87b4"
+      },
+      {
+        "mode": "static-asan",
+        "command": "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/toolchain-22.1.8/prefix/bin/clang -fsanitize=address,undefined -fno-omit-frame-pointer -g -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/nexaui_macos_multiselection_tests.dir/tests/test_macos_multiselection.m.o -o nexaui_macos_multiselection_tests  libnexaui.a -framework AppKit -lobjc\n",
+        "sha256": "6c37a32d9059ab151b6470fe20f02e629bc2db667a4f74eef8c211279283879b"
+      }
+    ],
+    "nx_symbols_added": [
+      "_nx_selection_model_prepare_set",
+      "_nx_semantics_request_selection_set_guarded"
+    ],
+    "nx_symbols_removed": []
+  },
+  "prior_immutable": [
+    {
+      "path": "D:\\NexaUI\\out\\native-multiselection-set-v2\\proof-manifest.json",
+      "sha256": "1c95a23ca2ac8ed5af48b70184e714cd862d3825ca8b22dd0a09beeb8b1434b1",
+      "files_rehashed": 544
+    },
+    {
+      "path": "D:\\NexaUI\\out\\native-multiselection-core-v2\\proof-manifest.json",
+      "sha256": "b3fe62b6957264df1db4d9e4a35b592589d7dbc71af80d0f2c3c0b871f20349f",
+      "files_rehashed": 935
+    }
+  ],
+  "native_source_zip_sha256": "ee1ec0df459ca76b8341c10df7e45db5b4b6ba98895aee92fb28873de7757079",
+  "native_source_manifest_sha256": "849f37fd71ff7fd0525410b9bf4957c3175530d71c06fb7747a23864b07a0a02",
+  "limits": [
+    "Independent review and complete exact-head SDK CI not yet complete; no feature commit/push/main publication",
+    "AX trust false without a prompt; no external AXUIElement/observer or physical acceptance",
+    "Selected events are implemented but external event delivery not proved",
+    "AT-SPI multi-selection remains unimplemented and separate",
+    "Windows4/4/3 are current C core/model regression; no new whole Windows native campaign for this future candidate",
+    "Only Windows exports295 claimed unchanged; two private-header functions become global Mach-O symbols under the existing visibility policy",
+    "Initial native-v1 invalid unbound CUSTOM SELECT fixture, native-v2 initial real resize route count, native-v3 missing Single region are original test-oracle errors; no SDK fixes claimed for them",
+    "Native-v6 package prepared but never executed; final native-v7 covers final nine-file candidate"
+  ]
+}

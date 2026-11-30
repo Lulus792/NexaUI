@@ -1,0 +1,1769 @@
+{
+  "date": "2026-10-21",
+  "review_finding": {
+    "reviewer": "independent_sdk_review (user-authorized read-only agent)",
+    "severity": "P2",
+    "status": "Resolved in independent read-only follow-up of exactv2packet; no new actionable source findings in reviewed scope",
+    "initial_packet_manifest_sha256": "152d25644659be87b6fc49655a7ff22d7f87d44629bc9247c3e696734f5630aa",
+    "finding": "NDEBUG erases classifier comparisons and side-effecting selection/edit/undo/redo assertions in the two newly added tests; prior MacRelease98pass record therefore overstates these2cases semantic coverage.",
+    "files": [
+      "tests/test_unicode_lookup.c:9",
+      "tests/test_text_buffer_alloc.c:89"
+    ],
+    "other_initial_review": "All11files read, no other actionable production defect reported; finite FMA evidence remains bounded"
+  },
+  "changed_sources": {
+    "tests/test_unicode_lookup.c": "75f9211344b0f828c5792d376846b7031ac247fd5b4caceacbf868148a9a3c31",
+    "tests/test_text_buffer_alloc.c": "05e8d9b0da4223ff62be6a9672b8ddc9ac2690d71cb486733334144d72c768b8"
+  },
+  "only_changes_since_review_packet": [
+    "tests/test_unicode_lookup.c",
+    "tests/test_text_buffer_alloc.c"
+  ],
+  "assertion_expression_equivalence_verified": true,
+  "platforms": {
+    "windows": {
+      "steps": [
+        {
+          "name": "windows-configure",
+          "command": [
+            "cmake",
+            "-S",
+            "D:\\NexaUI",
+            "-B",
+            "D:\\NexaUI\\out\\release-test-checks-v1\\sdk-windows",
+            "-G",
+            "Visual Studio 17 2022",
+            "-A",
+            "x64",
+            "-T",
+            "v143,version=14.38.33130",
+            "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+            "-DCMAKE_C_FLAGS_RELEASE=/O2 /Ob2 /DNDEBUG /Zi",
+            "-DCMAKE_EXE_LINKER_FLAGS_RELEASE=/DEBUG /INCREMENTAL:NO",
+            "-DCMAKE_C_FLAGS_DEBUG=/Zi /Od /Ob0 /fsanitize=address",
+            "-DCMAKE_EXE_LINKER_FLAGS_DEBUG=/DEBUG /INCREMENTAL:NO"
+          ],
+          "exit": 0,
+          "seconds": 11.155999999959022
+        },
+        {
+          "name": "windows-build-Release",
+          "command": [
+            "cmake",
+            "--build",
+            "D:\\NexaUI\\out\\release-test-checks-v1\\sdk-windows",
+            "--config",
+            "Release",
+            "--target",
+            "nexaui_unicode_lookup_tests",
+            "nexaui_text_buffer_alloc_tests",
+            "--parallel",
+            "2"
+          ],
+          "exit": 0,
+          "seconds": 6.26500000001397
+        },
+        {
+          "name": "windows-ctest-Release",
+          "command": [
+            "ctest",
+            "--test-dir",
+            "D:\\NexaUI\\out\\release-test-checks-v1\\sdk-windows",
+            "-C",
+            "Release",
+            "-R",
+            "^nexaui_(unicode_lookup|text_buffer_alloc)$",
+            "--output-on-failure",
+            "--output-junit",
+            "D:\\NexaUI\\out\\release-test-checks-v1\\windows-Release-junit.xml"
+          ],
+          "exit": 0,
+          "seconds": 1.547000000020489
+        },
+        {
+          "name": "windows-build-Debug",
+          "command": [
+            "cmake",
+            "--build",
+            "D:\\NexaUI\\out\\release-test-checks-v1\\sdk-windows",
+            "--config",
+            "Debug",
+            "--target",
+            "nexaui_unicode_lookup_tests",
+            "nexaui_text_buffer_alloc_tests",
+            "--parallel",
+            "2"
+          ],
+          "exit": 0,
+          "seconds": 4.827999999979511
+        },
+        {
+          "name": "windows-ctest-Debug",
+          "command": [
+            "ctest",
+            "--test-dir",
+            "D:\\NexaUI\\out\\release-test-checks-v1\\sdk-windows",
+            "-C",
+            "Debug",
+            "-R",
+            "^nexaui_(unicode_lookup|text_buffer_alloc)$",
+            "--output-on-failure",
+            "--output-junit",
+            "D:\\NexaUI\\out\\release-test-checks-v1\\windows-Debug-junit.xml"
+          ],
+          "exit": 0,
+          "seconds": 3.672000000020489
+        },
+        {
+          "name": "windows-counter-configure",
+          "command": [
+            "cmake",
+            "-S",
+            "D:\\NexaUI\\out\\release-test-checks-v1\\counters\\source",
+            "-B",
+            "D:\\NexaUI\\out\\release-test-checks-v1\\counter-windows",
+            "-G",
+            "Visual Studio 17 2022",
+            "-A",
+            "x64",
+            "-T",
+            "v143,version=14.38.33130",
+            "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+            "-DCMAKE_C_FLAGS_RELEASE=/O2 /Ob2 /DNDEBUG /Zi",
+            "-DCMAKE_EXE_LINKER_FLAGS_RELEASE=/DEBUG /INCREMENTAL:NO"
+          ],
+          "exit": 0,
+          "seconds": 4.780999999959022
+        },
+        {
+          "name": "windows-counter-build",
+          "command": [
+            "cmake",
+            "--build",
+            "D:\\NexaUI\\out\\release-test-checks-v1\\counter-windows",
+            "--config",
+            "Release",
+            "--parallel",
+            "2"
+          ],
+          "exit": 0,
+          "seconds": 5.329000000027008
+        },
+        {
+          "name": "windows-counter-unicode_before",
+          "command": [
+            "D:\\NexaUI\\out\\release-test-checks-v1\\counter-windows\\Release\\unicode_before.exe"
+          ],
+          "exit": 0,
+          "seconds": 1.7650000000139698
+        },
+        {
+          "name": "windows-counter-unicode_after",
+          "command": [
+            "D:\\NexaUI\\out\\release-test-checks-v1\\counter-windows\\Release\\unicode_after.exe"
+          ],
+          "exit": 1,
+          "seconds": 0.0470000000204891
+        },
+        {
+          "name": "windows-counter-atomicity_before",
+          "command": [
+            "D:\\NexaUI\\out\\release-test-checks-v1\\counter-windows\\Release\\atomicity_before.exe"
+          ],
+          "exit": 0,
+          "seconds": 0.062000000034458935
+        },
+        {
+          "name": "windows-counter-atomicity_after",
+          "command": [
+            "D:\\NexaUI\\out\\release-test-checks-v1\\counter-windows\\Release\\atomicity_after.exe"
+          ],
+          "exit": 1,
+          "seconds": 0.06299999996554106
+        },
+        {
+          "name": "windows-counter-scrub_before",
+          "command": [
+            "D:\\NexaUI\\out\\release-test-checks-v1\\counter-windows\\Release\\scrub_before.exe"
+          ],
+          "exit": 0,
+          "seconds": 0.0470000000204891
+        },
+        {
+          "name": "windows-counter-scrub_after",
+          "command": [
+            "D:\\NexaUI\\out\\release-test-checks-v1\\counter-windows\\Release\\scrub_after.exe"
+          ],
+          "exit": 1,
+          "seconds": 0.0779999999795109
+        }
+      ]
+    },
+    "linux": {
+      "steps": [
+        {
+          "name": "linux-release-configure",
+          "command": [
+            "cmake",
+            "-S",
+            "/mnt/d/NexaUI",
+            "-B",
+            "/mnt/d/NexaUI/out/release-test-checks-v1/sdk-linux-release",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_C_COMPILER=/usr/bin/clang",
+            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "-DCMAKE_C_STANDARD=17",
+            "-DCMAKE_C_STANDARD_REQUIRED=ON",
+            "-DCMAKE_C_EXTENSIONS=OFF"
+          ],
+          "exit": 0,
+          "seconds": 80.98977115500003
+        },
+        {
+          "name": "linux-release-build",
+          "command": [
+            "cmake",
+            "--build",
+            "/mnt/d/NexaUI/out/release-test-checks-v1/sdk-linux-release",
+            "--target",
+            "nexaui_unicode_lookup_tests",
+            "nexaui_text_buffer_alloc_tests",
+            "--parallel",
+            "2"
+          ],
+          "exit": 0,
+          "seconds": 3.3916370069999857
+        },
+        {
+          "name": "linux-release-ctest",
+          "command": [
+            "ctest",
+            "--test-dir",
+            "/mnt/d/NexaUI/out/release-test-checks-v1/sdk-linux-release",
+            "-R",
+            "^nexaui_(unicode_lookup|text_buffer_alloc)$",
+            "--output-on-failure",
+            "--output-junit",
+            "/mnt/d/NexaUI/out/release-test-checks-v1/linux-release-junit.xml"
+          ],
+          "exit": 0,
+          "seconds": 0.6228871040000286
+        },
+        {
+          "name": "linux-asan-configure",
+          "command": [
+            "cmake",
+            "-S",
+            "/mnt/d/NexaUI",
+            "-B",
+            "/mnt/d/NexaUI/out/release-test-checks-v1/sdk-linux-asan",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DCMAKE_C_COMPILER=/usr/bin/clang",
+            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "-DCMAKE_C_STANDARD=17",
+            "-DCMAKE_C_STANDARD_REQUIRED=ON",
+            "-DCMAKE_C_EXTENSIONS=OFF",
+            "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+            "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined"
+          ],
+          "exit": 0,
+          "seconds": 97.94413102099998
+        },
+        {
+          "name": "linux-asan-build",
+          "command": [
+            "cmake",
+            "--build",
+            "/mnt/d/NexaUI/out/release-test-checks-v1/sdk-linux-asan",
+            "--target",
+            "nexaui_unicode_lookup_tests",
+            "nexaui_text_buffer_alloc_tests",
+            "--parallel",
+            "2"
+          ],
+          "exit": 0,
+          "seconds": 10.400866766999968
+        },
+        {
+          "name": "linux-asan-ctest",
+          "command": [
+            "ctest",
+            "--test-dir",
+            "/mnt/d/NexaUI/out/release-test-checks-v1/sdk-linux-asan",
+            "-R",
+            "^nexaui_(unicode_lookup|text_buffer_alloc)$",
+            "--output-on-failure",
+            "--output-junit",
+            "/mnt/d/NexaUI/out/release-test-checks-v1/linux-asan-junit.xml"
+          ],
+          "exit": 0,
+          "seconds": 3.629368176000014
+        },
+        {
+          "name": "linux-counter-configure",
+          "command": [
+            "cmake",
+            "-S",
+            "/mnt/d/NexaUI/out/release-test-checks-v1/counters/source",
+            "-B",
+            "/mnt/d/NexaUI/out/release-test-checks-v1/counter-linux",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_C_COMPILER=/usr/bin/clang",
+            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+          ],
+          "exit": 0,
+          "seconds": 7.847595074999958
+        },
+        {
+          "name": "linux-counter-build",
+          "command": [
+            "cmake",
+            "--build",
+            "/mnt/d/NexaUI/out/release-test-checks-v1/counter-linux",
+            "--parallel",
+            "2"
+          ],
+          "exit": 0,
+          "seconds": 5.6376936839999985
+        },
+        {
+          "name": "linux-counter-unicode_before",
+          "command": [
+            "/mnt/d/NexaUI/out/release-test-checks-v1/counter-linux/unicode_before"
+          ],
+          "exit": 0,
+          "seconds": 0.009873218999985056
+        },
+        {
+          "name": "linux-counter-unicode_after",
+          "command": [
+            "/mnt/d/NexaUI/out/release-test-checks-v1/counter-linux/unicode_after"
+          ],
+          "exit": 1,
+          "seconds": 0.010285638000027575
+        },
+        {
+          "name": "linux-counter-atomicity_before",
+          "command": [
+            "/mnt/d/NexaUI/out/release-test-checks-v1/counter-linux/atomicity_before"
+          ],
+          "exit": 0,
+          "seconds": 0.009994221999988895
+        },
+        {
+          "name": "linux-counter-atomicity_after",
+          "command": [
+            "/mnt/d/NexaUI/out/release-test-checks-v1/counter-linux/atomicity_after"
+          ],
+          "exit": 1,
+          "seconds": 0.015331611000021894
+        },
+        {
+          "name": "linux-counter-scrub_before",
+          "command": [
+            "/mnt/d/NexaUI/out/release-test-checks-v1/counter-linux/scrub_before"
+          ],
+          "exit": 0,
+          "seconds": 0.009472425000012663
+        },
+        {
+          "name": "linux-counter-scrub_after",
+          "command": [
+            "/mnt/d/NexaUI/out/release-test-checks-v1/counter-linux/scrub_after"
+          ],
+          "exit": 1,
+          "seconds": 0.01481245200000103
+        }
+      ]
+    },
+    "macos": {
+      "steps": [
+        {
+          "name": "mac-release-build",
+          "command": [
+            "/opt/homebrew/bin/cmake",
+            "--build",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/nexaui-candidate/validation-shared-release/build",
+            "--target",
+            "nexaui_unicode_lookup_tests",
+            "nexaui_text_buffer_alloc_tests",
+            "--parallel",
+            "2",
+            "--verbose"
+          ],
+          "exit": 0,
+          "seconds": 0.330134125
+        },
+        {
+          "name": "mac-release-ctest",
+          "command": [
+            "/opt/homebrew/bin/ctest",
+            "--test-dir",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/nexaui-candidate/validation-shared-release/build",
+            "-R",
+            "^nexaui_(unicode_lookup|text_buffer_alloc)$",
+            "--output-on-failure",
+            "--output-junit",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/release-test-checks-v1/mac-release-junit.xml"
+          ],
+          "exit": 0,
+          "seconds": 2.374297958
+        },
+        {
+          "name": "mac-asan-build",
+          "command": [
+            "/opt/homebrew/bin/cmake",
+            "--build",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/nexaui-candidate/validation-static-debug-asan-llvm22/build",
+            "--target",
+            "nexaui_unicode_lookup_tests",
+            "nexaui_text_buffer_alloc_tests",
+            "--parallel",
+            "2",
+            "--verbose"
+          ],
+          "exit": 0,
+          "seconds": 0.330138083
+        },
+        {
+          "name": "mac-asan-ctest",
+          "command": [
+            "/opt/homebrew/bin/ctest",
+            "--test-dir",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/nexaui-candidate/validation-static-debug-asan-llvm22/build",
+            "-R",
+            "^nexaui_(unicode_lookup|text_buffer_alloc)$",
+            "--output-on-failure",
+            "--output-junit",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/release-test-checks-v1/mac-asan-junit.xml"
+          ],
+          "exit": 0,
+          "seconds": 2.8637466660000004
+        },
+        {
+          "name": "mac-counter-configure",
+          "command": [
+            "/opt/homebrew/bin/cmake",
+            "-S",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/release-test-checks-v1/counters/source",
+            "-B",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/release-test-checks-v1/counter-build",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_C_COMPILER=/usr/bin/clang",
+            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+          ],
+          "exit": 0,
+          "seconds": 0.2029817499999993
+        },
+        {
+          "name": "mac-counter-build",
+          "command": [
+            "/opt/homebrew/bin/cmake",
+            "--build",
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/release-test-checks-v1/counter-build",
+            "--parallel",
+            "2"
+          ],
+          "exit": 0,
+          "seconds": 0.7347159999999997
+        },
+        {
+          "name": "mac-counter-unicode_before",
+          "command": [
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/release-test-checks-v1/counter-build/unicode_before"
+          ],
+          "exit": 0,
+          "seconds": 0.7372812079999997
+        },
+        {
+          "name": "mac-counter-unicode_after",
+          "command": [
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/release-test-checks-v1/counter-build/unicode_after"
+          ],
+          "exit": 1,
+          "seconds": 0.4916811249999995
+        },
+        {
+          "name": "mac-counter-atomicity_before",
+          "command": [
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/release-test-checks-v1/counter-build/atomicity_before"
+          ],
+          "exit": 0,
+          "seconds": 0.7293520830000002
+        },
+        {
+          "name": "mac-counter-atomicity_after",
+          "command": [
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/release-test-checks-v1/counter-build/atomicity_after"
+          ],
+          "exit": 1,
+          "seconds": 1.3281491669999994
+        },
+        {
+          "name": "mac-counter-scrub_before",
+          "command": [
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/release-test-checks-v1/counter-build/scrub_before"
+          ],
+          "exit": 0,
+          "seconds": 0.978271458
+        },
+        {
+          "name": "mac-counter-scrub_after",
+          "command": [
+            "/Users/leoniewinter/Developer/NexaUI-validation-6b081b05f0f4/release-test-checks-v1/counter-build/scrub_after"
+          ],
+          "exit": 1,
+          "seconds": 0.5750947499999999
+        }
+      ],
+      "terminal": true,
+      "old_manifest_sha256": "44b358058277ee1cd49bc44ef9c7c524b7cf2e47963e63817bd3a65153ce9425",
+      "new_manifest_sha256": "0add636d314662e88cc62d0eedb38bf115cc38dd021c621c1c7f0dea584218f7",
+      "verified_source_files": 735,
+      "current_sdk_artifacts": [
+        {
+          "path": "validation-shared-release/build/examples/00_headless/nexaui_headless",
+          "bytes": 34592,
+          "sha256": "16a3fbb738e401c348046b421cb98c119bafd8aa6e6975e3765761681886403a"
+        },
+        {
+          "path": "validation-shared-release/build/examples/00_hello_window/libnexaui.0.1.0.dylib",
+          "bytes": 581568,
+          "sha256": "226ac135208f6dbe508336e6e8a6d44fa56131ec3f8290934f55c6abc0b59041"
+        },
+        {
+          "path": "validation-shared-release/build/examples/00_hello_window/nexaui_00_hello_window",
+          "bytes": 33912,
+          "sha256": "699dfc66c9e0303afc81b463d5880036bacf009cbf25738709083f7fe1e80efd"
+        },
+        {
+          "path": "validation-shared-release/build/examples/02_layout_headless/nexaui_layout_headless",
+          "bytes": 34632,
+          "sha256": "f53e327b65f816c1b8d8fbe6eb82059a2740d92bbfbf9bed136cd3701ba65159"
+        },
+        {
+          "path": "validation-shared-release/build/examples/03_interactive_region/nexaui_interactive_region",
+          "bytes": 34728,
+          "sha256": "a724774689b3c4f12fb7f939fd851de629502ff3123c269f24e4fa5d000bc6a9"
+        },
+        {
+          "path": "validation-shared-release/build/examples/03_layout/nexaui_03_layout",
+          "bytes": 36272,
+          "sha256": "79031d4960fc9de1790555672a43f39bf100e18a38bf15e327fc9fcc9115c89d"
+        },
+        {
+          "path": "validation-shared-release/build/examples/04_font_inspect/nexaui_font_inspect",
+          "bytes": 34336,
+          "sha256": "f48d107b4b8520b2a4b63e3dfbde890476419a84af29519237545ab371f30109"
+        },
+        {
+          "path": "validation-shared-release/build/examples/04_forms/nexaui_04_forms",
+          "bytes": 36400,
+          "sha256": "0b291544ba83dc93e0516e32d8835bd4dd56ee03fcd834d48b41435663e02b80"
+        },
+        {
+          "path": "validation-shared-release/build/examples/05_glyph_raster/nexaui_glyph_raster",
+          "bytes": 34320,
+          "sha256": "5e0fde4e15bbc69b9f055da827fcb2959559ce80643010ac46ac794e478aa973"
+        },
+        {
+          "path": "validation-shared-release/build/examples/05_scroll/nexaui_scroll_example",
+          "bytes": 35272,
+          "sha256": "f6e4666008eb3303ba9a4696ac4b0a40ce89e3259717dc1f1a405a6a2db4e6eb"
+        },
+        {
+          "path": "validation-shared-release/build/examples/06_font_fallback/nexaui_font_fallback",
+          "bytes": 34440,
+          "sha256": "061a8802c8a9b5251a57c6ba82407e39eb5d7107eac1040365beb2f14e3c44f3"
+        },
+        {
+          "path": "validation-shared-release/build/examples/06_tables/nexaui_tables_example",
+          "bytes": 35832,
+          "sha256": "2120b966424be678c1777b6247405bf15285a71f5508a0c6dc3762bc5c9f09fc"
+        },
+        {
+          "path": "validation-shared-release/build/examples/07_text_editing/nexaui_text_editing_example",
+          "bytes": 36296,
+          "sha256": "def1def6fa005f392fa6fba13aa116b9d541c18bd3f0f8f724d6a04dd17bf127"
+        },
+        {
+          "path": "validation-shared-release/build/examples/07_text_headless/nexaui_text_headless",
+          "bytes": 35048,
+          "sha256": "02390730f74658bf03220945651830e7a8368f9c16716af3be7a8d311a30f434"
+        },
+        {
+          "path": "validation-shared-release/build/examples/08_themes/nexaui_themes_example",
+          "bytes": 36152,
+          "sha256": "24137bff82db547624b03577079d00b395f2340e70832caa873fc9f282c125b7"
+        },
+        {
+          "path": "validation-shared-release/build/examples/09_custom_widget/nexaui_custom_widget",
+          "bytes": 35704,
+          "sha256": "3e97e521d79b37d6d298ee8243e1160771ee6cdd74cda27be40e7d42989b877d"
+        },
+        {
+          "path": "validation-shared-release/build/examples/09_inspector_headless/nexaui_inspector_headless",
+          "bytes": 35880,
+          "sha256": "7e4bfc3d390bd9b4e18add703ebbcca7ce5670491f0af2a5c65e89cbaa4feba6"
+        },
+        {
+          "path": "validation-shared-release/build/examples/10_docking_editor/nexaui_docking_editor",
+          "bytes": 37080,
+          "sha256": "4a7e52a81b177b521d1132593e517bc4e77609362c8208ac97d2754e6a37d8b4"
+        },
+        {
+          "path": "validation-shared-release/build/examples/10_native_clear/nexaui_native_clear",
+          "bytes": 92624,
+          "sha256": "8ad98523642cc6aaa74a1a9c9379fd1291ca06e4bdb09df86328d2728da99052"
+        },
+        {
+          "path": "validation-shared-release/build/examples/12_accessibility/nexaui_accessibility_example",
+          "bytes": 34432,
+          "sha256": "be91c064f895c6016d882a2e2f60b7656fd611c4d501c7c02f4e9ec2ded8e038"
+        },
+        {
+          "path": "validation-shared-release/build/examples/13_realtime_plot/nexaui_realtime_plot",
+          "bytes": 34920,
+          "sha256": "e56bf62c2d9846b386b6ea5c1b6ff537e787ed8b7d3d2823131746f52ec27fa2"
+        },
+        {
+          "path": "validation-shared-release/build/examples/14_simulation_dashboard/nexaui_simulation_dashboard",
+          "bytes": 36584,
+          "sha256": "7828bf2d92ab6036bc83d4755e278ed19899fa2b8d6435dfabb5bb1b11807969"
+        },
+        {
+          "path": "validation-shared-release/build/examples/15_3d_viewport_shell/nexaui_3d_viewport_shell",
+          "bytes": 34792,
+          "sha256": "d202a0f4d5c6c8af5409c1fbaa38e6f225866af7bf7cdabd0ff9aa76f6af90e0"
+        },
+        {
+          "path": "validation-shared-release/build/examples/16_text_density/nexaui_text_density",
+          "bytes": 35712,
+          "sha256": "49e8f1d423ee87e48e6b2e3798da0279923ddda8271bb3542c4253cb7f77d002"
+        },
+        {
+          "path": "validation-shared-release/build/examples/17_widget_text_density/nexaui_widget_text_density",
+          "bytes": 36008,
+          "sha256": "4c0bdb26b0f8a6ffa528fd3835db584aec1f660fc94e7c5faf611c01186c62ab"
+        },
+        {
+          "path": "validation-shared-release/build/examples/nexacloud/libnexacloud_scene.a",
+          "bytes": 108560,
+          "sha256": "8b4c03fce0fb49f6baa55d586707b29e641c4a2befce5b7c36564f1bd13818b4"
+        },
+        {
+          "path": "validation-shared-release/build/examples/nexacloud/nexaui_nexacloud",
+          "bytes": 106112,
+          "sha256": "bdf2c51aafa4b5ccb44c261a48ed39aad668f695f18389ef0b37ac815b2b1875"
+        },
+        {
+          "path": "validation-shared-release/build/examples/nexacloud/nexaui_nexacloud_native",
+          "bytes": 182408,
+          "sha256": "8ec71dc2a344893bdb1934824eca920334ae9992849cbe1ded1a6f7495271e77"
+        },
+        {
+          "path": "validation-shared-release/build/examples/nexacloud/nexaui_nexacloud_reflow",
+          "bytes": 106312,
+          "sha256": "68dca0be8b9e21e002c53f636f9db6814e813dda5b03de1e771bd429f701c7fa"
+        },
+        {
+          "path": "validation-shared-release/build/libnexaui.0.1.0.dylib",
+          "bytes": 581568,
+          "sha256": "226ac135208f6dbe508336e6e8a6d44fa56131ec3f8290934f55c6abc0b59041"
+        },
+        {
+          "path": "validation-shared-release/build/libnexaui_renderer_metal.a",
+          "bytes": 49784,
+          "sha256": "2219ba0e82d95faa1d0f29bfac244ed199fbb103d1388b8f768ca3ff24192bdd"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_animation_tests",
+          "bytes": 34616,
+          "sha256": "43e2344cd460e8ecc1ce9a8de761e5a44bdd9629b9ad9ba26a9e92a2d34bb92b"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_bidi_tests",
+          "bytes": 34128,
+          "sha256": "411d7780bbd028b27fe2cc3483ccdfb203b168e3a47d0b2cdad9cd1f6fc0bb77"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_bidi_type_tests",
+          "bytes": 34120,
+          "sha256": "10fb295f6f75696236fd29e4fac7f73753e20a9786a4ac2e068da7e6d8788d61"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_bitmap_tests",
+          "bytes": 34208,
+          "sha256": "a75e015d14a00f686a9283808dab03b10b7b92152f254e02cf6c3fd99acf6867"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_canvas_cache_tests",
+          "bytes": 34104,
+          "sha256": "0c4e2f56129f1828e5080ac17586735ce352544f74e109b19d6b0f9696abb5b7"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_cloud_component_tests",
+          "bytes": 34896,
+          "sha256": "d518885f938853aea2bd8bcea5c38bc659ed9ba7f3aeda6fb767a865737e02f5"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_cmap_tests",
+          "bytes": 33888,
+          "sha256": "1cfa97b6a29b3432d067dc1feccdaa3dc67e8febe19c5f16cd29c2be0190348d"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_color_tests",
+          "bytes": 35312,
+          "sha256": "7c09831c1fd106727257e46212efbb227af8bed6bdc78bc057f67a9f305c9a99"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_container_tests",
+          "bytes": 35400,
+          "sha256": "d8f99f765674ca7dd610c2972b66a384fd6729b7c448a0776e3986c5a3ab07b5"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_context_text_density_tests",
+          "bytes": 53888,
+          "sha256": "c8ccc0a069e7ed780d4eef0b37859aed45864f898fffb308b0bebe41b126f529"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_control_tests",
+          "bytes": 52184,
+          "sha256": "a67718edfe17fc8fe72f977de539225ef1227fcf4a36460b1fbf3f2c1aad8525"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_design_a_fallback_tests",
+          "bytes": 35520,
+          "sha256": "0f2691743a00f17b2034d9c7ae0344a0664533d81eff40103c63501a6385cb41"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_display_widget_tests",
+          "bytes": 34664,
+          "sha256": "05b036426a86343e09cf96814743afd1756ef06ebb184c776533767b0affa837"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_docking_tests",
+          "bytes": 35320,
+          "sha256": "e4ad745a2254dc3e2359e0e8aeda93e719460f6df4336304debbbcadfb509061"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_font_collection_tests",
+          "bytes": 34544,
+          "sha256": "8be8f3af4afbd6db7a16bc855ce13d01e2f1ba79588e2e9f61c26208f1c761cc"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_font_mark_probe",
+          "bytes": 34376,
+          "sha256": "920ba13cc7fe5e0edf4565d69747eb6b1ec142cbc23f8c0f6de0e587833b33b4"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_font_tests",
+          "bytes": 34368,
+          "sha256": "f1ef32c172ce2270869023b8d242e16d5b17720482855f3412d2eb493256d11f"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_glyf_tests",
+          "bytes": 50880,
+          "sha256": "7b896f5c926338fcf786bd88a6c44b18f7337ccc77e8496e7ead43e2bf306321"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_glyph_cache_tests",
+          "bytes": 34616,
+          "sha256": "3b517ad558ffbe42149b80d1543402649f04120d94ac4bac20f49b875b1279dd"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_gpos_mark_tests",
+          "bytes": 52056,
+          "sha256": "e5542604f5f34dfee79117bfe500d0ef097a3c81866cea82ea83580ec7cd9b9c"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_gpos_tests",
+          "bytes": 34192,
+          "sha256": "b26d5f24dc2f8bdf167fff60845479e63391fb77910d1699c13f8942bff70822"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_grapheme_tests",
+          "bytes": 34088,
+          "sha256": "30ff3d578337425ca1675ea734966401a8fc2d40cb8a5ab8da12c825e92157b7"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_gsub_context_tests",
+          "bytes": 51304,
+          "sha256": "c582bf4c8871dd40329d778b25f903259dac25caf7a9e99f85b3472eccf1b526"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_gsub_tests",
+          "bytes": 34160,
+          "sha256": "e9dbe968f64f321ecff085705e0b107ebb1a3df716921235be12a2546a1248c9"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_headless_parity_tests",
+          "bytes": 51408,
+          "sha256": "b7c5da9faf47fa1ce6e5413dfc80df2cd23765c8e9af74c482f97d53aae3c52d"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_input_tests",
+          "bytes": 34736,
+          "sha256": "5b4eaf4d12ebb449f5bd6022af11472a910679fbe7984f1a5413b9fc0d43d492"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_interaction_tests",
+          "bytes": 34472,
+          "sha256": "19bacf0337a10f78107eef4db46959e604631792dc837cebdfbd43f0cf1a1c9f"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_kern_tests",
+          "bytes": 33824,
+          "sha256": "b28ace4a438f8c0c9c60f5b54ce3fb76defd7d9ef62c200d7f83e363194bbb7e"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_layout_tests",
+          "bytes": 69120,
+          "sha256": "83ba38347f4e7971e38403c60b667927fd98883725c8c71ec5173e9fdfc3b4e6"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_line_tests",
+          "bytes": 34240,
+          "sha256": "24af4a031847fed978364c0d9a8fdf79dd50d4a15f55a46dadb22aae49b0e58e"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_macos_accessibility_tests",
+          "bytes": 72464,
+          "sha256": "5b7bc224c00022e54c0d7d69dc2b6de0aa8b5b9983b5ca48501f1fd80e9ee28d"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_macos_ax_client",
+          "bytes": 35768,
+          "sha256": "a7bda34cad431136e46a16d949a3b021170df0c87d19c3efa29e0a2590d4e9aa"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_macos_window_tests",
+          "bytes": 92568,
+          "sha256": "2590d72c0452420a45f73e522f7b062751350f37488dd94a002a8658c6c033ef"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_menu_tests",
+          "bytes": 35072,
+          "sha256": "49c00960894ac93eb3380bc4fd2c68b728680305b3b6d18ea5b34f253396f574"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_metal_batch_tests",
+          "bytes": 51272,
+          "sha256": "1c839b79b3fc7d2847622ac221d3f02628ead74929fc7ea7894f8f51c935326e"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_metal_bitmap_tests",
+          "bytes": 34184,
+          "sha256": "972c93c202dc1b075c4895f32d7c184d68877f54799c4f952e9f36ff89a59334"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_metal_plan_tests",
+          "bytes": 34104,
+          "sha256": "b0b8fea3b574a7969164dd1d04b23597d5814ff9777f0a634b4b1fac530d0a41"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_metal_tests",
+          "bytes": 145440,
+          "sha256": "e57babb41efdc3f5c79f396f4f0e84b5525c60396e4dbf77d25e65de701839a1"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_metal_timing_tests",
+          "bytes": 33848,
+          "sha256": "3742fe41177c9880107870aac7cae173dc0c293029d4b6fe9a1589c0ac6738df"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_numeric_field_tests",
+          "bytes": 35528,
+          "sha256": "29d47495c313480a64c7ea4c753b831d7e7ccfa0fa7d71da3a93ff7db891f411"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_numeric_tests",
+          "bytes": 34072,
+          "sha256": "d3ec1d3eae3fb7bf6c9ca779c41738c7bb867433c0be817e90bfd81dc99d667c"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_overlay_tests",
+          "bytes": 35032,
+          "sha256": "c6cd5ddd9d0712e28fea8cdc2a009e246dc1e728f713e56c420fa90e29046f7a"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_paint_tests",
+          "bytes": 35200,
+          "sha256": "00e61f470858b1b87130902735d3e8e1b8c1a7fce6e0683ef87f1a8004ad93c3"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_platform_drop_queue_tests",
+          "bytes": 34272,
+          "sha256": "43d02949142ae3ac083380e6e261a3d741d437005e0a4ebd9867f9fed7ce2f20"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_platform_event_queue_tests",
+          "bytes": 34416,
+          "sha256": "69865a8fa9ebddb4b18c512f16c69173299139ab3730bc6d30ca5e0afcfab283"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_plot_multi_tests",
+          "bytes": 34712,
+          "sha256": "010b647d53803acbb8f8b7caa062a198ae9393128f0cb71f5950df463396a1c0"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_plot_tests",
+          "bytes": 35264,
+          "sha256": "6a969d289f4a532c8ba1db3f01faa084364713eee71a628fa199fc093dc88267"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_property_tests",
+          "bytes": 34520,
+          "sha256": "d828973b223e8994165abc0c317e473c899928e4f7e7e2bb3cc690feb186dbc1"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_raster_tests",
+          "bytes": 33952,
+          "sha256": "e64df5c34524a23c7fc34b5bb20710aa30e0b113b3eded448c87c15a536ecce8"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_renderer_backend_tests",
+          "bytes": 34096,
+          "sha256": "b8c377838137ac15291f160f05ab50ff673e374565da55db5d42e9a915c172db"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_scroll_virtual_tests",
+          "bytes": 69352,
+          "sha256": "6b36a095e7f0da5e27b51f9829dd84cdf81e6b3c1e5d678f11aca69e1689537f"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_search_tests",
+          "bytes": 35296,
+          "sha256": "6e1a3168cbde06f03e793953bd6480112d5a5c45f98d8cfcb149448055ab587e"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_semantics_tests",
+          "bytes": 51912,
+          "sha256": "d14f53de88b1e434f943c65bbe29150f658e63936bc76c522e81c8b6abd3ad1e"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_series_tests",
+          "bytes": 33888,
+          "sha256": "a26142ab973f20b4cdaafce866bd4153f5a56867207a9464f5e728225a1f2f39"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_shape_tests",
+          "bytes": 34128,
+          "sha256": "754e2015c74593b2471975a8020c2eb28fa228e349b4d75776a54fc845e72b1b"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_shapes_tests",
+          "bytes": 34384,
+          "sha256": "3a57810a21a1e314da28ba7e4a27123554cc7929d1c39d566dad288d21dbcf30"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_sim_channel_tests",
+          "bytes": 34632,
+          "sha256": "010e0734b81c2d97b7c4f5201f02274a97e4877e44062174b4ee894083b61760"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_snapshot_tests",
+          "bytes": 34360,
+          "sha256": "d322599c63760129e41f807ab4e21d2091ad1726aeadae9b8d5b562990c9fc3d"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_table_tests",
+          "bytes": 34800,
+          "sha256": "41966e1bf6058b2645796b8236928699f4581ab2c03bbb514386ea0b75dfe189"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_telemetry_tests",
+          "bytes": 52280,
+          "sha256": "c7c860895d953da34b257d6e9b31aa0d6a660f7e954c056ddc221a5af0cc7928"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_tests",
+          "bytes": 35344,
+          "sha256": "f8647b4ca76e2a9b1c6bb53ef8ab6c838680238632f7218371f3986d363d9bd8"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_text_buffer_alloc_tests",
+          "bytes": 185952,
+          "sha256": "66f96683b77306475b9695479acb2204a94ec5936967eeb84331d18da78763ca"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_text_buffer_tests",
+          "bytes": 52408,
+          "sha256": "ee7972826e125c0ec291245cc5cf0dfd35b7c70d5c52bf585dd2923883d2d3f5"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_text_density_tests",
+          "bytes": 53672,
+          "sha256": "350ceb2b4b593562441deee1de8632077df59209beb5e4bb2a3b1cf24bbea69d"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_text_field_tests",
+          "bytes": 52456,
+          "sha256": "cd62711c1c62c519028eb10395f483241638c5114445568785da597143c803aa"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_text_layout_tests",
+          "bytes": 52648,
+          "sha256": "ce980db4da2feb9da95179265d25be569ff6c3510757ee50036d940b871ade30"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_text_layout_work_tests",
+          "bytes": 185808,
+          "sha256": "3e2d7e1ef72d24e2739ce5a3592c8912257ada629c02267af51be72b4e1c05d7"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_text_pointer_tests",
+          "bytes": 53176,
+          "sha256": "e5a6c47f600349752f1cefe6277ed0635ec4708f8a599b34d784e16e844eae9a"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_text_stamp_tests",
+          "bytes": 35336,
+          "sha256": "0d3b8864b4ab4cedf62aea1e20840473149ba029dae91cee58e56867ef1fb88f"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_theme_tests",
+          "bytes": 34576,
+          "sha256": "cbacc98877dd86bfd81d8e17892e6f1c296336dfc530ab16016bf15eb6795389"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_transfer_icon_tests",
+          "bytes": 34456,
+          "sha256": "5ad6f4a1002b8ddeeaa142f1845d8d6890f1d152e59c4fb5e19afe8dcbcc142b"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_tree_tests",
+          "bytes": 34944,
+          "sha256": "3860fd05a5cd91c7cc901d9a978871c2f79fbf010ab446a4f57f207dc3e0b65f"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_unicode_data_tests",
+          "bytes": 166696,
+          "sha256": "f49bad30e9810d54138f26218f9a603162473731c93bdf99e543ea75adc09279"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_unicode_lookup_tests",
+          "bytes": 183384,
+          "sha256": "3d451eae587c99f29163045682f8e08de8d959841bd8da34971dc86734c5f118"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_uri_list_tests",
+          "bytes": 34280,
+          "sha256": "d2e659a0832a61b37765f5ac0e40bb4b105ff4d3ddd556101575d541ebe9ca53"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_value_control_tests",
+          "bytes": 34840,
+          "sha256": "84783a34a3f8ef87a28f1019778d7a582a6f36d13c057890acfa347a66d3886a"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_viewport_tests",
+          "bytes": 34856,
+          "sha256": "67f8a38affa88840956d8cf5a7589870ebec13e61e077a0a4097dbdb1f65ba5d"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_visual_regression_tests",
+          "bytes": 35776,
+          "sha256": "4b57ed6eb976cf83f7325941dc79b97bc036029d9de0019e768666b60a1311e8"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_vulkan_timing_math_tests",
+          "bytes": 33888,
+          "sha256": "a0ce5b6f24f1df13a2fa307e9e61ece0a764a0c62a88bdeac67096455163d36d"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_widget_tests",
+          "bytes": 34384,
+          "sha256": "bdc4e4f7edda37087640aa5e8ee628d7ee138372bab8d0065557a40a0463ebf7"
+        },
+        {
+          "path": "validation-shared-release/build/nexaui_word_tests",
+          "bytes": 34080,
+          "sha256": "c0244aa17019de9c96b83d14f5ec022ded1443837e1b7494d673bace9e033528"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/00_headless/nexaui_headless",
+          "bytes": 3586176,
+          "sha256": "2769ae129a70a1b2711e72b9a20183b79414d8e72f2cff72cf909f8b2ebf2f0b"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/00_hello_window/nexaui_00_hello_window",
+          "bytes": 3586120,
+          "sha256": "98df012e851601bd03a71e7b8ec39cc0c3a56e767f5bdb5237f20c6d5db273c7"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/02_layout_headless/nexaui_layout_headless",
+          "bytes": 3805928,
+          "sha256": "7cf4b6b2507f847d71ca91cbb16242b17db7f62fe1ca99b14d5ad413598e4ddc"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/03_interactive_region/nexaui_interactive_region",
+          "bytes": 3587208,
+          "sha256": "bae29abb121f29575608c36a0e025cea9fb7f82eb8f8fa6fa2b0d512984fa8e5"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/03_layout/nexaui_03_layout",
+          "bytes": 3864352,
+          "sha256": "bbd710b4732a213945d31e622e923a36a6b9a61e195c76ae1a8e8b3fcee05e69"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/04_font_inspect/nexaui_font_inspect",
+          "bytes": 176288,
+          "sha256": "bc3bf4cafe6ed237aaf6a4b440ea2f0a48a8b77eeee53cd558905a20d045b91d"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/04_forms/nexaui_04_forms",
+          "bytes": 3646800,
+          "sha256": "5d65da026941edeadd3d40f931269170a7851edcc6243369eadb81ce8562a96e"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/05_glyph_raster/nexaui_glyph_raster",
+          "bytes": 261792,
+          "sha256": "ff491e23e3cf44b30434726c3820ad9fe5d38a5af636e516917ff3f142f2d9dd"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/05_scroll/nexaui_scroll_example",
+          "bytes": 3621256,
+          "sha256": "b3d58822ae4b2658dd8a43669bc5a44dea2aa24f0cace469696966de802ecfd9"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/06_font_fallback/nexaui_font_fallback",
+          "bytes": 125272,
+          "sha256": "977c52e55565c00771206ae0d4bf64d669690c93540b5e8de30f37ea6c5c6c46"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/06_tables/nexaui_tables_example",
+          "bytes": 3641144,
+          "sha256": "446c2e061883971414cf5d4fe59b6d6970375418e3aeea7d74f7c552680d5f66"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/07_text_editing/nexaui_text_editing_example",
+          "bytes": 3606072,
+          "sha256": "98adfb64ce0361fe040bb35e649a125708a7254c59b4b920cec7ddd116c9c10f"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/07_text_headless/nexaui_text_headless",
+          "bytes": 3586184,
+          "sha256": "6a77268bd6bf2c36be7f749e182bfa188b6c7d133c27d314fd34458256c5acab"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/08_themes/nexaui_themes_example",
+          "bytes": 3606552,
+          "sha256": "fbb657e25b9269947f28de4e25b35d7b76e50ac0775c269b02d61ee7920a48cd"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/09_custom_widget/nexaui_custom_widget",
+          "bytes": 3840520,
+          "sha256": "471915e5e9abd446675b112e1a0b92c4c23d9b1232f8ee5e541defe6fedf3884"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/09_inspector_headless/nexaui_inspector_headless",
+          "bytes": 3607208,
+          "sha256": "d3808cf2cfc2c402125ee3b2e46ea0bf27a02c6ff5c7ed7abb4b6a5d2358e266"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/10_docking_editor/nexaui_docking_editor",
+          "bytes": 3944648,
+          "sha256": "07d3cc08cf4cf37eda1c9fe8a38f214ad88e2dfd85df1f9e24d26a8e973ae10b"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/10_native_clear/nexaui_native_clear",
+          "bytes": 3897664,
+          "sha256": "a1bbe540119a9a2634c213709d7e3e96a7a655581dab96ec5b2fe5e58d54b315"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/12_accessibility/nexaui_accessibility_example",
+          "bytes": 3592336,
+          "sha256": "aeaafd2ead039ca1ffb3c999639d329d0bed2eb4bb959add3522e644bbe0a910"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/13_realtime_plot/nexaui_realtime_plot",
+          "bytes": 3606200,
+          "sha256": "5bb8a38f5cf31f6077692311d1b7161c650d643a66b5a43ad3b6495a42c0154c"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/14_simulation_dashboard/nexaui_simulation_dashboard",
+          "bytes": 3696200,
+          "sha256": "bba7526fbfc9c2e28e05206f4f4a448e8ed6ea2d6e64c4fc39733c777199c610"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/15_3d_viewport_shell/nexaui_3d_viewport_shell",
+          "bytes": 3603976,
+          "sha256": "a00342d2e44ca8a7ba3c2c9e0788146c27040ae9fd4692021e0c692131a40dd7"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/16_text_density/nexaui_text_density",
+          "bytes": 3586624,
+          "sha256": "360ac03930bdb03bb3e3358b1462e03cec28c450a6b2c553a545912b089cb4c8"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/17_widget_text_density/nexaui_widget_text_density",
+          "bytes": 3603880,
+          "sha256": "51d955965dc3147b166fc121f5994af1ce0124b0ea625faa454835e63c9537c8"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/nexacloud/libnexacloud_scene.a",
+          "bytes": 767776,
+          "sha256": "e06b8ce1743eb612fce55381447a88dd00549448d421f73552aa70ec576c5407"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/nexacloud/nexaui_nexacloud",
+          "bytes": 4037232,
+          "sha256": "309bcb6447effe493e997374ad01b811afe3c830137fd330ae7c7b2ab432e56d"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/nexacloud/nexaui_nexacloud_native",
+          "bytes": 4456392,
+          "sha256": "1108bb47bf6a7243a7141cd5fbeb5831279cada0eced0aa492580e1bcaa62a99"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/examples/nexacloud/nexaui_nexacloud_reflow",
+          "bytes": 4100232,
+          "sha256": "fd4613fa387581cb6ad8d10ac401723904a039ae18545d922e78276f4383932d"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/libnexaui.a",
+          "bytes": 7641808,
+          "sha256": "402fb9f6a5780b8c26085e91cf28722993842405d94ac15c4f20001a13b7d800"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/libnexaui_renderer_metal.a",
+          "bytes": 678152,
+          "sha256": "503654e8231a73cce087263d472e639c552dd88840ebed8d1d946bd68827ea08"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_animation_tests",
+          "bytes": 3608888,
+          "sha256": "d09ab0011813d3ef13bba66b63b16f69c0cad8f425582c5b98840029209b5dc4"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_bidi_tests",
+          "bytes": 361344,
+          "sha256": "e9a1ab19ad25b8409477b2f30103ba8cac863ed1ace92ff6b314b75a79769767"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_bidi_type_tests",
+          "bytes": 364344,
+          "sha256": "7172618fe3f1466cb003405fc86b23936cf73701c4465d840a076a9723fa0621"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_bitmap_tests",
+          "bytes": 3589728,
+          "sha256": "3361520eab9c552241d64fc0c8b03b6b15ef6dd60eb7e3b66d23ec8ef44b32f2"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_canvas_cache_tests",
+          "bytes": 107144,
+          "sha256": "2ab3f7fe6061bf144800a0afba725a75ef3ce2e2b63a91e9e2dc07b6a166cac4"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_cloud_component_tests",
+          "bytes": 3609744,
+          "sha256": "b13f6225dc41ea7b922a263eb9c41099e5419a9174dcfe64f8bacd0ecc033bde"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_cmap_tests",
+          "bytes": 143488,
+          "sha256": "c2df587be6bd8669a9076ff684ed2588acdeb32c9e56d9650c75677694067adb"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_color_tests",
+          "bytes": 3631936,
+          "sha256": "d26f326acd40d750c8b15e0ea664dad3ca962a8d5be77d5a64c07b411b298959"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_container_tests",
+          "bytes": 3864520,
+          "sha256": "6d7b27cf64d956bfdc8d08fa5883014d81bd6dc9e42bd6f44bb5706c12145a5f"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_context_text_density_tests",
+          "bytes": 3702768,
+          "sha256": "ebb95aa72807485373a44b13ffe3926d3fe4c682c2073fdd3c5022140849dbd0"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_control_tests",
+          "bytes": 3664776,
+          "sha256": "e4a7d0165a56f0a1e74ff3b7de16a42904803f0c54b9a4cde084d9ea067f32f1"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_design_a_fallback_tests",
+          "bytes": 3709792,
+          "sha256": "d01f27d4f74fb5a086a5b5070a332e1e2539d7993d9a26c6cb022b2d76e25870"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_display_widget_tests",
+          "bytes": 3842136,
+          "sha256": "adfa8c0cd938552867d2032a8815c122c95fd932f7a88934574f11a913bc5274"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_docking_tests",
+          "bytes": 3948856,
+          "sha256": "261c828eae2f658d45a47722b2d54f4292df47e0ea447754033f73366d9f495f"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_font_collection_tests",
+          "bytes": 146896,
+          "sha256": "9228abf0bb3d35b4bb965a0f17576a79cc09d373a4353f4abf10e36ff014ea3f"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_font_mark_probe",
+          "bytes": 856872,
+          "sha256": "0cf86f5bb2f82ca4f65a1584f25c134676a57e5716f8e5603a31f400164cccbb"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_font_tests",
+          "bytes": 144736,
+          "sha256": "a70831e9e18035727ceafde49223f63d37763089fca3bd755bfb8d36d83b19e5"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_glyf_tests",
+          "bytes": 283920,
+          "sha256": "87f2b9292d85c35f27e25e298b3a4a8028fb57d131ab6262349dc0fd9d0114e4"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_glyph_cache_tests",
+          "bytes": 302632,
+          "sha256": "d51cf749d93c41d45edb0f773a32bc7a9954c77f47f48977824474ad19fd8ccc"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_gpos_mark_tests",
+          "bytes": 3785608,
+          "sha256": "fcb99f638e17d10b491156621da70470fa7fbfc3121c1b0a149dd7b18da3a27d"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_gpos_tests",
+          "bytes": 891984,
+          "sha256": "18c1002cf48c1e28429f4e37476574453b40b32d63e29b816bbb46e013bed4f8"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_grapheme_tests",
+          "bytes": 277208,
+          "sha256": "4533a6763bf54c1dcde44d65ed4e753a8f0beeba54c9975c3e104e026b183895"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_gsub_context_tests",
+          "bytes": 958024,
+          "sha256": "040e2affa2445551d651dd04ba89f662fa86f1d42e8c2d962f83f604a641f669"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_gsub_tests",
+          "bytes": 892704,
+          "sha256": "ff80a37b003d5b6a3875908af76bc0e7fcf679d50e5e11f924781ad830d8417d"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_headless_parity_tests",
+          "bytes": 3657520,
+          "sha256": "d16fd3a72522c4dc18febd2b51edc5c130351e0260318b770e9c9cc4bbee4de3"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_input_tests",
+          "bytes": 3609696,
+          "sha256": "55a5519dab640adb3205d55f55e981ffcf83f228cf71a4fd95b5f7d491f28603"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_interaction_tests",
+          "bytes": 3611336,
+          "sha256": "7f3b5a9b14d927b132f59ca16249402edeb84910f9f614c53327ceaf639d75bf"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_kern_tests",
+          "bytes": 123808,
+          "sha256": "f98eca69b17aa5e8aff987cbe42d90d150944ad73f494a6ea3a20462399f745b"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_layout_tests",
+          "bytes": 3990656,
+          "sha256": "bfdb7c3f6a47bdc2525e34438fe4a24e24c0e452b83652209d832801a7ebc1aa"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_line_tests",
+          "bytes": 312560,
+          "sha256": "6353e09a0ad9887c29304c751d3e85963a781e2c0ff737d4928e377dd2648158"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_macos_accessibility_tests",
+          "bytes": 3670016,
+          "sha256": "700c5259d9980909f11e797efe27c18a2d485707e60fa6783f66e6a85a6ccfc1"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_macos_ax_client",
+          "bytes": 73880,
+          "sha256": "05b074e1711d57251f2bbd23788e91d2da7b1b216e60dfbb1d8521b1fb41d39b"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_macos_window_tests",
+          "bytes": 3692584,
+          "sha256": "0c8ed2642dd3446dc4ac4a26999bc15903ad8ed85cbc919a4c7ffbe12fcab626"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_menu_tests",
+          "bytes": 3609568,
+          "sha256": "ac55cb0a474fca364ccee81ae152f1c91c051d971490fa07d3676852219c0f96"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_metal_batch_tests",
+          "bytes": 330840,
+          "sha256": "07422b34c0d1f8521cc99feecbddf5d2f7e86e1072b29f1e24a7ca8d1ea4f997"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_metal_bitmap_tests",
+          "bytes": 126472,
+          "sha256": "372591729946d7fa6cf2aa3d9cdca7a7f2a7e08c52ad641943c8e5e884a43206"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_metal_plan_tests",
+          "bytes": 261112,
+          "sha256": "f4ab010c733f3a44292546c371e59e8db851c94ccc8e473f21ec45b287e1da9a"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_metal_tests",
+          "bytes": 4237584,
+          "sha256": "7385bf72e2b467ce8a62acf416ef11752684810ca0e9b092c5c621c7a19add47"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_metal_timing_tests",
+          "bytes": 92744,
+          "sha256": "aad52d79af7d4f43f2f47b5acc47083e9483b2a802404b0294750632ac7f63bc"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_numeric_field_tests",
+          "bytes": 3625832,
+          "sha256": "5fe08b18c751dc1005abf9e2155929779979c495bc07ea734828349136bc751c"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_numeric_tests",
+          "bytes": 424152,
+          "sha256": "052a20961b0557fabae78dd86048f639345bb1bd2fd8cb1f6fa64d164922450f"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_overlay_tests",
+          "bytes": 3608600,
+          "sha256": "7ea982c7c7454a7a938fdf25da96b70799346a68078746af591e387de7d4e3b5"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_paint_tests",
+          "bytes": 3695392,
+          "sha256": "bcc899a942f64eec89ba194bdc20a63ab08314f535a0ae37a28e1cde45e2327e"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_platform_drop_queue_tests",
+          "bytes": 92288,
+          "sha256": "1579c980fbb1115a9e60a75b982c1ea14b39625ffb2d8017924f9d781e525b75"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_platform_event_queue_tests",
+          "bytes": 3588560,
+          "sha256": "7d25e43ba8e21c59da11fe140b02ca4c17f3265e055eced223dead37f1d89e3e"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_plot_multi_tests",
+          "bytes": 3607928,
+          "sha256": "de66ca434610a7f7ef1385df028a347b555d118e4e512d4a6c4cf227275260c7"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_plot_tests",
+          "bytes": 3609280,
+          "sha256": "95902b639ecb7a89e9f7c63a84c041ab540f64321bc7d1fa93833fe8c30c43eb"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_property_tests",
+          "bytes": 3608216,
+          "sha256": "6087a5de55cb6a391eb8b0a919322b92a54c5eb65c7e079616409d2b9b7c3959"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_raster_tests",
+          "bytes": 216096,
+          "sha256": "c189e4f92a297fc3f2abadbdc744b7607658bc5d047fc4525493ee765bf28b26"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_renderer_backend_tests",
+          "bytes": 179840,
+          "sha256": "904d84ea4cd6bb5ee42d191b98c11258dfed7aa489862547a2c3068199fc04b8"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_scroll_virtual_tests",
+          "bytes": 4001448,
+          "sha256": "84f757588b55f235215b331508a4d17485ad66ed678b8602450270a112854e1c"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_search_tests",
+          "bytes": 3663456,
+          "sha256": "dd16ef85d94ebf2145415e4e3e82724bb46384af3fa718f352436eae1a9d42d4"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_semantics_tests",
+          "bytes": 3672760,
+          "sha256": "53acdcf410756b4f5635e44f8b587a2a6a53fad0c71b6a6e82e98e339cbfb79a"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_series_tests",
+          "bytes": 92208,
+          "sha256": "cd43113eac6573b842c24beb7793de8c229762f801864c15c167a1b8a7acba7f"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_shape_tests",
+          "bytes": 895088,
+          "sha256": "39b885ec8206d1ccb4fbfcda6dbd9bbc5449cfd762b964fa58d6cc911c43de40"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_shapes_tests",
+          "bytes": 3607072,
+          "sha256": "8bb0f2a9741e5335b09f1440f980623710fd1a2cf2f3bbf4073e07ce98ef5860"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_sim_channel_tests",
+          "bytes": 133928,
+          "sha256": "cfb8a85ecd0576128a6d33d593a4ec8e70fb2cbb752cb76e6965add1fee31395"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_snapshot_tests",
+          "bytes": 112024,
+          "sha256": "d63fa474213cdaf7cc24e0541d94567ba7731922c5afe4f42e4d57d68531f623"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_table_tests",
+          "bytes": 3610112,
+          "sha256": "26877a719cd0b1efd26060b9cad35cbda1147d756030187aed694226f62a4bb5"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_telemetry_tests",
+          "bytes": 3629128,
+          "sha256": "49794809e55f918b00d2a6804526cd0f9978fd1e86b8148e9489cc1ffa60da78"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_tests",
+          "bytes": 3633072,
+          "sha256": "e0aa556b923b21f3967bb3437bdc7bca5dbfbf2d4994b5bb91fc2a16e35042c8"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_text_buffer_alloc_tests",
+          "bytes": 402912,
+          "sha256": "cc679b3d93ea334dbb1da0a76605be0e5bb0367ef958b71af0b840ec6c8e8089"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_text_buffer_tests",
+          "bytes": 3677384,
+          "sha256": "3c3af03d058c2e57935c7a6375275f02cfd98366a50a3ce9a90691ee1b1d0b13"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_text_density_tests",
+          "bytes": 3680328,
+          "sha256": "fde459bb29b04e714b4ee13ab3f1a27fe06f75c7c6fb6987a9d487b1e3dace40"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_text_field_tests",
+          "bytes": 3727656,
+          "sha256": "a2989add582c4a522ca88c124fe5fce4359f50aee20c338a05c9a56b22432d38"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_text_layout_tests",
+          "bytes": 3706184,
+          "sha256": "1bb40291c056ab76505fc9fc813b3ae23189378caa0f65227444475e4006f7dd"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_text_layout_work_tests",
+          "bytes": 1064016,
+          "sha256": "24aab0bef2e6fb9c42435518741cfecdc2798e8d1c6c4ef8c48794321bfaed5a"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_text_pointer_tests",
+          "bytes": 3705624,
+          "sha256": "64a796745535af44cda31180b5659d03c87de465875ae707aa411a7a827b0208"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_text_stamp_tests",
+          "bytes": 3606184,
+          "sha256": "ba5847a156fe6fcdfd4895540d61224f3e84dbae6618002fbf1d010dc873cdcf"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_theme_tests",
+          "bytes": 3611776,
+          "sha256": "d845625f52e8c1d67c8baf28b99cd4c581fae7c14d96adf4243199325c7ae3c6"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_transfer_icon_tests",
+          "bytes": 3604968,
+          "sha256": "4f319131c9e15b44e9db70c72ca53ece6f8eafc485ecbbab3f3fc76e6329ea59"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_tree_tests",
+          "bytes": 3609888,
+          "sha256": "1bf13f07166d525df04ef60779eb5dcd5a9de2e9aefcc0c1f6bb56e7b7256560"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_unicode_data_tests",
+          "bytes": 262152,
+          "sha256": "965aa3bd5077c10c0a3a3193ed282c23006d75dcbe636bffefea3d86c399fbf7"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_unicode_lookup_tests",
+          "bytes": 257592,
+          "sha256": "0b7c4fc393a611a1acc912ee55f2840a19abed42b4cfbc509b7f20fc1a7c15f9"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_uri_list_tests",
+          "bytes": 109848,
+          "sha256": "f8654da2a01bfccefdfeb745cd0f76008d8231e4913adb040156b6fe1ee53f57"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_value_control_tests",
+          "bytes": 3610952,
+          "sha256": "13bbc503cd392bdc7fe02457a58a252a856a8e761169c3732067cd19f8c04468"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_viewport_tests",
+          "bytes": 3607368,
+          "sha256": "52c3f67ffba7ef6345984f5f28b376e0d3d1ceb3fa96e72909b21b4d8918faf0"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_visual_regression_tests",
+          "bytes": 3862128,
+          "sha256": "c5b27348cacbdbe31f0e0523863777bc423daf2b2a2be21c14a1120d9406c606"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_vulkan_timing_math_tests",
+          "bytes": 91872,
+          "sha256": "442688e793a91d8ed798078cafa71c907b3ed17fbf9714742e607f911e35d24d"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_widget_tests",
+          "bytes": 3590064,
+          "sha256": "69374f4e8255871274f2ddad1d1391aa9a24a8a66e617b64d79fb3bed4504ccb"
+        },
+        {
+          "path": "validation-static-debug-asan-llvm22/build/nexaui_word_tests",
+          "bytes": 277760,
+          "sha256": "5ae68aaba328f189585a96ee7e5fd9e941b82dacc8e7b6a0b6502c1310d57b27"
+        }
+      ],
+      "scope": "Test-only source overlay and four rebuilt standalone test binaries. Other SDKbinary hashes unchanged; original complete99suite result.json remains historical, two oldRelease tests had inactive assertions. New evidence is only focused2/2 per variant plus counters."
+    }
+  },
+  "countercontrol_mutations": [
+    {
+      "target": "unicode_before",
+      "fault": "unicode",
+      "side": "before",
+      "mutated_file": "unicode-before\\src\\unicode_data.c",
+      "mutated_sha256": "95472821e0c4a19728dac7f8f54c3d3aabcf1ae20901e4a41fbeb3275e8d6f72",
+      "expected_exit": 0
+    },
+    {
+      "target": "unicode_after",
+      "fault": "unicode",
+      "side": "after",
+      "mutated_file": "unicode-after\\src\\unicode_data.c",
+      "mutated_sha256": "95472821e0c4a19728dac7f8f54c3d3aabcf1ae20901e4a41fbeb3275e8d6f72",
+      "expected_exit": 1
+    },
+    {
+      "target": "atomicity_before",
+      "fault": "atomicity",
+      "side": "before",
+      "mutated_file": "atomicity-before\\src\\text_buffer.c",
+      "mutated_sha256": "cb074f47c5b6d4939f0e338e49afd3da5605eaa7f390eaaf8aafc77087a3b7b2",
+      "expected_exit": 0
+    },
+    {
+      "target": "atomicity_after",
+      "fault": "atomicity",
+      "side": "after",
+      "mutated_file": "atomicity-after\\src\\text_buffer.c",
+      "mutated_sha256": "cb074f47c5b6d4939f0e338e49afd3da5605eaa7f390eaaf8aafc77087a3b7b2",
+      "expected_exit": 1
+    },
+    {
+      "target": "scrub_before",
+      "fault": "scrub",
+      "side": "before",
+      "mutated_file": "scrub-before\\src\\secure_zero.h",
+      "mutated_sha256": "a3aaaf8c22bf71471cc3a876ebcbd335ef0026ada68b512becb6f6a02066370d",
+      "expected_exit": 0
+    },
+    {
+      "target": "scrub_after",
+      "fault": "scrub",
+      "side": "after",
+      "mutated_file": "scrub-after\\src\\secure_zero.h",
+      "mutated_sha256": "a3aaaf8c22bf71471cc3a876ebcbd335ef0026ada68b512becb6f6a02066370d",
+      "expected_exit": 1
+    }
+  ],
+  "expected_counter_diagnostics": {
+    "unicode": "nx_ucd_gcb(scalar) == nx_ucd_find",
+    "atomicity": "b->length == s->length && b->anchor == s->anchor && b->cursor == s->cursor",
+    "scrub": "bytes[j] == 0"
+  },
+  "positive_cases": 12,
+  "negative_controls": {
+    "per_platform": {
+      "old_incorrect_successes": 3,
+      "fixed_expected_failures": 3
+    },
+    "platforms": 3
+  },
+  "mac_original_binaries_preserved_locally": [
+    {
+      "path": "validation-shared-release/build/nexaui_unicode_lookup_tests",
+      "before_sha256": "8e4d4a10c6564dc31f00e2af953586e61fac55dd3c6a471a1b4c5d556c067984",
+      "after_sha256": "3d451eae587c99f29163045682f8e08de8d959841bd8da34971dc86734c5f118"
+    },
+    {
+      "path": "validation-shared-release/build/nexaui_text_buffer_alloc_tests",
+      "before_sha256": "cce97bc642f994d4b6643723d127f6c7aedc3636d4484e4c69490877f28a3f6a",
+      "after_sha256": "66f96683b77306475b9695479acb2204a94ec5936967eeb84331d18da78763ca"
+    },
+    {
+      "path": "validation-static-debug-asan-llvm22/build/nexaui_unicode_lookup_tests",
+      "before_sha256": "ba6f299d7a723a35075bedc3c4bf3229e88dd07f949c5056fa15f9bf0e73f1dc",
+      "after_sha256": "0b7c4fc393a611a1acc912ee55f2840a19abed42b4cfbc509b7f20fc1a7c15f9"
+    },
+    {
+      "path": "validation-static-debug-asan-llvm22/build/nexaui_text_buffer_alloc_tests",
+      "before_sha256": "dd9bcac4a7ca4564c5b61eb42e43007d3b8a8975f64d6693e7cb0a4a96e5613c",
+      "after_sha256": "cc679b3d93ea334dbb1da0a76605be0e5bb0367ef958b71af0b840ec6c8e8089"
+    }
+  ],
+  "mac_cleanup": {
+    "campaign_removed": true,
+    "logical_bytes": 10923483,
+    "reusable_platform_updated": true,
+    "new_manifest_sha256": "0add636d314662e88cc62d0eedb38bf115cc38dd021c621c1c7f0dea584218f7",
+    "current_sources_verified": 735
+  },
+  "mac_transfer": {
+    "archive": "release-test-checks-evidence.tar.gz",
+    "bytes": 2756898,
+    "sha256": "a5097423b9a6262f6f67eb8ee014ad34892b022836ad6d217cf5751c8de7b152"
+  },
+  "mac_source_overlay": {
+    "previous_manifest_sha256": "44b358058277ee1cd49bc44ef9c7c524b7cf2e47963e63817bd3a65153ce9425",
+    "current_manifest_sha256": "0add636d314662e88cc62d0eedb38bf115cc38dd021c621c1c7f0dea584218f7",
+    "verified_files": 735,
+    "changes": [
+      "tests/test_unicode_lookup.c",
+      "tests/test_text_buffer_alloc.c",
+      "tests/dependency_audit/CMakeLists.txt"
+    ],
+    "scope": "Update reusable Mac test platform source manifest and only4standalone test executables; all other219SDKartifact hashes unchanged. Full99suite reports remain explicitly historical."
+  },
+  "limits": [
+    "No production/API or timeout/sanitizer change; CHECK evaluates the original expression once, matching active assert behavior.",
+    "Prior MacRelease JUnit98pass/1AXskip remains historical;2cases had inactive checks and are not semantic Releaseproof. Newfocused2/2Release and2/2ASanUBSan are separate evidence, not rerun99suite.",
+    "Original Windows119suite remains118pass/1dependencytimeout; focused dependency fix already1/1on3hosts. No full new119/119 or externalCI claim.",
+    "ExternalAX, physicalIME/MixedDPI/Assistive, WSLg/R01/historicalUIA and separate NexaCloud adoption remain open; no Apppin/source, commits/push/publication/globalsettings changed."
+  ],
+  "independent_followup": {
+    "packet": "v2",
+    "outcome": "InitialP2resolved, no new actionable source findings in scope",
+    "all11file_source_identity_checked": true,
+    "all11files_reviewed_initially": true,
+    "changed2tests_re_reviewed": true,
+    "evidence": "Six focused SDK selections2/2each,18controls with originalfalsegreens and correctspecific failures, mutationpairsourceidentity, Macarchivehash and4savedoriginalbinaries checked",
+    "manifest_sha256": "10ad0b5540112cd4025c69e2a2465d2828835464024863328ddadc020183c40d",
+    "patch_sha256": "846b5c8aa438223d81f5773cba6f3a9d3ca54197462d9e2fb40f614dd7ca873a",
+    "zip_sha256": "b2317bb6ba716605d641ed16fde62796ef96b72c083a88f30e999b55a8ee67a1"
+  }
+}

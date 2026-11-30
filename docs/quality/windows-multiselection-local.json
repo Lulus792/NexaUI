@@ -1,0 +1,1666 @@
+{
+  "at": "2026-10-22T20:13:30.699072+00:00",
+  "base": "5ede5706f71278d8279c9dd0a620a965635dd283",
+  "branch": "codex/multiselection",
+  "worktree": "C:\\Users\\angel\\.codex\\worktrees\\nexaui-edit-value\\NexaUI",
+  "sources": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "25accb8b72a629026f65c886157b60d28b94448529cb515dd7d540e5e7af6938",
+      "bytes": 86761
+    },
+    {
+      "path": "include/nexaui/nexaui.h",
+      "sha256": "18b78fd852df1190a6af59cfa63950733502c39db2dda793f14571d7c23d4cc5",
+      "bytes": 135931
+    },
+    {
+      "path": "src/nexaui.c",
+      "sha256": "5492522493a98c4c12daa7038e03d4cfb2f7b84fb03b7414fdb52c9d42ea65e0",
+      "bytes": 395466
+    },
+    {
+      "path": "src/selection_model.c",
+      "sha256": "daf4df3dc315b726f838e1534e5f36979efac3088672be520c271c8d0ee6d0c7",
+      "bytes": 12489
+    },
+    {
+      "path": "src/selection_model.h",
+      "sha256": "257aba5edc86efdb0ee71d995f0154bb3ad38a2e24f26887f60de5b0159ac270",
+      "bytes": 1835
+    },
+    {
+      "path": "tests/test_selection_model.c",
+      "sha256": "ed8353ded32cb95add8c4eb19f8ac82c124f1d793f2b13c3f232c7cf9b202c54",
+      "bytes": 12273
+    },
+    {
+      "path": "tests/test_multiselection.c",
+      "sha256": "27cb4697518bb5e8ad64a218acc890fa6901cffc37a2589f65ff7adf6caf55dd",
+      "bytes": 16782
+    },
+    {
+      "path": "platform/windows/accessibility.c",
+      "sha256": "5f1674573b3ed6185851aae33a7e1342b02802b7b054eae5bca8b93b581f1e93",
+      "bytes": 69103
+    },
+    {
+      "path": "platform/windows/uia_ids.h",
+      "sha256": "2bf0b6ab077589ece844906e7ffae377b15cefcb54f7ae7d2a5d88fcaa379123",
+      "bytes": 3284
+    },
+    {
+      "path": "tests/test_uia_multi.c",
+      "sha256": "031c855b8a82b8297cad5f305c62ae0166383d86c44f29273f945604ee5afdf0",
+      "bytes": 14430
+    },
+    {
+      "path": "tests/uia_multi_client.c",
+      "sha256": "03da23a3e625223483ebdef7445733edf8255bfc6dd2faf65e79541bb1d68067",
+      "bytes": 15459
+    },
+    {
+      "path": "tests/uia_multi_protocol.h",
+      "sha256": "8fac2a58c1e8b2ca7510897225a4d7f243e3429be470c801aa6a5aa650bab6d6",
+      "bytes": 779
+    },
+    {
+      "path": "docs/concepts/multiselection.md",
+      "sha256": "b40efe4f08b70961c45dbcfdf81ef00e49f073c97676f9479dd1e59a6d245bb8",
+      "bytes": 14939
+    }
+  ],
+  "source_zip_sha256": "e7793f4cccd2647ffbd1f8dc0b2582e781760265b07e0b9ff69122ec51c18d5b",
+  "source_manifest_sha256": "d5f9bb96fa5b08f0f898b4cfb99336179cd2a5eaec58db150111d4b02de7e781",
+  "core": [
+    {
+      "mode": "shared-asan",
+      "cases": [
+        {
+          "name": "nexaui_table",
+          "classname": "nexaui_table",
+          "time": "0.174466",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_text_value",
+          "classname": "nexaui_text_value",
+          "time": "0.311159",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_semantics",
+          "classname": "nexaui_semantics",
+          "time": "0.131225",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_selection_model",
+          "classname": "nexaui_selection_model",
+          "time": "0.138266",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_multiselection",
+          "classname": "nexaui_multiselection",
+          "time": "0.334499",
+          "status": "run"
+        }
+      ],
+      "skips": 0
+    },
+    {
+      "mode": "static-release",
+      "cases": [
+        {
+          "name": "nexaui_table",
+          "classname": "nexaui_table",
+          "time": "0.0719853",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_text_value",
+          "classname": "nexaui_text_value",
+          "time": "0.0738556",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_semantics",
+          "classname": "nexaui_semantics",
+          "time": "0.0980821",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_selection_model",
+          "classname": "nexaui_selection_model",
+          "time": "0.255164",
+          "status": "run"
+        },
+        {
+          "name": "nexaui_multiselection",
+          "classname": "nexaui_multiselection",
+          "time": "0.0760638",
+          "status": "run"
+        }
+      ],
+      "skips": 0
+    }
+  ],
+  "native": [
+    {
+      "package": "shared-asan-native",
+      "mode": "sta",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\Debug\\suite_runner.exe",
+        "sta"
+      ],
+      "runner_pid": 23228,
+      "exit": 0,
+      "seconds": 5.217999999993481,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 23228,
+          "child_pid": 25084,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-23228-6494919571470",
+          "desktop_switch_limit": true,
+          "mode": "sta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 23228,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "shared-asan-native",
+      "mode": "mta",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\Debug\\suite_runner.exe",
+        "mta"
+      ],
+      "runner_pid": 12988,
+      "exit": 0,
+      "seconds": 4.35999999998603,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 12988,
+          "child_pid": 34908,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-12988-6494970818753",
+          "desktop_switch_limit": true,
+          "mode": "mta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 12988,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "shared-asan-native",
+      "mode": "owned",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\Debug\\suite_runner.exe",
+        "owned"
+      ],
+      "runner_pid": 11508,
+      "exit": 0,
+      "seconds": 4.01500000001397,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 11508,
+          "child_pid": 10012,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-11508-6495014272316",
+          "desktop_switch_limit": true,
+          "mode": "owned"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 11508,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "static-release-native",
+      "mode": "sta",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\Debug\\suite_runner.exe",
+        "sta"
+      ],
+      "runner_pid": 22956,
+      "exit": 0,
+      "seconds": 1.7190000000409782,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 22956,
+          "child_pid": 19096,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-22956-6495139071600",
+          "desktop_switch_limit": true,
+          "mode": "sta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 22956,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "static-release-native",
+      "mode": "mta",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\Debug\\suite_runner.exe",
+        "mta"
+      ],
+      "runner_pid": 15748,
+      "exit": 0,
+      "seconds": 1.3900000000139698,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 15748,
+          "child_pid": 22932,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-15748-6495155860029",
+          "desktop_switch_limit": true,
+          "mode": "mta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 15748,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "static-release-native",
+      "mode": "owned",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\Debug\\suite_runner.exe",
+        "owned"
+      ],
+      "runner_pid": 29664,
+      "exit": 0,
+      "seconds": 1.375,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 29664,
+          "child_pid": 15832,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-29664-6495169591846",
+          "desktop_switch_limit": true,
+          "mode": "owned"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 29664,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    }
+  ],
+  "regression": [
+    {
+      "package": "shared-asan-value",
+      "mode": "sta",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\Debug\\suite_runner.exe",
+        "sta"
+      ],
+      "runner_pid": 6224,
+      "exit": 0,
+      "seconds": 4.687999999965541,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 6224,
+          "child_pid": 18284,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-6224-6495426640131",
+          "desktop_switch_limit": true,
+          "mode": "sta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 6224,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "shared-asan-value",
+      "mode": "mta",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\Debug\\suite_runner.exe",
+        "mta"
+      ],
+      "runner_pid": 11652,
+      "exit": 0,
+      "seconds": 3.75,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 11652,
+          "child_pid": 9904,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-11652-6495472886132",
+          "desktop_switch_limit": true,
+          "mode": "mta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 11652,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "shared-asan-value",
+      "mode": "owned",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\Debug\\suite_runner.exe",
+        "owned"
+      ],
+      "runner_pid": 21316,
+      "exit": 0,
+      "seconds": 3.875,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 21316,
+          "child_pid": 3596,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-21316-6495510439870",
+          "desktop_switch_limit": true,
+          "mode": "owned"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 21316,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "shared-asan-regression",
+      "mode": "sta",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_runner.exe",
+        "sta"
+      ],
+      "runner_pid": 33084,
+      "exit": 0,
+      "seconds": 4.125,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 33084,
+          "child_pid": 19676,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-33084-6495633346997",
+          "desktop_switch_limit": true,
+          "mode": "sta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 33084,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "shared-asan-regression",
+      "mode": "mta",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_runner.exe",
+        "mta"
+      ],
+      "runner_pid": 17504,
+      "exit": 0,
+      "seconds": 3.5,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 17504,
+          "child_pid": 13496,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-17504-6495674318272",
+          "desktop_switch_limit": true,
+          "mode": "mta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 17504,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "shared-asan-regression",
+      "mode": "owned",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_runner.exe",
+        "owned"
+      ],
+      "runner_pid": 8084,
+      "exit": 0,
+      "seconds": 3.187000000034459,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 8084,
+          "child_pid": 1496,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-8084-6495709153222",
+          "desktop_switch_limit": true,
+          "mode": "owned"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 8084,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "shared-asan-regression",
+      "mode": "design",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_runner.exe",
+        "design"
+      ],
+      "runner_pid": 12496,
+      "exit": 0,
+      "seconds": 0.7809999999590218,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 12496,
+          "child_pid": 36260,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-12496-6495741027953",
+          "desktop_switch_limit": true,
+          "mode": "design"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 12496,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "static-release-value",
+      "mode": "sta",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\Debug\\suite_runner.exe",
+        "sta"
+      ],
+      "runner_pid": 33120,
+      "exit": 0,
+      "seconds": 3.01500000001397,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 33120,
+          "child_pid": 11184,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-33120-6495837438994",
+          "desktop_switch_limit": true,
+          "mode": "sta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 33120,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "static-release-value",
+      "mode": "mta",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\Debug\\suite_runner.exe",
+        "mta"
+      ],
+      "runner_pid": 25200,
+      "exit": 0,
+      "seconds": 2.890999999945052,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 25200,
+          "child_pid": 35708,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-25200-6495867235284",
+          "desktop_switch_limit": true,
+          "mode": "mta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 25200,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "static-release-value",
+      "mode": "owned",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\Debug\\suite_runner.exe",
+        "owned"
+      ],
+      "runner_pid": 11800,
+      "exit": 0,
+      "seconds": 2.859000000054948,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 11800,
+          "child_pid": 28160,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-11800-6495896179837",
+          "desktop_switch_limit": true,
+          "mode": "owned"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 11800,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "static-release-regression",
+      "mode": "sta",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_runner.exe",
+        "sta"
+      ],
+      "runner_pid": 14676,
+      "exit": 0,
+      "seconds": 1.2660000000614673,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 14676,
+          "child_pid": 38388,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-14676-6495994029015",
+          "desktop_switch_limit": true,
+          "mode": "sta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 14676,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "static-release-regression",
+      "mode": "mta",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_runner.exe",
+        "mta"
+      ],
+      "runner_pid": 37440,
+      "exit": 0,
+      "seconds": 1.0939999999245629,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 37440,
+          "child_pid": 17780,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-37440-6496006358680",
+          "desktop_switch_limit": true,
+          "mode": "mta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 37440,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "static-release-regression",
+      "mode": "owned",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_runner.exe",
+        "owned"
+      ],
+      "runner_pid": 25520,
+      "exit": 0,
+      "seconds": 1.0940000000409782,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 25520,
+          "child_pid": 26368,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-25520-6496017405084",
+          "desktop_switch_limit": true,
+          "mode": "owned"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 25520,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    },
+    {
+      "package": "static-release-regression",
+      "mode": "design",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_runner.exe",
+        "design"
+      ],
+      "runner_pid": 27568,
+      "exit": 0,
+      "seconds": 0.4059999999590218,
+      "rows": [
+        {
+          "stage": "launch",
+          "runner_pid": 27568,
+          "child_pid": 15976,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-27568-6496028393829",
+          "desktop_switch_limit": true,
+          "mode": "design"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 27568,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ]
+    }
+  ],
+  "negative_controls": [
+    {
+      "control": "prior-provider",
+      "exit": 1,
+      "seconds": 0.6720000000204891,
+      "same_final_host_client_exe_pdb": true,
+      "expected_primary_check": "p failed",
+      "observed": true,
+      "source": null,
+      "dll_sha256": "d730487b2c218754e9bac18941e215a012e2486a5c46d6b17c71da23ef80c4ee",
+      "desktop_receipts": [
+        {
+          "stage": "launch",
+          "runner_pid": 15268,
+          "child_pid": 20900,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-15268-6496589386204",
+          "desktop_switch_limit": true,
+          "mode": "sta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 15268,
+          "child_exit": 1,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ],
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\negative-prior-provider\\sta-15268.stderr"
+    },
+    {
+      "control": "truncated-set",
+      "exit": 1,
+      "seconds": 1.109000000054948,
+      "same_final_host_client_exe_pdb": true,
+      "expected_primary_check": "actual==mask",
+      "observed": true,
+      "source": {
+        "before": "5f1674573b3ed6185851aae33a7e1342b02802b7b054eae5bca8b93b581f1e93",
+        "after": "ae2fd5332d5d4ebbfa13aa740495aa7c03223d1916f921fc78f9a4597219f0a8"
+      },
+      "dll_sha256": "3317e08fcb4970699711ae0f4dd510ad9751dc0ffb6bdec5f21d03bb4530c606",
+      "desktop_receipts": [
+        {
+          "stage": "launch",
+          "runner_pid": 12504,
+          "child_pid": 21468,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-12504-6496788922076",
+          "desktop_switch_limit": true,
+          "mode": "sta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 12504,
+          "child_exit": 1,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ],
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\negative-truncated-set\\sta-12504.stderr"
+    },
+    {
+      "control": "revoked-lease",
+      "exit": 1,
+      "seconds": 3.687000000034459,
+      "same_final_host_client_exe_pdb": true,
+      "expected_primary_check": "r.list_mask==(mutations[i]==MULTI_REPLACE_MODEL?0u:1u)",
+      "observed": true,
+      "source": {
+        "before": "5f1674573b3ed6185851aae33a7e1342b02802b7b054eae5bca8b93b581f1e93",
+        "after": "318ddccf29131b4e7ef91b6da8ae985f61ba4a4b08a78acfb4b1ee3b8b9577af"
+      },
+      "dll_sha256": "ee1cc8588ab5705f4119273db0030d253dc95b29f43d0c11ddf789e63ad75640",
+      "desktop_receipts": [
+        {
+          "stage": "launch",
+          "runner_pid": 7916,
+          "child_pid": 23540,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-7916-6496996305491",
+          "desktop_switch_limit": true,
+          "mode": "sta"
+        },
+        {
+          "stage": "terminal",
+          "runner_pid": 7916,
+          "child_exit": 1,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 4,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      ],
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\negative-revoked-lease\\sta-7916.stderr"
+    }
+  ],
+  "installed_consumers": [
+    {
+      "mode": "shared-asan",
+      "stage": "install",
+      "command": [
+        "cmake",
+        "--install",
+        "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan",
+        "--config",
+        "Debug",
+        "--prefix",
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-install"
+      ],
+      "exit": 0,
+      "seconds": 0.09299999999348074
+    },
+    {
+      "mode": "shared-asan",
+      "stage": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "D:\\NexaUI\\out\\multiselection-native-v2\\installed-consumer",
+        "-B",
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-consumer",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-T",
+        "v143,version=14.38.33130",
+        "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+        "-DCMAKE_PREFIX_PATH=D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-install",
+        "-DCMAKE_C_FLAGS=/fsanitize=address",
+        "-DCMAKE_C_FLAGS_DEBUG=/Zi /Ob0 /Od"
+      ],
+      "exit": 0,
+      "seconds": 3.202999999979511
+    },
+    {
+      "mode": "shared-asan",
+      "stage": "build",
+      "command": [
+        "cmake",
+        "--build",
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-consumer",
+        "--config",
+        "Debug",
+        "--parallel",
+        "2"
+      ],
+      "exit": 0,
+      "seconds": 1.9540000000270084
+    },
+    {
+      "mode": "shared-asan",
+      "stage": "run",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-consumer\\Debug\\consumer.exe"
+      ],
+      "exit": 0,
+      "seconds": 0.14000000001396984
+    },
+    {
+      "mode": "static-release",
+      "stage": "install",
+      "command": [
+        "cmake",
+        "--install",
+        "D:\\NexaUI\\out\\multiselection-native-v1\\static-release",
+        "--config",
+        "Release",
+        "--prefix",
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-install"
+      ],
+      "exit": 0,
+      "seconds": 0.10999999998603016
+    },
+    {
+      "mode": "static-release",
+      "stage": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "D:\\NexaUI\\out\\multiselection-native-v2\\installed-consumer",
+        "-B",
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-consumer",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-T",
+        "v143,version=14.38.33130",
+        "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+        "-DCMAKE_PREFIX_PATH=D:\\NexaUI\\out\\multiselection-native-v2\\static-release-install"
+      ],
+      "exit": 0,
+      "seconds": 3.312000000034459
+    },
+    {
+      "mode": "static-release",
+      "stage": "build",
+      "command": [
+        "cmake",
+        "--build",
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-consumer",
+        "--config",
+        "Release",
+        "--parallel",
+        "2"
+      ],
+      "exit": 0,
+      "seconds": 2.468999999924563
+    },
+    {
+      "mode": "static-release",
+      "stage": "run",
+      "command": [
+        "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-consumer\\Debug\\consumer.exe"
+      ],
+      "exit": 0,
+      "seconds": 0.125
+    }
+  ],
+  "program_pdb_proof": [
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_selection_model_tests.exe",
+      "exe_sha256": "679f6dc15e0757beee2ad6a33a353f09c6d9081fd86ec0bde5b25c7285a208ac",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_selection_model_tests.pdb",
+      "pdb_sha256": "1e1d48ab751e21d86ffb7befb72a79e474be1acb5d09dd73507f525ecf4db2b6",
+      "RSDS": {
+        "guid_bytes": "9e3341045a903e49959ceb1080db4247",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_selection_model_tests.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_multiselection_tests.exe",
+      "exe_sha256": "a8a2b72b6f21072dbd2dea44abcc6e6b4f939c38704a4072b9c1c2afb2709061",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_multiselection_tests.pdb",
+      "pdb_sha256": "7bc20bcb251210c3383bb745b62a2bdac49a28fe58d191a15758bb31897b7bac",
+      "RSDS": {
+        "guid_bytes": "d33f6bf829e14d49b59017f9c86c12d3",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_multiselection_tests.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_semantics_tests.exe",
+      "exe_sha256": "99cea969070c63ce32a180940bae3bdd025f6930bb6ae5c1a6ecdcda82b6d83f",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_semantics_tests.pdb",
+      "pdb_sha256": "f134ddf31758ceb4b66a9130c80a785c10b08faca4e355b4af99c8e3b3b48a8a",
+      "RSDS": {
+        "guid_bytes": "dee09137af37f44882ccaf5d7007ea4b",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_semantics_tests.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_table_tests.exe",
+      "exe_sha256": "65ee36c79dbcb42a7dbab20da63bfb65286df214d0029c3ac3eb9792b579cb4d",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_table_tests.pdb",
+      "pdb_sha256": "e71b161c8b51825019bbd5508bb8edb77ba3d946cd3c7e23b249e4ea1110ea7c",
+      "RSDS": {
+        "guid_bytes": "ebe9a78afbb3cc49a890ecb098becf13",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_table_tests.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_text_value_tests.exe",
+      "exe_sha256": "ffa7fc2c88c12a662acfdc15a4d295376b34a931a208e3acba996f358a7cfb72",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_text_value_tests.pdb",
+      "pdb_sha256": "d0690eef0fbbac69b83afe71591c50de03989d4e18da57e25d4de59ffd4d7443",
+      "RSDS": {
+        "guid_bytes": "2e96bc190c69004fb35627da087b9c4c",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\Debug\\nexaui_text_value_tests.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-consumer\\Debug\\consumer.exe",
+      "exe_sha256": "2f2cbebc3db8f7e517f05f7f0827db9e83affba7fee3a1683e493d9bd4bc40e1",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-consumer\\Debug\\consumer.pdb",
+      "pdb_sha256": "4176f7915625102797ff78137d7349921673a2b54c8ccc35299eff2601f79c4b",
+      "RSDS": {
+        "guid_bytes": "823493e28ca8d743ae991caec6446f35",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-consumer\\Debug\\consumer.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_selection_model_tests.exe",
+      "exe_sha256": "f896804ad5b3335934678fd222532381777a1684c80f9945524c8d6e507a0be1",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_selection_model_tests.pdb",
+      "pdb_sha256": "acc213231a9c27bd3b5f71f5fb1b6bbe70b12aa2d51b078c112e7f95daef81f3",
+      "RSDS": {
+        "guid_bytes": "7db22e53bbb54e4b8cd169c68fe32342",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_selection_model_tests.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_multiselection_tests.exe",
+      "exe_sha256": "61b013600a04376590bb687f90c3bf799c46a1ee18fe78e6154cbd08ebae8a5f",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_multiselection_tests.pdb",
+      "pdb_sha256": "52eb6b25971f508710e5cfbe7687b922de3755f5e872340fe228c541203131ed",
+      "RSDS": {
+        "guid_bytes": "1aab65ca89360a40b2c409289fde4d4c",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_multiselection_tests.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_semantics_tests.exe",
+      "exe_sha256": "0da7f10badf10e29e1b72a93bd16f37161c569b168fee4e3afefc3dee869ad33",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_semantics_tests.pdb",
+      "pdb_sha256": "5b67aaecec4eba01f71649d8a15f662235186963570382846f1e0a51e0660dab",
+      "RSDS": {
+        "guid_bytes": "1d0b196b7b393442843bbdf068052541",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_semantics_tests.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_table_tests.exe",
+      "exe_sha256": "995a94e6e3f066804426ec6a5308d8e0bcd2727c1591035cf7ae6c71b9ccbc37",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_table_tests.pdb",
+      "pdb_sha256": "a33c7b880e540b5abeee79dc5bbc166212d841697bf47d07ca7e35b64e35842f",
+      "RSDS": {
+        "guid_bytes": "43642e6f25347448bef6f0c90b6423f1",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_table_tests.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_text_value_tests.exe",
+      "exe_sha256": "845a99260577983fa584e4105e2deda4985b844067a085b4fd4687d9fc4876c4",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_text_value_tests.pdb",
+      "pdb_sha256": "c6f5c3f0f3193123ee43a12ced9861225aff550d577f75456d38b25c53724953",
+      "RSDS": {
+        "guid_bytes": "b0e52c92e01fba4a973b2fc1c98ec1db",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\Release\\nexaui_text_value_tests.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-consumer\\Debug\\consumer.exe",
+      "exe_sha256": "c1f5b7be8b4e00baaed43e743a67dbaa31eac001a56277f75c2fb8d3c203bb24",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-consumer\\Debug\\consumer.pdb",
+      "pdb_sha256": "15f696c6da642e3116237a3191e3913e9c28d26df54efdd50ae041a20d2b0261",
+      "RSDS": {
+        "guid_bytes": "436825781e1f7a428265f6ac7340cd03",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-consumer\\Debug\\consumer.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\Debug\\suite_host.exe",
+      "exe_sha256": "b4040ab969dea40b4d6b0861903fb0c1be46458f9ed23fe3b3c2203558ba0292",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\Debug\\suite_host.pdb",
+      "pdb_sha256": "9ed74d4c4ecd9fbff2bd30e1439d0933a72d18dea2547251d6df04a17c6035f6",
+      "RSDS": {
+        "guid_bytes": "a5522f34a1eb694ab9b21a6f6b4147b6",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\Debug\\suite_host.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\Debug\\suite_client.exe",
+      "exe_sha256": "9352c57abc09f752ddb0899c87aaa73e1a8f06faae1058cf764bffb501d06e2c",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\Debug\\suite_client.pdb",
+      "pdb_sha256": "788c720549de5e14694cc3df63fef60cc5e76e28507f9b438692a6e84250dff0",
+      "RSDS": {
+        "guid_bytes": "b9ea0b7a8d8c6449899d45de44eaa0d5",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\Debug\\suite_client.pdb"
+      },
+      "client_system_libraries_only": true
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\Debug\\suite_runner.exe",
+      "exe_sha256": "67ab8de1d67a17b06f2bfd85c0b79a630f87f6ae0a2bdef658119182e3898d14",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\Debug\\suite_runner.pdb",
+      "pdb_sha256": "d5d4909d3f5ea168486eeb3079de3e045291342c4dd47b32c6759ca84d9f8eff",
+      "RSDS": {
+        "guid_bytes": "09736cfdce704b448151368eedf2078c",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\Debug\\suite_runner.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_host.exe",
+      "exe_sha256": "54d3ee6d4875a96e89b0dc5253c7cde6849954fe53c3952075eb50297a4e55cf",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_host.pdb",
+      "pdb_sha256": "b1cf07970dbf1840bfcea740c998e3599c0569f504e1a0777abe38b0e857b949",
+      "RSDS": {
+        "guid_bytes": "10dc7ecd38e3004e9bc29c4b045363b2",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_host.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_client.exe",
+      "exe_sha256": "552d3ae8b8dc2e468a0a0ae66ae840312faa5df75badbb5ff3f94f24b6985b1e",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_client.pdb",
+      "pdb_sha256": "4365890a48a4bc14f1cfab23a6fcc783913fc3a8c18f13a9718a795c49f3e44a",
+      "RSDS": {
+        "guid_bytes": "a7aee0ead44598499afa61da8dba5850",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_client.pdb"
+      },
+      "client_system_libraries_only": true
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_runner.exe",
+      "exe_sha256": "f0e0fe2b6185b1cd4dcb5aa3a06bb868d22005c776cf3cfa74ac4398c25e302b",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_runner.pdb",
+      "pdb_sha256": "74f74c89d747a15832d4349063aebb81c189026517817209184ed43200698419",
+      "RSDS": {
+        "guid_bytes": "ba2a1a5f2af72d47a7683ad4b7ac01d0",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\Debug\\suite_runner.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\Debug\\suite_host.exe",
+      "exe_sha256": "0d2601daa351151e8384b6a9cd1fb24f0d50dde36d27c7f5830bd5ed9804b7f4",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\Debug\\suite_host.pdb",
+      "pdb_sha256": "06fede42d1ad170e114c9ff9340a9fa08568220ce9c6775257e1638b8293a9e5",
+      "RSDS": {
+        "guid_bytes": "de8c1de412a9cb428243733c5f61be8c",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\Debug\\suite_host.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\Debug\\suite_client.exe",
+      "exe_sha256": "5377834b6ec15c79fa6d9e125bbbd8c500f863c4de2835a641ad586785bd9773",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\Debug\\suite_client.pdb",
+      "pdb_sha256": "55cd9ea4ab9cbb0ae5686786d9ec18efee0b6fe713adc0d0150ecefd32c58d0c",
+      "RSDS": {
+        "guid_bytes": "90d8d7ecee712242bb1695b322850ecf",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\Debug\\suite_client.pdb"
+      },
+      "client_system_libraries_only": true
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\Debug\\suite_runner.exe",
+      "exe_sha256": "86fe1bc9517928a83b9661020a705e8e0322d2f62d93a42aca5cd62e4c4188dc",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\Debug\\suite_runner.pdb",
+      "pdb_sha256": "af59eed0ef2a8ec33d8614b4d0a2c559b75059a8cce65c0b2dfa24bded44efe8",
+      "RSDS": {
+        "guid_bytes": "87c7b080711fac49ad020fa42a67c6a3",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\Debug\\suite_runner.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\Debug\\suite_host.exe",
+      "exe_sha256": "dec08a24b4e8cbc7887d78f131baddf4f6dd1089b83b8a2d22bb0c0717add09b",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\Debug\\suite_host.pdb",
+      "pdb_sha256": "ec350392b2c64aae500c5459109b8f233e2ed3bb1add0000b2bdbc43136d773b",
+      "RSDS": {
+        "guid_bytes": "91b22c3f05b5e14dbb5ee4261bbb592f",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\Debug\\suite_host.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\Debug\\suite_client.exe",
+      "exe_sha256": "43c525be8e1360d62ebcfb527d08c8445c8728b4f6d068cdb8744202c3640000",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\Debug\\suite_client.pdb",
+      "pdb_sha256": "22f1c86b42038beee4a52e4f2fcfbeb7115769ae343904a2bb4cba77e345943d",
+      "RSDS": {
+        "guid_bytes": "19ee174754de2142acfd717909db4d5f",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\Debug\\suite_client.pdb"
+      },
+      "client_system_libraries_only": true
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\Debug\\suite_runner.exe",
+      "exe_sha256": "c58055a98c6bcb2f730fa9c4f9cbdb433c1411852350874d340a72f6decb9d20",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\Debug\\suite_runner.pdb",
+      "pdb_sha256": "fe6735c38ff66a19c14487e49f1f7fa41e83c9aaa50a36466cbe34ace382ae3d",
+      "RSDS": {
+        "guid_bytes": "dc349c83c3840941912ef87d1a4261b8",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\Debug\\suite_runner.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_host.exe",
+      "exe_sha256": "0b63fc82c7a34cbbd355eddc1de42d138cb6e36c24c5cb6afcf52abdb4a2ded5",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_host.pdb",
+      "pdb_sha256": "e33386f7ee945bbdbd5914a04feef6fe6d6e45cd7c36facc6f02526654699b4b",
+      "RSDS": {
+        "guid_bytes": "855e586713fbd144ab2e51d82d5c6c4f",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_host.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_client.exe",
+      "exe_sha256": "c40f40fe6cd0502fb612a0169f84bc51dec2e85bb5aea2156356bc16d94b8d8c",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_client.pdb",
+      "pdb_sha256": "53448651671bb07e54e19da986f73adbd8f8bcb249f7912f0d8ebe884d8fb2de",
+      "RSDS": {
+        "guid_bytes": "dbff500d5b9d6448851949c216211a24",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_client.pdb"
+      },
+      "client_system_libraries_only": true
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_runner.exe",
+      "exe_sha256": "516093a38be559a3fce8e6cfedf88a58ac284bbdefa9c2f7f27c09be385b8899",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_runner.pdb",
+      "pdb_sha256": "81f7ed4d91b3f14b9b6b37643fe5246ee28315cd4ddc0cc572ef36f940bfa1e0",
+      "RSDS": {
+        "guid_bytes": "a451d7ad24f49048921b909238685a81",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\Debug\\suite_runner.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\Debug\\suite_host.exe",
+      "exe_sha256": "017d741186bcceafca743c5b7f64d451895f6b812453cc0b70819f5b68064ed9",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\Debug\\suite_host.pdb",
+      "pdb_sha256": "51cd7b852c8b92aaeb6bec26436ac6137789c0deec8a764ea9e80a3030e08ffd",
+      "RSDS": {
+        "guid_bytes": "4e94ca1ec1ee6443bd3acbff703addc0",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\Debug\\suite_host.pdb"
+      },
+      "client_system_libraries_only": false
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\Debug\\suite_client.exe",
+      "exe_sha256": "56a6c40d240504dc17fa678e0abe1e2214aa59cea591d1b774e2dcd6340673f2",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\Debug\\suite_client.pdb",
+      "pdb_sha256": "cba4697aa43454d52394f5b58f0453a62d6fda4a5d41f5c994450cd8f095a6d0",
+      "RSDS": {
+        "guid_bytes": "e187ef62981320478b1badf8fc906668",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\Debug\\suite_client.pdb"
+      },
+      "client_system_libraries_only": true
+    },
+    {
+      "exe": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\Debug\\suite_runner.exe",
+      "exe_sha256": "df7f676db3a96866ff201cf5c3c668b9f48d5db8db739faadb7e425c5d5a52b8",
+      "pdb": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\Debug\\suite_runner.pdb",
+      "pdb_sha256": "0512375d46be987f29c802c7862abb73e701ae7dc8f4523130189635b0add6a6",
+      "RSDS": {
+        "guid_bytes": "e8ae926cc2af86439a6689d145766f7c",
+        "pdb_path": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\Debug\\suite_runner.pdb"
+      },
+      "client_system_libraries_only": false
+    }
+  ],
+  "compiler_tlogs": [
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\nexaui_selection_model_tests.dir\\Debug\\nexaui_s.A6B81646.tlog\\CL.command.1.tlog",
+      "sha256": "dfe036d45994b687713313dc69870c77e759b4253c22f7268416ae771573c05a",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\nexaui_multiselection_tests.dir\\Debug\\nexaui_m.D5FACEF9.tlog\\CL.command.1.tlog",
+      "sha256": "a04706145844b8fdd37d2d55ee8165c7a169019591afe1425bb2b87c550750f1",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\nexaui_semantics_tests.dir\\Debug\\nexaui_s.3FD688A1.tlog\\CL.command.1.tlog",
+      "sha256": "690d006114ed5035aa4bc823eff6aabac71fd6ba41a5899bb0c72e68ec100c9d",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\nexaui_table_tests.dir\\Debug\\nexaui_t.DB913F7B.tlog\\CL.command.1.tlog",
+      "sha256": "af9314e3f99f02e0f09a7484e99056969e36bec7c9363442aaea8631d85a477c",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v1\\shared-asan\\nexaui_text_value_tests.dir\\Debug\\nexaui_t.1A43C2E3.tlog\\CL.command.1.tlog",
+      "sha256": "d7ebb194296050c4832de7c3a2e74ec9063a43a98c7a1e8afdd28003ec33d8b1",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-consumer\\consumer.dir\\Debug\\consumer.tlog\\CL.command.1.tlog",
+      "sha256": "8e27118ec81e4c1397aba442ae55783e6bd56b2f30496e7d0b1abe86f170d663",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\nexaui_selection_model_tests.dir\\Release\\nexaui_s.F40F09AB.tlog\\CL.command.1.tlog",
+      "sha256": "7ab7956490038253434169dce76a2fcc25061294c29043f5dc91e109523b1f80",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\nexaui_multiselection_tests.dir\\Release\\nexaui_m.77B29973.tlog\\CL.command.1.tlog",
+      "sha256": "b29f8cdc8d2aa5b4c2ba38b6b5d7b073493ed2d5281475ac0df2c8219c293a24",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\nexaui_semantics_tests.dir\\Release\\nexaui_s.290D4B94.tlog\\CL.command.1.tlog",
+      "sha256": "f4e2c385e55cbd08106fd4f4e0a2053729a47b03f122af4b022cc9d5a691b7b1",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\nexaui_table_tests.dir\\Release\\nexaui_t.30F0C717.tlog\\CL.command.1.tlog",
+      "sha256": "638feaabcff9f5d9adc94684ac9295b6fba53aa5cd2d6207aa2b9674e5d72179",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v1\\static-release\\nexaui_text_value_tests.dir\\Release\\nexaui_t.7A90C6FB.tlog\\CL.command.1.tlog",
+      "sha256": "4ce28d4aae3f2d6e8610833103a08e10157bb0721bfa604595941ff6a3541008",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-consumer\\consumer.dir\\Release\\consumer.tlog\\CL.command.1.tlog",
+      "sha256": "d9ed0987438a17806c387ccedc8601584c79a00322a5b476633a0256e9f580c7",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\suite_host.dir\\Debug\\suite_host.tlog\\CL.command.1.tlog",
+      "sha256": "c68e39c1359a26981b3cc08f729411c0cb4be286f37dd175794c95022700c9f7",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\suite_client.dir\\Debug\\suite_client.tlog\\CL.command.1.tlog",
+      "sha256": "a136fb30b8a7f0712d49c1b65ac0930b294eec7543e4a3c60c4e4156b2cd4205",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-native\\build\\suite_runner.dir\\Debug\\suite_runner.tlog\\CL.command.1.tlog",
+      "sha256": "f6fef92e5d1140a2ececa42862e8c649426066af45c79f79d8a2308e36ac39c5",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\suite_host.dir\\Debug\\suite_host.tlog\\CL.command.1.tlog",
+      "sha256": "d5cb2e5047526e0a7c8e817f36de2223e41ee3defd155ece6702dd33eba260d0",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\suite_client.dir\\Debug\\suite_client.tlog\\CL.command.1.tlog",
+      "sha256": "453dd551a55fa4ccf4f70cf91f032e30c07b52177333ab77b42e12b8ad1b731f",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-regression\\build\\suite_runner.dir\\Debug\\suite_runner.tlog\\CL.command.1.tlog",
+      "sha256": "3082ab2beb7825a4226ad8d2166c6d19a25c73048ecece591462831790628969",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\suite_host.dir\\Debug\\suite_host.tlog\\CL.command.1.tlog",
+      "sha256": "c5df06dfdbf32c3ee09793550d9ffcb35d8dee05dd2d48190c7e6145b767cec7",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\suite_client.dir\\Debug\\suite_client.tlog\\CL.command.1.tlog",
+      "sha256": "e12a72eaf61d7dfa9155ebc9387dd1e810268c27cea1cb8f21a9a4d37f5f1a9d",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\shared-asan-value\\build\\suite_runner.dir\\Debug\\suite_runner.tlog\\CL.command.1.tlog",
+      "sha256": "f7a3e9a659500449f96eb374a74f8bd9d87cad4ede9ac74f137fe47be3ef728d",
+      "C17": true,
+      "ASan": true,
+      "O2_NDEBUG": false
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\suite_host.dir\\Release\\suite_host.tlog\\CL.command.1.tlog",
+      "sha256": "43328a47d313bb01ccdcd3f2e86f3a9bc442d09fb769d9ee6a9372cc6d71124e",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\suite_client.dir\\Release\\suite_client.tlog\\CL.command.1.tlog",
+      "sha256": "4cc46d4f3658a1d17dc1a7ada1a79b70bdcfcfe337a89e7cfb5561b75ec1f41a",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-native\\build\\suite_runner.dir\\Release\\suite_runner.tlog\\CL.command.1.tlog",
+      "sha256": "fe717611ddf4db173b65fe5a76086f77bdd20c2bda53b5634647a4802c7c0d8d",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\suite_host.dir\\Release\\suite_host.tlog\\CL.command.1.tlog",
+      "sha256": "acc28a28a4862eba9308fbb1858141e375faaf4694d8c060f2edb0bb317f021a",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\suite_client.dir\\Release\\suite_client.tlog\\CL.command.1.tlog",
+      "sha256": "432c20ea2e2f2d02d69ee2f103b0d678cd779ca92b50f49c891752aac923f18e",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-regression\\build\\suite_runner.dir\\Release\\suite_runner.tlog\\CL.command.1.tlog",
+      "sha256": "bf5d81ddb3090f805f776072c87f727d5e51b7b84ebd01a8c9ee56f8bbee28cc",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\suite_host.dir\\Release\\suite_host.tlog\\CL.command.1.tlog",
+      "sha256": "3cc56b1bb2fcd91cfaa9b86292a18899fd1be2c0fbbca19751ac8ce1039b22a2",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\suite_client.dir\\Release\\suite_client.tlog\\CL.command.1.tlog",
+      "sha256": "589e86338ef5b266a56cdb6a50eaaa1912f1d2c1a5a2c66dbda61f09d3e64374",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    },
+    {
+      "log": "D:\\NexaUI\\out\\multiselection-native-v2\\static-release-value\\build\\suite_runner.dir\\Release\\suite_runner.tlog\\CL.command.1.tlog",
+      "sha256": "c37f3a024492a20625c4139d86940e36e3a9b7d1c9da5c2b50600e583f36fa1f",
+      "C17": true,
+      "ASan": false,
+      "O2_NDEBUG": true
+    }
+  ],
+  "abi": {
+    "prior_structs_unchanged": 95,
+    "new_structs": [
+      "nx_selection_change",
+      "nx_selection_item",
+      "nx_selection_view"
+    ],
+    "prior_exports": 286,
+    "current_exports": 295,
+    "added": [
+      "nx_selection_bind_item",
+      "nx_selection_bind_owner",
+      "nx_selection_model_apply",
+      "nx_selection_model_create",
+      "nx_selection_model_destroy",
+      "nx_selection_model_get",
+      "nx_selection_model_set_active",
+      "nx_selection_model_set_items",
+      "nx_selection_model_set_selected"
+    ],
+    "removed": []
+  },
+  "prior_portable_mac": "D:/NexaUI/out/multiselection-bind-v4/local.json; same portable implementation, bounded5/5 per Mac mode, not new whole-candidate validation",
+  "review": "Own source/evidence verification; independent complete-candidate review next",
+  "limits": [
+    "No complete SDK/exact-head external CI yet",
+    "No physical/manual/IME/MixedDPI/assistive/AX or AppKit/AT-SPI multiselection acceptance",
+    "Private desktop shown HWNDs are isolated, not physical presentation proof",
+    "No global ElementFromPoint or input test",
+    "Old UIA historical failures/R01 not newly explained",
+    "Original client boolean RPC typedef compile collision retained; test helper renamed"
+  ]
+}

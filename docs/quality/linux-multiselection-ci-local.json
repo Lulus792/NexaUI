@@ -1,0 +1,3226 @@
+{
+  "date": "2026-10-23T22:27:58.429881+00:00",
+  "run": 40030378443,
+  "attempt": 2,
+  "url": "https://github.com/Lulus792/NexaUI/actions/runs/40030378443",
+  "commit": "05e28bb16c1e60ac339cd9428ff2d3afbafc21f6",
+  "required_jobs_success": 7,
+  "workflow_conclusion": "success",
+  "source_and_review_identity_verified": true,
+  "review": {
+    "result": "no_actionable_findings",
+    "reviewer": "/root/atspi_multiselection_review",
+    "review_type": "independent_read_only",
+    "recorded_by": "parent from reviewer final response; reviewer did not write files",
+    "base": "12ce9c5b549201773bb19f0ff6888437be6982fe",
+    "branch": "codex/atspi-multiselection",
+    "patch_sha256": "afe5faeb7f2025611f9a98c08e21f512c60ec90328efc70a68cac86fa4113860",
+    "manifest_sha256": "ee21cacd8e64141251e1556e88a9e14ec4a9dea942e6620585826761a5abf145",
+    "evidence_manifest_sha256": "851122e0977ca369bda231dd94c8114f8285974c10fc2ac176838f77458c5ebb",
+    "source_count": 15,
+    "evidence_count": 337,
+    "actionable_findings": [],
+    "verified_scope": {
+      "identity": [
+        "Alle 15 Working-/Frozen-/Indexquellen stimmen mit den Manifesthashes \u00fcberein.",
+        "Der vollst\u00e4ndige eingefrorene Bin\u00e4rpatch stimmt bytegleich mit git diff --cached --binary \u00fcberein.",
+        "HEAD entspricht der angegebenen Basis; exakt 15 Pfade staged, keine ungestagten \u00c4nderungen.",
+        "Alle 337 Evidenzdateien stimmen nach erneutem Lesen in L\u00e4nge und SHA256 \u00fcberein.",
+        "Alle 17 urspr\u00fcnglichen Baselinebelege sind unver\u00e4ndert und im Evidenzmanifest enthalten.",
+        "Die drei Produktionsdateien stimmen mit dem initialen permanenten Lauf \u00fcberein."
+      ],
+      "code": [
+        "Vollst\u00e4ndige kopierte Auswahlmengen und getrennte direkte Kindindizes beziehungsweise ausgew\u00e4hlte Ordinale.",
+        "Atomare Bulkadmission, Required-/Disabled-Erhalt, Modell-/Mitglieds-/Policypr\u00fcfung und strenge Inkarnation bei alter oder neuer Multi-Seite.",
+        "Raw-Ahnenpr\u00fcfung sowie bestehender Single-Legacy-Pfad.",
+        "Skalare C-Leases \u00fcber Pending-/Forwarded-/Commit-Lebensdauer.",
+        "Owner-Serialisierung und \u00e4quivalente Auftragswiederholung.",
+        "64 Slots und 8 MiB einschlie\u00dflich rekursiver In-flight-Reservierungen.",
+        "Bridge-/Window-Holds, unmittelbare Retirement-Revokation und verz\u00f6gerte Freigabe.",
+        "Systemstaging aller geliehenen Kontextdaten vor Appallocator-Aufrufen und Abbruch nach reentrantem Detach/Destroy/Publish.",
+        "Disconnect-/Reconnect-Revokation und publizierte Auswahlereignisse."
+      ],
+      "evidence": [
+        "Roh-JUnit best\u00e4tigt Shared Release 11/11 und static ASan/UBSan 13/13 ohne Fehler oder Skips.",
+        "Static Release ist korrekt als initiale zw\u00f6lf bestandene F\u00e4lle plus sp\u00e4tere endg\u00fcltige native Fokusl\u00e4ufe beschrieben; urspr\u00fcngliche Fehler bleiben erhalten.",
+        "Externe Suite pr\u00fcft 67 Mitglieder, vierzig Stale-\u00dcberg\u00e4nge, zw\u00f6lf echte Allocator-/Deallocator-F\u00e4lle und 63 tats\u00e4chlich zugestellte Buttonaktionen bei reserviertem In-flight-Slot.",
+        "Idempotenztest pr\u00fcft genau ein zus\u00e4tzliches Selection-Ereignis beim Commit und keines bei \u00e4quivalenter Wiederholung.",
+        "Separate Budgetkomponente verwendet den tats\u00e4chlichen Methodenparser; Linkmaps enthalten keine zus\u00e4tzliche accessibility.c-Implementierung aus dem SDK-Archiv.",
+        "Positive und drei negative Shared-Kontrollen verwenden identische finale Host-/Clientprogramme; aufgezeichnete tats\u00e4chlich gemappte SDK- und Hosthashes wurden erneut gegen Dateien gepr\u00fcft.",
+        "Negative Rohdiagnostik best\u00e4tigt fehlendes Multi-Interface, unerlaubte Modell\u00e4nderung nach Guard-Bypass und Annahme der verbotenen 64. Buttonaktion.",
+        "Separate Bytemutation scheitert an der pr\u00e4zisen Assertion zur vierten Payload.",
+        "Vierzehn relevante Compilerrezepte enthalten C17 sowie passende Release- beziehungsweise Sanitizeroptionen.",
+        "Acht native Programme und drei SDK-Artefakte sind in den erneut gepr\u00fcften Manifestdateien gebunden.",
+        "Unabh\u00e4ngige Client-Abh\u00e4ngigkeitslisten enthalten keine NexaUI-Bibliothek.",
+        "Zwei installierte C17-Consumer besitzen zugeordnete Compiler- und Ausf\u00fchrungsbelege.",
+        "\u00d6ffentlicher Header entspricht den gefilterten Basisbytes; kein nx_-ELF-Export entfernt, genau zwei private Linuxhelper hinzugef\u00fcgt.",
+        "AT-SPI-OFF-Build und optionaler nativer Fensterlauf sind separat belegt.",
+        "Aufgezeichnete Cleanup-Belege nennen vier terminale eigene PID/Birth-Paare und keine exakten lebenden Fixtureprogramme."
+      ]
+    },
+    "limitations": [
+      "Keine Builds, Tests, Netzwerkaktionen, Prozesssignale oder \u00c4nderungen durch diesen Reviewer.",
+      "Vorliegende Ausf\u00fchrungsbelege wurden gelesen und zugeordnet; keine erneute Laufzeitpr\u00fcfung.",
+      "Maximale 65.533-Mitglieder-Payloads sind lokale native Komponentenpr\u00fcfung, kein externer Maximalmengen-IPC-Beleg.",
+      "Physische Bedienung, Orca, zus\u00e4tzliche Desktops und Architekturen sowie breite zus\u00e4tzliche AT-SPI-Schnittstellen bleiben offen.",
+      "Zwei private Linuxhelper bleiben global im ELF sichtbar; keine Sichtbarkeitsversch\u00e4rfung behauptet.",
+      "Die vollst\u00e4ndige SDK-CI am nach Review festgelegten exakten Commit bleibt ein separates Ver\u00f6ffentlichungsgate.",
+      "AppKit-Edit-Value ist ausdr\u00fccklich au\u00dferhalb dieses Reviews."
+    ]
+  },
+  "core": [
+    {
+      "job": "core (ubuntu-latest, OFF)",
+      "id": 120685323667,
+      "passed": 134,
+      "total": 134,
+      "skips": 0,
+      "tests": [
+        {
+          "name": "nexaui_vulkan_validation",
+          "seconds": 0.73
+        },
+        {
+          "name": "nexaui_vulkan_device",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_vulkan_native",
+          "seconds": 0.19
+        },
+        {
+          "name": "nexaui_vulkan_x11_present",
+          "seconds": 0.29
+        },
+        {
+          "name": "nexaui_vulkan_wayland_present",
+          "seconds": 1.02
+        },
+        {
+          "name": "nexaui_vulkan_x11_draw",
+          "seconds": 4.34
+        },
+        {
+          "name": "nexaui_vulkan_wayland_draw",
+          "seconds": 8.15
+        },
+        {
+          "name": "nexaui_vulkan_x11_timing",
+          "seconds": 0.57
+        },
+        {
+          "name": "nexaui_vulkan_wayland_timing",
+          "seconds": 1.36
+        },
+        {
+          "name": "nexaui_vulkan_x11_ring",
+          "seconds": 7.19
+        },
+        {
+          "name": "nexaui_vulkan_wayland_ring",
+          "seconds": 7.34
+        },
+        {
+          "name": "nexaui_vulkan_timing_math",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_metal_plan",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_metal_bitmaps",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_metal_batches",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_metal_timing",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_platform_event_queue",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_platform_drop_queue",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_uri_list",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_wayland_cursor",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_wayland_repeat",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_wayland_window",
+          "seconds": 0.2
+        },
+        {
+          "name": "nexaui_wayland_management_native",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_wayland_management",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_wayland_text_input_v1",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_wayland_text_input_v3",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_x11_window",
+          "seconds": 0.52
+        },
+        {
+          "name": "nexaui_atspi_multi_wayland_private",
+          "seconds": 10.6
+        },
+        {
+          "name": "nexaui_atspi_multi_x11_private",
+          "seconds": 11.44
+        },
+        {
+          "name": "nexaui_atspi_multi_payload_budget",
+          "seconds": 0.33
+        },
+        {
+          "name": "nexaui_atspi_multi_session_discovery_private",
+          "seconds": 11.54
+        },
+        {
+          "name": "nexaui_atspi_x11_private",
+          "seconds": 7.04
+        },
+        {
+          "name": "nexaui_atspi_session_discovery_private",
+          "seconds": 7.09
+        },
+        {
+          "name": "nexaui_atspi_disabled",
+          "seconds": 0.08
+        },
+        {
+          "name": "nexaui_atspi_missing_runtime_abi",
+          "seconds": 0.12
+        },
+        {
+          "name": "nexaui_atspi_no_bus",
+          "seconds": 0.08
+        },
+        {
+          "name": "nexaui_x11_management",
+          "seconds": 0.08
+        },
+        {
+          "name": "nexaui_x11_management_native",
+          "seconds": 0.27
+        },
+        {
+          "name": "nexaui_x11_private",
+          "seconds": 0.47
+        },
+        {
+          "name": "nexaui_renderer_backend",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_dependency_audit",
+          "seconds": 0.18
+        },
+        {
+          "name": "nexaui_snapshot",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_sim_channel",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_series",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_plot_multi",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_plot",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_telemetry",
+          "seconds": 0.06
+        },
+        {
+          "name": "nexaui_property",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_viewport",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_core",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_layout",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_docking",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_theme",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_color",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_animation",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_widget",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_display_widget",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_controls",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_transfer_icon",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_canvas_cache",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_paint",
+          "seconds": 0.07
+        },
+        {
+          "name": "nexaui_design_a_fallback",
+          "seconds": 0.19
+        },
+        {
+          "name": "nexaui_cloud_components",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_stamp",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_density",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_context_text_density",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_visual_regression",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_containers",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_scroll_virtual",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_table",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_tree",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_overlay",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_menu",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_search",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_value_controls",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_numeric",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_numeric_field",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_field",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_value",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_pointer",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_input",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_interaction",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_semantics",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_selection_model",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_selection_replace",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_selection_set",
+          "seconds": 0.1
+        },
+        {
+          "name": "nexaui_multiselection",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_shapes",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_headless_parity",
+          "seconds": 0.07
+        },
+        {
+          "name": "nexaui_bitmap",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_font",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_kern",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_shape",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_layout",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_layout_work",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_buffer",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_buffer_alloc",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_gsub_context",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_gsub",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_gpos_marks",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_gpos",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_cmap",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_glyf",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_raster",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_glyph_cache",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_font_collection",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_unicode_data",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_unicode_lookup",
+          "seconds": 0.27
+        },
+        {
+          "name": "nexaui_grapheme",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_word",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_line",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_bidi",
+          "seconds": 0.12
+        },
+        {
+          "name": "nexaui_bidi_types",
+          "seconds": 0.35
+        },
+        {
+          "name": "nexaui_03_layout_example",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_04_forms_example",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_scroll_example",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_tables_example",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_editing_example",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_themes_example",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_custom_widget_example",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_docking_editor_example",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_accessibility_example",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_realtime_plot_example",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_simulation_dashboard_example",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_simulation_dashboard_font_example",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_3d_viewport_shell_example",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_nexacloud_text_reflow",
+          "seconds": 0.9
+        },
+        {
+          "name": "nexaui_nexacloud_dialogs",
+          "seconds": 0.16
+        },
+        {
+          "name": "nexaui_nexacloud_example",
+          "seconds": 0.26
+        },
+        {
+          "name": "nexaui_nexacloud_x11_native_example",
+          "seconds": 3.37
+        },
+        {
+          "name": "nexaui_nexacloud_wayland_native_example",
+          "seconds": 7.6
+        },
+        {
+          "name": "nexaui_00_hello_window_example",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_vulkan_x11_example",
+          "seconds": 0.31
+        },
+        {
+          "name": "nexaui_vulkan_wayland_example",
+          "seconds": 0.3
+        }
+      ],
+      "log_sha256": "5a50cd4425eb542b5672ce7a6ca4140593bf156f423ea734d0bf55c8eb6a7da6"
+    },
+    {
+      "job": "core (windows-latest, OFF)",
+      "id": 120685324690,
+      "passed": 131,
+      "total": 131,
+      "skips": 0,
+      "tests": [
+        {
+          "name": "nexaui_vulkan_timing_math",
+          "seconds": 0.28
+        },
+        {
+          "name": "nexaui_metal_plan",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_metal_bitmaps",
+          "seconds": 0.08
+        },
+        {
+          "name": "nexaui_metal_batches",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_metal_timing",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_platform_event_queue",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_platform_drop_queue",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_uri_list",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_d3d12_smoke",
+          "seconds": 2.32
+        },
+        {
+          "name": "nexaui_d3d12_warp_smoke",
+          "seconds": 1.7
+        },
+        {
+          "name": "nexaui_d3d12_widgets",
+          "seconds": 2.4
+        },
+        {
+          "name": "nexaui_d3d12_widgets_warp",
+          "seconds": 1.83
+        },
+        {
+          "name": "nexaui_d3d12_pipelines",
+          "seconds": 1.02
+        },
+        {
+          "name": "nexaui_d3d12_pipelines_warp",
+          "seconds": 0.13
+        },
+        {
+          "name": "nexaui_renderer_backend",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_dependency_audit",
+          "seconds": 3.07
+        },
+        {
+          "name": "nexaui_snapshot",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_sim_channel",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_series",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_plot_multi",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_plot",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_telemetry",
+          "seconds": 0.39
+        },
+        {
+          "name": "nexaui_property",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_viewport",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_core",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_layout",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_docking",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_theme",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_color",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_animation",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_widget",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_display_widget",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_controls",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_transfer_icon",
+          "seconds": 0.09
+        },
+        {
+          "name": "nexaui_canvas_cache",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_paint",
+          "seconds": 0.14
+        },
+        {
+          "name": "nexaui_design_a_fallback",
+          "seconds": 0.68
+        },
+        {
+          "name": "nexaui_cloud_components",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_stamp",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_density",
+          "seconds": 0.08
+        },
+        {
+          "name": "nexaui_context_text_density",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_visual_regression",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_containers",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_scroll_virtual",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_table",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_tree",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_overlay",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_menu",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_search",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_value_controls",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_numeric",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_numeric_field",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_field",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_value",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_text_pointer",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_uia_value",
+          "seconds": 3.24
+        },
+        {
+          "name": "nexaui_uia_value_mta",
+          "seconds": 2.7
+        },
+        {
+          "name": "nexaui_uia_value_owned_com",
+          "seconds": 2.62
+        },
+        {
+          "name": "nexaui_uia_multi",
+          "seconds": 1.19
+        },
+        {
+          "name": "nexaui_uia_multi_mta",
+          "seconds": 1.06
+        },
+        {
+          "name": "nexaui_uia_multi_owned_com",
+          "seconds": 1.14
+        },
+        {
+          "name": "nexaui_uia",
+          "seconds": 0.87
+        },
+        {
+          "name": "nexaui_uia_mta",
+          "seconds": 0.82
+        },
+        {
+          "name": "nexaui_uia_owned_com",
+          "seconds": 0.82
+        },
+        {
+          "name": "nexaui_design_a_uia",
+          "seconds": 0.2
+        },
+        {
+          "name": "nexaui_windows_management",
+          "seconds": 0.08
+        },
+        {
+          "name": "nexaui_multi_window",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_clipboard",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_clipboard_current_station_guard",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_clipboard_busy_guard",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_file_drop",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_cursor",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_ime",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_input",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_interaction",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_semantics",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_selection_model",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_selection_replace",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_selection_set",
+          "seconds": 0.15
+        },
+        {
+          "name": "nexaui_multiselection",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_shapes",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_headless_parity",
+          "seconds": 0.27
+        },
+        {
+          "name": "nexaui_bitmap",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_font",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_kern",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_shape",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_layout",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_layout_work",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_buffer",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_buffer_alloc",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_gsub_context",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_gsub",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_gpos_marks",
+          "seconds": 0.06
+        },
+        {
+          "name": "nexaui_gpos",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_cmap",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_glyf",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_raster",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_glyph_cache",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_font_collection",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_unicode_data",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_unicode_lookup",
+          "seconds": 0.52
+        },
+        {
+          "name": "nexaui_grapheme",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_word",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_line",
+          "seconds": 0.15
+        },
+        {
+          "name": "nexaui_bidi",
+          "seconds": 0.55
+        },
+        {
+          "name": "nexaui_bidi_types",
+          "seconds": 1.59
+        },
+        {
+          "name": "nexaui_03_layout_example",
+          "seconds": 0.1
+        },
+        {
+          "name": "nexaui_04_forms_example",
+          "seconds": 0.12
+        },
+        {
+          "name": "nexaui_scroll_example",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_tables_example",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_text_editing_example",
+          "seconds": 0.09
+        },
+        {
+          "name": "nexaui_themes_example",
+          "seconds": 0.15
+        },
+        {
+          "name": "nexaui_custom_widget_example",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_docking_editor_example",
+          "seconds": 0.09
+        },
+        {
+          "name": "nexaui_accessibility_example",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_realtime_plot_example",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_simulation_dashboard_example",
+          "seconds": 0.08
+        },
+        {
+          "name": "nexaui_simulation_dashboard_font_example",
+          "seconds": 0.1
+        },
+        {
+          "name": "nexaui_3d_viewport_shell_example",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_nexacloud_text_reflow",
+          "seconds": 2.87
+        },
+        {
+          "name": "nexaui_nexacloud_dialogs",
+          "seconds": 0.5
+        },
+        {
+          "name": "nexaui_nexacloud_example",
+          "seconds": 1.24
+        },
+        {
+          "name": "nexaui_nexacloud_native_example",
+          "seconds": 3.11
+        },
+        {
+          "name": "nexaui_nexacloud_uia",
+          "seconds": 71.49
+        },
+        {
+          "name": "nexaui_nexacloud_uia_compact",
+          "seconds": 61.99
+        },
+        {
+          "name": "nexaui_00_hello_window_example",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_01_hello_ui_example",
+          "seconds": 0.23
+        },
+        {
+          "name": "nexaui_01_hello_ui_font_example",
+          "seconds": 0.12
+        },
+        {
+          "name": "nexaui_02_buttons_and_input_example",
+          "seconds": 0.37
+        },
+        {
+          "name": "nexaui_showcase_example",
+          "seconds": 0.8
+        },
+        {
+          "name": "nexaui_multi_window_example",
+          "seconds": 0.2
+        }
+      ],
+      "log_sha256": "91bd4ab9cf97d2d3512195fd6039e348a4bcaa69746cbdab2627ea5513d30907"
+    },
+    {
+      "job": "core (windows-latest, ON)",
+      "id": 120685325309,
+      "passed": 130,
+      "total": 130,
+      "skips": 0,
+      "tests": [
+        {
+          "name": "nexaui_vulkan_timing_math",
+          "seconds": 0.17
+        },
+        {
+          "name": "nexaui_metal_plan",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_metal_bitmaps",
+          "seconds": 0.17
+        },
+        {
+          "name": "nexaui_metal_batches",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_metal_timing",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_platform_event_queue",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_platform_drop_queue",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_uri_list",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_d3d12_smoke",
+          "seconds": 1.94
+        },
+        {
+          "name": "nexaui_d3d12_warp_smoke",
+          "seconds": 1.74
+        },
+        {
+          "name": "nexaui_d3d12_widgets",
+          "seconds": 1.92
+        },
+        {
+          "name": "nexaui_d3d12_widgets_warp",
+          "seconds": 1.81
+        },
+        {
+          "name": "nexaui_d3d12_pipelines",
+          "seconds": 0.36
+        },
+        {
+          "name": "nexaui_d3d12_pipelines_warp",
+          "seconds": 0.17
+        },
+        {
+          "name": "nexaui_renderer_backend",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_dependency_audit",
+          "seconds": 3.71
+        },
+        {
+          "name": "nexaui_snapshot",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_sim_channel",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_series",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_plot_multi",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_plot",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_telemetry",
+          "seconds": 0.53
+        },
+        {
+          "name": "nexaui_property",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_viewport",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_core",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_layout",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_docking",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_theme",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_color",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_animation",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_widget",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_display_widget",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_controls",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_transfer_icon",
+          "seconds": 0.14
+        },
+        {
+          "name": "nexaui_canvas_cache",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_paint",
+          "seconds": 0.16
+        },
+        {
+          "name": "nexaui_design_a_fallback",
+          "seconds": 1.26
+        },
+        {
+          "name": "nexaui_cloud_components",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_stamp",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_density",
+          "seconds": 0.1
+        },
+        {
+          "name": "nexaui_context_text_density",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_visual_regression",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_containers",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_scroll_virtual",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_table",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_tree",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_overlay",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_menu",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_search",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_value_controls",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_numeric",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_numeric_field",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_field",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_value",
+          "seconds": 0.06
+        },
+        {
+          "name": "nexaui_text_pointer",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_uia_value",
+          "seconds": 2.74
+        },
+        {
+          "name": "nexaui_uia_value_mta",
+          "seconds": 2.73
+        },
+        {
+          "name": "nexaui_uia_value_owned_com",
+          "seconds": 2.72
+        },
+        {
+          "name": "nexaui_uia_multi",
+          "seconds": 1.32
+        },
+        {
+          "name": "nexaui_uia_multi_mta",
+          "seconds": 1.28
+        },
+        {
+          "name": "nexaui_uia_multi_owned_com",
+          "seconds": 1.31
+        },
+        {
+          "name": "nexaui_uia",
+          "seconds": 1.04
+        },
+        {
+          "name": "nexaui_uia_mta",
+          "seconds": 1.05
+        },
+        {
+          "name": "nexaui_uia_owned_com",
+          "seconds": 1.03
+        },
+        {
+          "name": "nexaui_design_a_uia",
+          "seconds": 0.27
+        },
+        {
+          "name": "nexaui_windows_management",
+          "seconds": 0.11
+        },
+        {
+          "name": "nexaui_multi_window",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_clipboard",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_clipboard_current_station_guard",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_clipboard_busy_guard",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_file_drop",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_cursor",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_ime",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_input",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_interaction",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_semantics",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_selection_model",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_selection_replace",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_multiselection",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_shapes",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_headless_parity",
+          "seconds": 0.38
+        },
+        {
+          "name": "nexaui_bitmap",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_font",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_kern",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_shape",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_layout",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_text_layout_work",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_buffer",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_buffer_alloc",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_gsub_context",
+          "seconds": 0.08
+        },
+        {
+          "name": "nexaui_gsub",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_gpos_marks",
+          "seconds": 0.09
+        },
+        {
+          "name": "nexaui_gpos",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_cmap",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_glyf",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_raster",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_glyph_cache",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_font_collection",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_unicode_data",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_unicode_lookup",
+          "seconds": 0.69
+        },
+        {
+          "name": "nexaui_grapheme",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_word",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_line",
+          "seconds": 0.2
+        },
+        {
+          "name": "nexaui_bidi",
+          "seconds": 0.74
+        },
+        {
+          "name": "nexaui_bidi_types",
+          "seconds": 2.23
+        },
+        {
+          "name": "nexaui_03_layout_example",
+          "seconds": 0.17
+        },
+        {
+          "name": "nexaui_04_forms_example",
+          "seconds": 0.17
+        },
+        {
+          "name": "nexaui_scroll_example",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_tables_example",
+          "seconds": 0.07
+        },
+        {
+          "name": "nexaui_text_editing_example",
+          "seconds": 0.14
+        },
+        {
+          "name": "nexaui_themes_example",
+          "seconds": 0.22
+        },
+        {
+          "name": "nexaui_custom_widget_example",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_docking_editor_example",
+          "seconds": 0.13
+        },
+        {
+          "name": "nexaui_accessibility_example",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_realtime_plot_example",
+          "seconds": 0.09
+        },
+        {
+          "name": "nexaui_simulation_dashboard_example",
+          "seconds": 0.13
+        },
+        {
+          "name": "nexaui_simulation_dashboard_font_example",
+          "seconds": 0.16
+        },
+        {
+          "name": "nexaui_3d_viewport_shell_example",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_nexacloud_text_reflow",
+          "seconds": 4.46
+        },
+        {
+          "name": "nexaui_nexacloud_dialogs",
+          "seconds": 0.81
+        },
+        {
+          "name": "nexaui_nexacloud_example",
+          "seconds": 1.85
+        },
+        {
+          "name": "nexaui_nexacloud_native_example",
+          "seconds": 3.56
+        },
+        {
+          "name": "nexaui_nexacloud_uia",
+          "seconds": 80.8
+        },
+        {
+          "name": "nexaui_nexacloud_uia_compact",
+          "seconds": 74.19
+        },
+        {
+          "name": "nexaui_00_hello_window_example",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_01_hello_ui_example",
+          "seconds": 0.15
+        },
+        {
+          "name": "nexaui_01_hello_ui_font_example",
+          "seconds": 0.12
+        },
+        {
+          "name": "nexaui_02_buttons_and_input_example",
+          "seconds": 0.25
+        },
+        {
+          "name": "nexaui_showcase_example",
+          "seconds": 0.99
+        },
+        {
+          "name": "nexaui_multi_window_example",
+          "seconds": 0.15
+        }
+      ],
+      "log_sha256": "07ad522d5cf3467610500e5b7b5e4fefbe44480431e0f3d47bbc4f3745f5e04c"
+    },
+    {
+      "job": "core (ubuntu-latest, ON)",
+      "id": 120685325402,
+      "passed": 132,
+      "total": 132,
+      "skips": 0,
+      "tests": [
+        {
+          "name": "nexaui_vulkan_validation",
+          "seconds": 0.76
+        },
+        {
+          "name": "nexaui_vulkan_device",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_vulkan_native",
+          "seconds": 0.25
+        },
+        {
+          "name": "nexaui_vulkan_x11_present",
+          "seconds": 0.37
+        },
+        {
+          "name": "nexaui_vulkan_wayland_present",
+          "seconds": 1.08
+        },
+        {
+          "name": "nexaui_vulkan_x11_draw",
+          "seconds": 5.45
+        },
+        {
+          "name": "nexaui_vulkan_wayland_draw",
+          "seconds": 9.46
+        },
+        {
+          "name": "nexaui_vulkan_x11_timing",
+          "seconds": 0.46
+        },
+        {
+          "name": "nexaui_vulkan_wayland_timing",
+          "seconds": 1.44
+        },
+        {
+          "name": "nexaui_vulkan_x11_ring",
+          "seconds": 7.31
+        },
+        {
+          "name": "nexaui_vulkan_wayland_ring",
+          "seconds": 7.44
+        },
+        {
+          "name": "nexaui_vulkan_timing_math",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_metal_plan",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_metal_bitmaps",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_metal_batches",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_metal_timing",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_platform_event_queue",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_platform_drop_queue",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_uri_list",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_wayland_cursor",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_wayland_repeat",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_wayland_window",
+          "seconds": 0.2
+        },
+        {
+          "name": "nexaui_wayland_management_native",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_wayland_management",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_wayland_text_input_v1",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_wayland_text_input_v3",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_x11_window",
+          "seconds": 0.62
+        },
+        {
+          "name": "nexaui_atspi_multi_wayland_private",
+          "seconds": 13.92
+        },
+        {
+          "name": "nexaui_atspi_multi_x11_private",
+          "seconds": 15.63
+        },
+        {
+          "name": "nexaui_atspi_multi_session_discovery_private",
+          "seconds": 15.62
+        },
+        {
+          "name": "nexaui_atspi_x11_private",
+          "seconds": 7.21
+        },
+        {
+          "name": "nexaui_atspi_session_discovery_private",
+          "seconds": 7.21
+        },
+        {
+          "name": "nexaui_atspi_disabled",
+          "seconds": 0.12
+        },
+        {
+          "name": "nexaui_atspi_missing_runtime_abi",
+          "seconds": 0.16
+        },
+        {
+          "name": "nexaui_atspi_no_bus",
+          "seconds": 0.11
+        },
+        {
+          "name": "nexaui_x11_management",
+          "seconds": 0.1
+        },
+        {
+          "name": "nexaui_x11_management_native",
+          "seconds": 0.4
+        },
+        {
+          "name": "nexaui_x11_private",
+          "seconds": 0.55
+        },
+        {
+          "name": "nexaui_renderer_backend",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_dependency_audit",
+          "seconds": 0.21
+        },
+        {
+          "name": "nexaui_snapshot",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_sim_channel",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_series",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_plot_multi",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_plot",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_telemetry",
+          "seconds": 0.11
+        },
+        {
+          "name": "nexaui_property",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_viewport",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_core",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_layout",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_docking",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_theme",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_color",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_animation",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_widget",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_display_widget",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_controls",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_transfer_icon",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_canvas_cache",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_paint",
+          "seconds": 0.11
+        },
+        {
+          "name": "nexaui_design_a_fallback",
+          "seconds": 0.39
+        },
+        {
+          "name": "nexaui_cloud_components",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_stamp",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_density",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_context_text_density",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_visual_regression",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_containers",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_scroll_virtual",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_table",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_tree",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_overlay",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_menu",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_search",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_value_controls",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_numeric",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_numeric_field",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_field",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_value",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_text_pointer",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_input",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_interaction",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_semantics",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_selection_model",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_selection_replace",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_multiselection",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_shapes",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_headless_parity",
+          "seconds": 0.15
+        },
+        {
+          "name": "nexaui_bitmap",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_font",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_kern",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_shape",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_layout",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_layout_work",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_buffer",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_text_buffer_alloc",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_gsub_context",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_gsub",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_gpos_marks",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_gpos",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_cmap",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_glyf",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_raster",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_glyph_cache",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_font_collection",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_unicode_data",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_unicode_lookup",
+          "seconds": 0.76
+        },
+        {
+          "name": "nexaui_grapheme",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_word",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_line",
+          "seconds": 0.06
+        },
+        {
+          "name": "nexaui_bidi",
+          "seconds": 0.2
+        },
+        {
+          "name": "nexaui_bidi_types",
+          "seconds": 0.71
+        },
+        {
+          "name": "nexaui_03_layout_example",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_04_forms_example",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_scroll_example",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_tables_example",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_editing_example",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_themes_example",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_custom_widget_example",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_docking_editor_example",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_accessibility_example",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_realtime_plot_example",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_simulation_dashboard_example",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_simulation_dashboard_font_example",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_3d_viewport_shell_example",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_nexacloud_text_reflow",
+          "seconds": 1.61
+        },
+        {
+          "name": "nexaui_nexacloud_dialogs",
+          "seconds": 0.28
+        },
+        {
+          "name": "nexaui_nexacloud_example",
+          "seconds": 0.49
+        },
+        {
+          "name": "nexaui_nexacloud_x11_native_example",
+          "seconds": 5.09
+        },
+        {
+          "name": "nexaui_nexacloud_wayland_native_example",
+          "seconds": 11.29
+        },
+        {
+          "name": "nexaui_00_hello_window_example",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_vulkan_x11_example",
+          "seconds": 0.32
+        },
+        {
+          "name": "nexaui_vulkan_wayland_example",
+          "seconds": 0.31
+        }
+      ],
+      "log_sha256": "7adf95670c13e5666dceeb102da6c892161d1f922b220ac7906e21f7c224b9d9"
+    },
+    {
+      "job": "core (macos-latest, ON)",
+      "id": 120685325553,
+      "passed": 106,
+      "total": 106,
+      "skips": 0,
+      "tests": [
+        {
+          "name": "nexaui_vulkan_timing_math",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_metal_plan",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_metal_bitmaps",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_metal_batches",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_metal_timing",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_platform_event_queue",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_platform_drop_queue",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_uri_list",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_renderer_backend",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_dependency_audit",
+          "seconds": 1.01
+        },
+        {
+          "name": "nexaui_snapshot",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_sim_channel",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_series",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_plot_multi",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_plot",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_telemetry",
+          "seconds": 0.11
+        },
+        {
+          "name": "nexaui_property",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_viewport",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_core",
+          "seconds": 0.45
+        },
+        {
+          "name": "nexaui_layout",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_docking",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_theme",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_color",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_animation",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_widget",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_display_widget",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_controls",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_transfer_icon",
+          "seconds": 0.06
+        },
+        {
+          "name": "nexaui_canvas_cache",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_paint",
+          "seconds": 0.12
+        },
+        {
+          "name": "nexaui_design_a_fallback",
+          "seconds": 0.43
+        },
+        {
+          "name": "nexaui_cloud_components",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_stamp",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_density",
+          "seconds": 0.13
+        },
+        {
+          "name": "nexaui_context_text_density",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_visual_regression",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_containers",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_scroll_virtual",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_table",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_tree",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_overlay",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_menu",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_search",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_value_controls",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_numeric",
+          "seconds": 0.0
+        },
+        {
+          "name": "nexaui_numeric_field",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_field",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_value",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_text_pointer",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_input",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_macos_multiselection",
+          "seconds": 0.82
+        },
+        {
+          "name": "nexaui_macos_multiselection_external",
+          "seconds": 3.39
+        },
+        {
+          "name": "nexaui_macos_ax_external",
+          "seconds": 0.41
+        },
+        {
+          "name": "nexaui_macos_accessibility",
+          "seconds": 0.2
+        },
+        {
+          "name": "nexaui_macos_window",
+          "seconds": 1.53
+        },
+        {
+          "name": "nexaui_metal",
+          "seconds": 6.37
+        },
+        {
+          "name": "nexaui_interaction",
+          "seconds": 0.16
+        },
+        {
+          "name": "nexaui_semantics",
+          "seconds": 0.11
+        },
+        {
+          "name": "nexaui_selection_model",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_selection_replace",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_multiselection",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_shapes",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_headless_parity",
+          "seconds": 0.49
+        },
+        {
+          "name": "nexaui_bitmap",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_font",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_kern",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_shape",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_layout",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_text_layout_work",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_buffer",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_buffer_alloc",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_gsub_context",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_gsub",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_gpos_marks",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_gpos",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_cmap",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_glyf",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_raster",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_glyph_cache",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_font_collection",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_unicode_data",
+          "seconds": 0.08
+        },
+        {
+          "name": "nexaui_unicode_lookup",
+          "seconds": 1.25
+        },
+        {
+          "name": "nexaui_grapheme",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_word",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_line",
+          "seconds": 0.07
+        },
+        {
+          "name": "nexaui_bidi",
+          "seconds": 0.2
+        },
+        {
+          "name": "nexaui_bidi_types",
+          "seconds": 0.79
+        },
+        {
+          "name": "nexaui_03_layout_example",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_04_forms_example",
+          "seconds": 0.06
+        },
+        {
+          "name": "nexaui_scroll_example",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_tables_example",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_editing_example",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_themes_example",
+          "seconds": 0.07
+        },
+        {
+          "name": "nexaui_custom_widget_example",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_docking_editor_example",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_accessibility_example",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_realtime_plot_example",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_simulation_dashboard_example",
+          "seconds": 0.06
+        },
+        {
+          "name": "nexaui_simulation_dashboard_font_example",
+          "seconds": 0.07
+        },
+        {
+          "name": "nexaui_3d_viewport_shell_example",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_nexacloud_text_reflow",
+          "seconds": 2.38
+        },
+        {
+          "name": "nexaui_nexacloud_dialogs",
+          "seconds": 0.27
+        },
+        {
+          "name": "nexaui_nexacloud_example",
+          "seconds": 0.71
+        },
+        {
+          "name": "nexaui_nexacloud_metal_native_example",
+          "seconds": 9.33
+        },
+        {
+          "name": "nexaui_00_hello_window_example",
+          "seconds": 0.25
+        },
+        {
+          "name": "nexaui_metal_example",
+          "seconds": 0.39
+        }
+      ],
+      "log_sha256": "3ed0cb79b8c564361bdb88f1d02e63b80b241e6095e153cec97776baa6d7338f"
+    },
+    {
+      "job": "core (macos-latest, OFF)",
+      "id": 120685368074,
+      "passed": 107,
+      "total": 107,
+      "skips": 0,
+      "tests": [
+        {
+          "name": "nexaui_vulkan_timing_math",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_metal_plan",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_metal_bitmaps",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_metal_batches",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_metal_timing",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_platform_event_queue",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_platform_drop_queue",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_uri_list",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_renderer_backend",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_dependency_audit",
+          "seconds": 1.33
+        },
+        {
+          "name": "nexaui_snapshot",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_sim_channel",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_series",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_plot_multi",
+          "seconds": 0.06
+        },
+        {
+          "name": "nexaui_plot",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_telemetry",
+          "seconds": 0.13
+        },
+        {
+          "name": "nexaui_property",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_viewport",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_core",
+          "seconds": 0.56
+        },
+        {
+          "name": "nexaui_layout",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_docking",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_theme",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_color",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_animation",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_widget",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_display_widget",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_controls",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_transfer_icon",
+          "seconds": 0.1
+        },
+        {
+          "name": "nexaui_canvas_cache",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_paint",
+          "seconds": 0.11
+        },
+        {
+          "name": "nexaui_design_a_fallback",
+          "seconds": 0.81
+        },
+        {
+          "name": "nexaui_cloud_components",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_stamp",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_density",
+          "seconds": 0.07
+        },
+        {
+          "name": "nexaui_context_text_density",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_visual_regression",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_containers",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_scroll_virtual",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_table",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_tree",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_overlay",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_menu",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_search",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_value_controls",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_numeric",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_numeric_field",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_field",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_value",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_text_pointer",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_input",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_macos_multiselection",
+          "seconds": 1.28
+        },
+        {
+          "name": "nexaui_macos_multiselection_external",
+          "seconds": 4.45
+        },
+        {
+          "name": "nexaui_macos_ax_external",
+          "seconds": 0.47
+        },
+        {
+          "name": "nexaui_macos_accessibility",
+          "seconds": 0.26
+        },
+        {
+          "name": "nexaui_macos_window",
+          "seconds": 1.81
+        },
+        {
+          "name": "nexaui_metal",
+          "seconds": 7.07
+        },
+        {
+          "name": "nexaui_interaction",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_semantics",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_selection_model",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_selection_replace",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_selection_set",
+          "seconds": 0.27
+        },
+        {
+          "name": "nexaui_multiselection",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_shapes",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_headless_parity",
+          "seconds": 0.4
+        },
+        {
+          "name": "nexaui_bitmap",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_font",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_kern",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_shape",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_layout",
+          "seconds": 0.06
+        },
+        {
+          "name": "nexaui_text_layout_work",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_text_buffer",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_text_buffer_alloc",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_gsub_context",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_gsub",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_gpos_marks",
+          "seconds": 0.06
+        },
+        {
+          "name": "nexaui_gpos",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_cmap",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_glyf",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_raster",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_glyph_cache",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_font_collection",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_unicode_data",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_unicode_lookup",
+          "seconds": 0.83
+        },
+        {
+          "name": "nexaui_grapheme",
+          "seconds": 0.01
+        },
+        {
+          "name": "nexaui_word",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_line",
+          "seconds": 0.12
+        },
+        {
+          "name": "nexaui_bidi",
+          "seconds": 0.29
+        },
+        {
+          "name": "nexaui_bidi_types",
+          "seconds": 1.19
+        },
+        {
+          "name": "nexaui_03_layout_example",
+          "seconds": 0.07
+        },
+        {
+          "name": "nexaui_04_forms_example",
+          "seconds": 0.07
+        },
+        {
+          "name": "nexaui_scroll_example",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_tables_example",
+          "seconds": 0.03
+        },
+        {
+          "name": "nexaui_text_editing_example",
+          "seconds": 0.08
+        },
+        {
+          "name": "nexaui_themes_example",
+          "seconds": 0.1
+        },
+        {
+          "name": "nexaui_custom_widget_example",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_docking_editor_example",
+          "seconds": 0.05
+        },
+        {
+          "name": "nexaui_accessibility_example",
+          "seconds": 0.02
+        },
+        {
+          "name": "nexaui_realtime_plot_example",
+          "seconds": 0.06
+        },
+        {
+          "name": "nexaui_simulation_dashboard_example",
+          "seconds": 0.08
+        },
+        {
+          "name": "nexaui_simulation_dashboard_font_example",
+          "seconds": 0.1
+        },
+        {
+          "name": "nexaui_3d_viewport_shell_example",
+          "seconds": 0.04
+        },
+        {
+          "name": "nexaui_nexacloud_text_reflow",
+          "seconds": 2.56
+        },
+        {
+          "name": "nexaui_nexacloud_dialogs",
+          "seconds": 0.39
+        },
+        {
+          "name": "nexaui_nexacloud_example",
+          "seconds": 0.82
+        },
+        {
+          "name": "nexaui_nexacloud_metal_native_example",
+          "seconds": 11.77
+        },
+        {
+          "name": "nexaui_00_hello_window_example",
+          "seconds": 0.35
+        },
+        {
+          "name": "nexaui_metal_example",
+          "seconds": 0.5
+        }
+      ],
+      "log_sha256": "49279e36dde6ee18e673cd78724a8033dd316ce9cf692a6f4f2b26a6d4e15bea"
+    }
+  ],
+  "sanitizers": {
+    "suites": 2,
+    "passed_per_suite": 134,
+    "leak_check": true,
+    "both_driver_orders": true
+  },
+  "native_junit": [
+    {
+      "artifact": "linux-sanitizer-wayland-session",
+      "member": "NexaUI/NexaUI/build-asan/native-ctest.xml",
+      "cases": 134,
+      "native_required": 12,
+      "skips": 0,
+      "sha256": "e5bf32d74269f509de569700c3e1cc63e3d2c7653624081d4a3fe9607bc2ac83"
+    },
+    {
+      "artifact": "linux-sanitizer-wayland-session",
+      "member": "NexaUI/NexaUI/build-asan/reverse-native-ctest.xml",
+      "cases": 134,
+      "native_required": 12,
+      "skips": 0,
+      "sha256": "e0ef2150435d858389acc0abde3f672466b81e510786e39085899b4686f2edc7"
+    },
+    {
+      "artifact": "linux-gpu-captures-shared-OFF",
+      "member": "native-ctest.xml",
+      "cases": 134,
+      "native_required": 12,
+      "skips": 0,
+      "sha256": "f497d65f17ac347953e6f22b45e5f28d1baea9ad5678475a6ff7afaf7641ae58"
+    },
+    {
+      "artifact": "linux-gpu-captures-shared-ON",
+      "member": "native-ctest.xml",
+      "cases": 132,
+      "native_required": 12,
+      "skips": 0,
+      "sha256": "57e880d6dd002cc4b50aa94c99f3d077d61722206417aaf6c23bfc18dfca96a6"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 12535237519,
+      "name": "linux-sanitizer-wayland-session",
+      "bytes": 104167665,
+      "sha256": "6d34e440ddca6038d287af9727a8b35d5c673a1eeff18f4735da2f25551035d3",
+      "members": 168
+    },
+    {
+      "id": 12534679709,
+      "name": "linux-gpu-captures-shared-OFF",
+      "bytes": 1690792,
+      "sha256": "31e6ab407450262686e36ed200e0da2a21e142298041ca62d7c8f3ab706bc6db",
+      "members": 77
+    },
+    {
+      "id": 12534671960,
+      "name": "macos-gpu-captures-shared-ON",
+      "bytes": 710584,
+      "sha256": "5cd433b698d75a677fed042958d1be08296135734d4acc3de94162547862456b",
+      "members": 33
+    },
+    {
+      "id": 12534403332,
+      "name": "linux-gpu-captures-shared-ON",
+      "bytes": 1703823,
+      "sha256": "0829a52aac4d4ab7c0b3718632bb88c07b62907eb41d4e491152654b10cb57c8",
+      "members": 77
+    },
+    {
+      "id": 12534069272,
+      "name": "macos-gpu-captures-shared-OFF",
+      "bytes": 711225,
+      "sha256": "868f6bff66438ac5fd0f34a209f6b1df20f0658fe5aa8726a31264b8134b43d5",
+      "members": 33
+    }
+  ],
+  "optional_skips": [
+    "fuzz-campaigns",
+    "windows-asan"
+  ],
+  "limits": [
+    "Windows ASan local evidence separate from optional skipped CI",
+    "Physical IME DPI assistive AX and user manual tests remain separate",
+    "AppKit external65 and AT-SPI external67 covered; maximum-catalog C component is not external IPC proof; Text RangeValue remain separate",
+    "NexaCloud adoption and pin unchanged",
+    "Historical native causes and R01 remain open"
+  ],
+  "targeted_retry": {
+    "attempt": 2,
+    "six_successful_executions_reused": [
+      {
+        "name": "core (windows-latest, OFF)",
+        "original_id": 120676883811,
+        "latest_alias_id": 120685324690,
+        "log_byte_identical": true
+      },
+      {
+        "name": "core (windows-latest, ON)",
+        "original_id": 120676883753,
+        "latest_alias_id": 120685325309,
+        "log_byte_identical": true
+      },
+      {
+        "name": "sanitizers",
+        "original_id": 120676883472,
+        "latest_alias_id": 120685325313,
+        "log_byte_identical": true
+      },
+      {
+        "name": "core (ubuntu-latest, ON)",
+        "original_id": 120676883855,
+        "latest_alias_id": 120685325402,
+        "log_byte_identical": true
+      },
+      {
+        "name": "core (macos-latest, ON)",
+        "original_id": 120676883729,
+        "latest_alias_id": 120685325553,
+        "log_byte_identical": true
+      },
+      {
+        "name": "core (macos-latest, OFF)",
+        "original_id": 120676883757,
+        "latest_alias_id": 120685368074,
+        "log_byte_identical": true
+      }
+    ],
+    "original_cancelled_job": 120676883643,
+    "original_limit": "20m0s during package downloads before SDK configure/build/tests",
+    "unchanged_deadline": true,
+    "original_timeout_evidence_sha256": "831392358cdf80146744e42fd1dfd9b6f21d538c9dae1eef7a266760881394fa"
+  }
+}

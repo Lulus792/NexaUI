@@ -1,0 +1,471 @@
+{
+  "date": "2026-10-21T16:48:06.015709+00:00",
+  "scope": "Private deadline recording preparation; no native UIA case executed",
+  "base": "98eac72f65b99cb1646bd1556cc01f2faa1386d2",
+  "source_proof": {
+    "base": "98eac72f65b99cb1646bd1556cc01f2faa1386d2",
+    "copies": [
+      {
+        "path": "examples/nexacloud/native_windows.c",
+        "baseline_sha256": "96bb04d811d50257952c5bebcd67f204f16efdce29e37143fe66e65bacc61d57",
+        "initial_copy_exact": true
+      },
+      {
+        "path": "examples/nexacloud/native_reflow.h",
+        "baseline_sha256": "286607066e6d21558158d941f939b4fb29638a593bba8d4ffcc2ca406a7c875f",
+        "initial_copy_exact": true
+      },
+      {
+        "path": "examples/nexacloud/scene.c",
+        "baseline_sha256": "c1e9751a3ae407641904e686117f7ff4f2647783835dcbf260ceeab25980615f",
+        "initial_copy_exact": true
+      },
+      {
+        "path": "examples/nexacloud/scene.h",
+        "baseline_sha256": "707c1aae84f441f560a388c50a582039a108670ba0650222d7cc960a4377540c",
+        "initial_copy_exact": true
+      }
+    ],
+    "host_changes": "include and post-failure call only; 150000ms and original outcome branch unchanged",
+    "client_reconstructs_original": true,
+    "client_insertions": "Two includes and four semantic-id stage marks; no assertion/input/timeout edit",
+    "capture_reconstructs_v6": true,
+    "capture_changes": "ROOT and two explicit image allowlist names only",
+    "wrapper_count": 54,
+    "native_executed": false
+  },
+  "controls": {
+    "controls": [
+      {
+        "case": "wrapper",
+        "command": [
+          "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\wrapper_control.exe"
+        ],
+        "exit": 0,
+        "expected_exit": 0,
+        "seconds": 0.1410000000614673
+      },
+      {
+        "case": "deadline",
+        "command": [
+          "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\deadline_control.exe"
+        ],
+        "exit": 1,
+        "expected_exit": 1,
+        "seconds": 0.7029999999795109
+      },
+      {
+        "case": "fast",
+        "command": [
+          "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\deadline_control.exe",
+          "--fast"
+        ],
+        "exit": 0,
+        "expected_exit": 0,
+        "seconds": 0.2970000000204891
+      }
+    ],
+    "original_failed_result_preserved_after_child_exit_zero": true,
+    "clock": "Control injects logical clock150001 without sleeping150s; native150000 constant unchanged",
+    "dump": {
+      "bytes": 28257,
+      "streams": 13,
+      "flags": 4096,
+      "modules": [
+        {
+          "base": 140697840975872,
+          "size": 94208,
+          "checksum": 0,
+          "timestamp": 1792600983,
+          "name": "deadline_control.exe"
+        },
+        {
+          "base": 140711600979968,
+          "size": 2523136,
+          "checksum": 2614080,
+          "timestamp": 1607703045,
+          "name": "ntdll.dll"
+        },
+        {
+          "base": 140711595540480,
+          "size": 831488,
+          "checksum": 864179,
+          "timestamp": 117254350,
+          "name": "kernel32.dll"
+        },
+        {
+          "base": 140711559364608,
+          "size": 4198400,
+          "checksum": 4267553,
+          "timestamp": 4220547579,
+          "name": "KERNELBASE.dll"
+        },
+        {
+          "base": 140711488651264,
+          "size": 651264,
+          "checksum": 692002,
+          "timestamp": 2947100353,
+          "name": "apphelp.dll"
+        },
+        {
+          "base": 140709767675904,
+          "size": 196608,
+          "checksum": 232871,
+          "timestamp": 1109832985,
+          "name": "VCRUNTIME140D.dll"
+        },
+        {
+          "base": 140710782500864,
+          "size": 61440,
+          "checksum": 91349,
+          "timestamp": 3035535092,
+          "name": "VCRUNTIME140_1D.dll"
+        },
+        {
+          "base": 140709477351424,
+          "size": 2113536,
+          "checksum": 2184356,
+          "timestamp": 270342055,
+          "name": "ucrtbased.dll"
+        },
+        {
+          "base": 140708888117248,
+          "size": 16228352,
+          "checksum": 1136335,
+          "timestamp": 1715920971,
+          "name": "clang_rt.asan_dynamic-x86_64.dll"
+        },
+        {
+          "base": 140711593967616,
+          "size": 770048,
+          "checksum": 855791,
+          "timestamp": 2543083369,
+          "name": "advapi32.dll"
+        },
+        {
+          "base": 140711594819584,
+          "size": 692224,
+          "checksum": 758904,
+          "timestamp": 1901987956,
+          "name": "msvcrt.dll"
+        },
+        {
+          "base": 140711599996928,
+          "size": 688128,
+          "checksum": 730314,
+          "timestamp": 1458215946,
+          "name": "sechost.dll"
+        },
+        {
+          "base": 140711571750912,
+          "size": 1146880,
+          "checksum": 1204147,
+          "timestamp": 3525981461,
+          "name": "rpcrt4.dll"
+        },
+        {
+          "base": 140711557922816,
+          "size": 1359872,
+          "checksum": 1446690,
+          "timestamp": 1061317723,
+          "name": "ucrtbase.dll"
+        },
+        {
+          "base": 140711113457664,
+          "size": 180224,
+          "checksum": 238695,
+          "timestamp": 3277708404,
+          "name": "VCRUNTIME140.dll"
+        },
+        {
+          "base": 140711156252672,
+          "size": 49152,
+          "checksum": 79179,
+          "timestamp": 3691554600,
+          "name": "VCRUNTIME140_1.dll"
+        }
+      ],
+      "threads": [
+        {
+          "tid": 21584,
+          "pc": 140711602429396,
+          "sp": 925822545864,
+          "context_bytes": 1232,
+          "stack_bytes": 4152,
+          "module": "ntdll.dll",
+          "module_rva": 1449428
+        },
+        {
+          "tid": 2176,
+          "pc": 140711602444836,
+          "sp": 925826544760,
+          "context_bytes": 1232,
+          "stack_bytes": 2952,
+          "module": "ntdll.dll",
+          "module_rva": 1464868
+        },
+        {
+          "tid": 23052,
+          "pc": 140711602444836,
+          "sp": 925827595016,
+          "context_bytes": 1232,
+          "stack_bytes": 1272,
+          "module": "ntdll.dll",
+          "module_rva": 1464868
+        },
+        {
+          "tid": 26304,
+          "pc": 140711602444836,
+          "sp": 925828642216,
+          "context_bytes": 1232,
+          "stack_bytes": 2648,
+          "module": "ntdll.dll",
+          "module_rva": 1464868
+        }
+      ],
+      "thread_info_stream": [
+        1804,
+        268
+      ],
+      "scope": "Validated own normal minidump layout and x64 contexts; no full memory or environment stream requested"
+    },
+    "live_frames": 21,
+    "observed_suspends_resumed": true,
+    "native_cloud_executed": false,
+    "interactive_window_created": false,
+    "cause_of_remote_timeout": "Still unproven",
+    "guards": [
+      {
+        "label": "birth",
+        "exit": 3,
+        "expected": 3
+      },
+      {
+        "label": "image",
+        "exit": 3,
+        "expected": 3
+      },
+      {
+        "label": "existing",
+        "exit": 2,
+        "expected": 2
+      },
+      {
+        "label": "outside-root",
+        "exit": 2,
+        "expected": 2
+      }
+    ],
+    "guard_child_exit": 0,
+    "no_overwrite_sentinel_sha256": "fe31629f2d3b0eeb32b98b64a4c89d2f7ac3bb7f71a38db9143d0d532e751726",
+    "capture_path": "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\deadline-capture-9372.jsonl",
+    "dump_path": "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\deadline-child-9372.dmp",
+    "program_hashes": {
+      "deadline_capture.exe": "191fe2bead9c41a8715adaf9983a1d542389219c4246144265e236dd8a8207ac",
+      "deadline_client.exe": "1cd9236bca2e13abeb983bd4fb82134d5868dad5333171a6fd57f57952e17313",
+      "deadline_control.exe": "49ab802c5c1ec7513816827b02192a2315cb5b6f8ba171a0a85adef31477619b",
+      "deadline_native.exe": "1c36f2f2c5fca7562441899a717a7a1d286a58487f310342cc3ce8ef5b84d8bf",
+      "wrapper_control.exe": "c0a67f8ce403d47ca480c09c9638f0af1e36f82441f9b7e2bbe2d216be5c7a50"
+    }
+  },
+  "analysis": {
+    "actual_wrapper": {
+      "completed_calls": 4,
+      "calls": [
+        {
+          "tid": 39604,
+          "qpc": 5509134528252,
+          "call": "IUIAutomationInvokePattern_Invoke",
+          "end_qpc": 5509134528482,
+          "result_hex": "00000000",
+          "wall_ms_including_diagnostic_write": 0.023
+        },
+        {
+          "tid": 39604,
+          "qpc": 5509134528941,
+          "call": "IUIAutomationInvokePattern_Invoke",
+          "end_qpc": 5509134529085,
+          "result_hex": "00000001",
+          "wall_ms_including_diagnostic_write": 0.0144
+        },
+        {
+          "tid": 39604,
+          "qpc": 5509134529288,
+          "call": "IUIAutomationInvokePattern_Invoke",
+          "end_qpc": 5509134529427,
+          "result_hex": "80070005",
+          "wall_ms_including_diagnostic_write": 0.0139
+        },
+        {
+          "tid": 39604,
+          "qpc": 5509134529630,
+          "call": "IUIAutomationInvokePattern_Release",
+          "end_qpc": 5509134529804,
+          "result_hex": "ffffffff",
+          "wall_ms_including_diagnostic_write": 0.0174
+        }
+      ],
+      "pending_begins": [],
+      "stage_marks": [
+        {
+          "tid": 39604,
+          "qpc": 5509134525511,
+          "stage": "wrapper_control",
+          "semantic_id": 0
+        }
+      ],
+      "frequencies": {
+        "39604": 10000000
+      },
+      "truncated": false,
+      "interpretation": "Pending begin means no covered end record; it does not alone prove a COM deadlock. Times include diagnostic writes. Capture gaps/truncation remain limits."
+    },
+    "synthetic_pending_and_truncation": {
+      "completed_calls": 1,
+      "calls": [
+        {
+          "tid": 1,
+          "qpc": 102,
+          "call": "inner",
+          "end_qpc": 103,
+          "result_hex": "00000000",
+          "wall_ms_including_diagnostic_write": 100.0
+        }
+      ],
+      "pending_begins": [
+        {
+          "tid": 1,
+          "qpc": 100,
+          "call": "outer"
+        },
+        {
+          "tid": 2,
+          "qpc": 101,
+          "call": "other"
+        }
+      ],
+      "stage_marks": [],
+      "frequencies": {
+        "1": 10
+      },
+      "truncated": true,
+      "interpretation": "Pending begin means no covered end record; it does not alone prove a COM deadlock. Times include diagnostic writes. Capture gaps/truncation remain limits."
+    },
+    "uncovered_end_rejected": true,
+    "unknown_frequency_not_fabricated": true
+  },
+  "private_pdbs": [
+    {
+      "program": "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\deadline_capture.exe",
+      "program_sha256": "191fe2bead9c41a8715adaf9983a1d542389219c4246144265e236dd8a8207ac",
+      "pdb": "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\deadline_capture.pdb",
+      "pdb_sha256": "bd74dbecfccb804561c2a562a7bdcc8bc01beb822a291d16b8eab75209374a12",
+      "actual_link_pdb": "D:/NEXAUI/OUT/UIA-CLOUD-DEADLINE-V1/BUILD/DEBUG/DEADLINE_CAPTURE.PDB"
+    },
+    {
+      "program": "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\deadline_client.exe",
+      "program_sha256": "1cd9236bca2e13abeb983bd4fb82134d5868dad5333171a6fd57f57952e17313",
+      "pdb": "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\deadline_client.pdb",
+      "pdb_sha256": "0d46c35fccb045f5191a5219dfc2d3e46ccd434217adf24a6d03e84c14c62df4",
+      "actual_link_pdb": "D:/NEXAUI/OUT/UIA-CLOUD-DEADLINE-V1/BUILD/DEBUG/DEADLINE_CLIENT.PDB"
+    },
+    {
+      "program": "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\deadline_control.exe",
+      "program_sha256": "49ab802c5c1ec7513816827b02192a2315cb5b6f8ba171a0a85adef31477619b",
+      "pdb": "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\deadline_control.pdb",
+      "pdb_sha256": "fc9db7ace606544e258b5b4ebf926c06957cbe298ef7c36eed3f9d0155426c06",
+      "actual_link_pdb": "D:/NEXAUI/OUT/UIA-CLOUD-DEADLINE-V1/BUILD/DEBUG/DEADLINE_CONTROL.PDB"
+    },
+    {
+      "program": "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\deadline_native.exe",
+      "program_sha256": "1c36f2f2c5fca7562441899a717a7a1d286a58487f310342cc3ce8ef5b84d8bf",
+      "pdb": "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\deadline_native.pdb",
+      "pdb_sha256": "68432985523a51593e7a78d34f995be87254f23ee7a82d50fc2f8196e5192b12",
+      "actual_link_pdb": "D:/NEXAUI/OUT/UIA-CLOUD-DEADLINE-V1/BUILD/DEBUG/DEADLINE_NATIVE.PDB"
+    },
+    {
+      "program": "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\wrapper_control.exe",
+      "program_sha256": "c0a67f8ce403d47ca480c09c9638f0af1e36f82441f9b7e2bbe2d216be5c7a50",
+      "pdb": "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build\\Debug\\wrapper_control.pdb",
+      "pdb_sha256": "8a74058aa6c9b01b8ccb385b110ce39f15a6b5d2fd52a9dd51e1b83939390a6a",
+      "actual_link_pdb": "D:/NEXAUI/OUT/UIA-CLOUD-DEADLINE-V1/BUILD/DEBUG/WRAPPER_CONTROL.PDB"
+    }
+  ],
+  "frozen_sdk_inputs": [
+    {
+      "path": "D:\\NexaUI\\out\\candidate-transfer-v1\\windows-shared-full-asan\\Debug\\nexaui.lib",
+      "sha256": "e0362ddbce8ce89abf9193631fef8d5271c2019fb7a979e7b2f9e353dafa30a3",
+      "bytes": 63574
+    },
+    {
+      "path": "D:\\NexaUI\\out\\candidate-transfer-v1\\windows-shared-full-asan\\Debug\\nexaui.dll",
+      "sha256": "3322649e778044ee223a7d29515850036788ba1b63544d37211798b8380175a3",
+      "bytes": 1529856
+    },
+    {
+      "path": "D:\\NexaUI\\out\\candidate-transfer-v1\\windows-shared-full-asan\\Debug\\nexaui_renderer_d3d12.lib",
+      "sha256": "df30ce1b4a46789d3fe27773f4f131b3cb17d39e7f650fd960ab37d09079af46",
+      "bytes": 300704
+    }
+  ],
+  "build": [
+    {
+      "name": "prepare",
+      "command": [
+        "C:/Users/angel/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+        "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\prepare.py"
+      ],
+      "exit": 0,
+      "seconds": 0.640999999945052
+    },
+    {
+      "name": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "D:\\NexaUI\\out\\uia-cloud-deadline-v1",
+        "-B",
+        "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-T",
+        "v143,version=14.38.33130",
+        "-DCMAKE_SYSTEM_VERSION=10.0.26100.0"
+      ],
+      "exit": 0,
+      "seconds": 0.43700000003445894
+    },
+    {
+      "name": "build",
+      "command": [
+        "cmake",
+        "--build",
+        "D:\\NexaUI\\out\\uia-cloud-deadline-v1\\build",
+        "--config",
+        "Debug",
+        "--parallel",
+        "2"
+      ],
+      "exit": 0,
+      "seconds": 5.515999999945052
+    }
+  ],
+  "approved_dialog_sources_unchanged": [
+    "examples/nexacloud/scene.c",
+    "examples/nexacloud/CMakeLists.txt",
+    "examples/nexacloud/dialog_test.c"
+  ],
+  "prior_ci_evidence_files_unchanged": 26,
+  "index_empty": true,
+  "limits": [
+    "Original Windows Shared CI remains119/120 red; remote failure cause unproven",
+    "Control uses injected logical clock, not actual150-second native execution",
+    "Wrapper control checks representative HRESULT/ULONG/call count; not every real UIA method execution",
+    "Diagnostic writes perturb wall timing; not zero-overhead profiling",
+    "Post-failure snapshot is later/sequential and partial; no original deadline-point atomic stack",
+    "No new native/interative test, SSH attempt, source commit/push/merge or OS setting change",
+    "Private compiled host uses earlier frozen ASan SDK input; no full SDK acceptance claimed"
+  ]
+}

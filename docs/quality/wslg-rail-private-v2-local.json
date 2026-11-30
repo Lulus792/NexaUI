@@ -1,0 +1,1386 @@
+{
+  "source_base": "b9071f2768ac7f4958ae87792f856472308a664e",
+  "recorded_at_utc": "2026-10-20T23:23:13.531682+00:00",
+  "platform": "Windows11 10.0.26200.0; shared Alpine-Dev; WSLg1.0.73.2/msrdc1.2.7214.0",
+  "toolchain": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe\nVCToolsVersion=14.38.33130\nWindowsSDKVersion=10.0.26100.0\\\n",
+  "scope": "Synthetic private V2 PID filter and real single-provider/PID bounded observation; normal/fullscreen SHM comparison; no kernel trace, attach, restart, settings or SDK/app change",
+  "client_before": {
+    "pid": 15792,
+    "path": "C:\\Program Files\\WSL\\msrdc.exe",
+    "birth_filetime_utc": "134369782707092576"
+  },
+  "client_after": {
+    "pid": 15792,
+    "path": "C:\\Program Files\\WSL\\msrdc.exe",
+    "birth_filetime_utc": "134369782707092576"
+  },
+  "own_controls": {
+    "steps": [
+      {
+        "ready_pid": 13348,
+        "register": 0
+      },
+      {
+        "ready_pid": 33288,
+        "register": 0
+      },
+      {
+        "start": 0,
+        "pid_filter": 13348,
+        "in_process": false,
+        "properties_size": 144
+      },
+      {
+        "enable": 0
+      },
+      {
+        "emitter_pid": 13348,
+        "enabled": true,
+        "write": 0
+      },
+      {
+        "emitter_pid": 33288,
+        "enabled": false,
+        "write": 0
+      },
+      {
+        "unregister": 0
+      },
+      {
+        "unregister": 0
+      }
+    ],
+    "recording_scope": "own helper processes/synthetic provider only",
+    "included_pid": 13348,
+    "excluded_pid": 33288,
+    "filtered_start": 0,
+    "controller_tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":2,\"log_buffers_lost\":0}\n",
+    "controller_stderr": "",
+    "controller_exit": 0,
+    "inproc": {
+      "exit": 0,
+      "stdout": "{\"start\":0,\"pid_filter\":11964,\"in_process\":true,\"properties_size\":144}\n{\"enable\":0}\n{\"own_enabled\":true,\"own_write\":0}\n{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":2,\"log_buffers_lost\":0}\n{\"own_unregister\":0}\n",
+      "stderr": ""
+    },
+    "decode": [
+      {
+        "file": "filtered.etl",
+        "exit": 0,
+        "stderr": ""
+      },
+      {
+        "file": "inproc.etl",
+        "exit": 0,
+        "stderr": ""
+      }
+    ]
+  },
+  "kernel_registration_count_counterexample": {
+    "steps": [
+      {
+        "ready_pid": 22988,
+        "register": 0
+      },
+      {
+        "ready_pid": 37292,
+        "register": 0
+      },
+      {
+        "start": 0,
+        "pid_filter": 22988,
+        "in_process": false,
+        "properties_size": 144
+      },
+      {
+        "enable": 0
+      },
+      {
+        "emitter_pid": 22988,
+        "enabled": true,
+        "write": 0
+      },
+      {
+        "emitter_pid": 37292,
+        "enabled": false,
+        "write": 0
+      }
+    ],
+    "included_pid": 22988,
+    "excluded_pid": 37292,
+    "before": [
+      {
+        "pid": 22988,
+        "flags": 0,
+        "enabled_session_count": 0
+      }
+    ],
+    "during": [
+      {
+        "pid": 22988,
+        "flags": 0,
+        "enabled_session_count": 0
+      }
+    ],
+    "controller": {
+      "exit": 0,
+      "tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":2,\"log_buffers_lost\":0}\n",
+      "stderr": ""
+    },
+    "after": [
+      {
+        "pid": 22988,
+        "flags": 0,
+        "enabled_session_count": 0
+      }
+    ],
+    "emitter_cleanup": [
+      {
+        "exit": 0,
+        "stdout": "{\"unregister\":0}\n",
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"unregister\":0}\n",
+        "stderr": ""
+      }
+    ],
+    "decode": {
+      "exit": 0,
+      "stdout": "{\"event_pid\":22988,\"id\":0,\"opcode\":0,\"payload_bytes\":60}\n{\"process_trace\":0,\"close_trace\":0,\"observed\":1}\n",
+      "stderr": ""
+    }
+  },
+  "initial_client_preflight": {
+    "client": {
+      "pid": 15792,
+      "path": "C:\\Program Files\\WSL\\msrdc.exe",
+      "birth_filetime_utc": "134369782707092576"
+    },
+    "before": [
+      {
+        "pid": 15792,
+        "flags": 0,
+        "enabled_session_count": 0
+      },
+      {
+        "pid": 15792,
+        "flags": 0,
+        "enabled_session_count": 0
+      }
+    ],
+    "controller_scope": "single RailPlugin GUID/single existing msrdc PID; private V2; no settings/attach/restart",
+    "fixture_launched": false,
+    "fixture_sha256": "97a43e003fd93192649689e2f493fac6851c183fedc7f2080f5f54675cc635ac",
+    "controller_command": [
+      "D:\\NexaUI\\out\\rdp-private-v2-20261021\\rail-controller.exe",
+      "15792",
+      "134369782707092576",
+      "D:\\NexaUI\\out\\rdp-private-v2-20261021\\rail.etl"
+    ],
+    "during": [
+      {
+        "pid": 15792,
+        "flags": 0,
+        "enabled_session_count": 0
+      },
+      {
+        "pid": 15792,
+        "flags": 0,
+        "enabled_session_count": 0
+      }
+    ],
+    "client_attachment_metadata_pass": false,
+    "controller_headers": [
+      {
+        "start": 0,
+        "target_pid": 15792,
+        "identity_guard": true,
+        "maximum_seconds": 15
+      },
+      {
+        "enable": 0
+      }
+    ],
+    "controller_tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":1,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+    "controller_stderr": "",
+    "controller_exit": 0,
+    "after": [
+      {
+        "pid": 15792,
+        "flags": 0,
+        "enabled_session_count": 0
+      },
+      {
+        "pid": 15792,
+        "flags": 0,
+        "enabled_session_count": 0
+      }
+    ],
+    "provider_enable_counts_restored": true
+  },
+  "initial_preflight_limit": "Withheld workload because of an invalid EnableCount gate; not a failed attachment. Synthetic counterexample falsified gate before substantive observation.",
+  "private_fullscreen": {
+    "result": {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1600x1200x24",
+        "python3",
+        "/mnt/d/NexaUI/tests/run_weston_native.py",
+        "--work-dir",
+        "/mnt/d/NexaUI/out/rdp-private-v2-20261021/private-fullscreen",
+        "--timeout",
+        "12",
+        "--",
+        "/mnt/d/NexaUI/out/rdp-private-v2-20261021/fullscreen-control"
+      ],
+      "exit": 0,
+      "seconds": 2.730763941995974,
+      "stdout": "TOP_CONFIGURE width=1600 height=1200\nTOP_CONFIGURE width=1600 height=1200\nSHM_FRAME configured=2 done=1 released=0 seconds=0.252765 result=0\n"
+    },
+    "session": {
+      "status": "passed",
+      "command": [
+        "/mnt/d/NexaUI/out/rdp-private-v2-20261021/fullscreen-control"
+      ],
+      "scope": "Private Weston/Xvfb Wayland integration; virtual input, no physical/human acceptance",
+      "weston_command": [
+        "/mnt/d/NexaUI/out/wslg-fifo-protocol-20261020/private-weston-final",
+        "--backend=x11-backend.so",
+        "--use-pixman",
+        "--shell=/mnt/d/NexaUI/out/private-weston-14/root/usr/lib/weston/desktop-shell.so",
+        "--width=1600",
+        "--height=1200",
+        "--idle-time=0",
+        "--socket=nexaui-test",
+        "--config=/mnt/d/NexaUI/out/rdp-private-v2-20261021/private-fullscreen/weston.ini"
+      ],
+      "display": ":101",
+      "weston_pid": 87100,
+      "child_pid": 87101,
+      "startup_seconds": 0.6796458829994663,
+      "child_exit": 0,
+      "weston_exit": 0,
+      "elapsed_seconds": 1.7913691799985827,
+      "exit_code": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "observation",
+      "result": {
+        "client": {
+          "pid": 15792,
+          "path": "C:\\Program Files\\WSL\\msrdc.exe",
+          "birth_filetime_utc": "134369782707092576"
+        },
+        "before": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_launched": true,
+        "activation_scope": "Start/Enable API success is setup only; kernel EnableCount not a private-logger activation oracle",
+        "fixture_sha256": "97a43e003fd93192649689e2f493fac6851c183fedc7f2080f5f54675cc635ac",
+        "during": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_command": [
+          "wsl",
+          "-d",
+          "Alpine-Dev",
+          "--exec",
+          "timeout",
+          "8",
+          "sh",
+          "-c",
+          "printf \"NEXAUI_LINUX_PID=%s\\n\" \"$$\"; exec env WAYLAND_DEBUG=client ASAN_OPTIONS=halt_on_error=1:detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 /mnt/d/NexaUI/out/wslg-fifo-protocol-20261020/frame-control"
+        ],
+        "fixture": {
+          "exit": 2,
+          "seconds": 5.217999999993481
+        },
+        "controller_headers": [
+          {
+            "start": 0,
+            "target_pid": 15792,
+            "identity_guard": true,
+            "maximum_seconds": 15
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "controller_tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":2,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+        "controller_stderr": "",
+        "controller_exit": 0,
+        "after": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "decode": {
+          "exit": 0,
+          "stderr": ""
+        }
+      },
+      "decode_summary": {
+        "count": 69,
+        "other_provider_count": 2,
+        "foreign_pid_count": 0,
+        "metadata_errors": 0,
+        "process_trace": 0,
+        "close_trace": 0,
+        "frequency": 10000000,
+        "events_lost_header": 0
+      },
+      "window_id": 39,
+      "owned_title_updates": [],
+      "successful_window_creates": [],
+      "selected_window_orders": [
+        {
+          "qpc": 4878308974626,
+          "name": "WindowOrderReceived",
+          "properties": {
+            "pdu": 2548663242222,
+            "DecodeHResult": 0,
+            "FieldsPresent": 293723930,
+            "WindowId": 39,
+            "New": 268435456,
+            "Deleted": 0,
+            "OwnerWindowId": 4294967295,
+            "Style": 2496069632,
+            "StyleEx": 524288,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        },
+        {
+          "qpc": 4878359171956,
+          "name": "WindowOrderReceived",
+          "properties": {
+            "pdu": 2548599224197,
+            "DecodeHResult": 0,
+            "FieldsPresent": 553648128,
+            "WindowId": 39,
+            "New": 0,
+            "Deleted": 536870912,
+            "OwnerWindowId": 0,
+            "Style": 0,
+            "StyleEx": 0,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        }
+      ],
+      "stdout": "NEXAUI_LINUX_PID=86349\nSHM_FRAME configured=2 done=0 released=0 seconds=5.018419 result=2\n",
+      "surface_enter_log_present": false
+    },
+    {
+      "name": "fullscreen-observation",
+      "result": {
+        "client": {
+          "pid": 15792,
+          "path": "C:\\Program Files\\WSL\\msrdc.exe",
+          "birth_filetime_utc": "134369782707092576"
+        },
+        "before": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_launched": true,
+        "activation_scope": "Start/Enable API success is setup only; kernel EnableCount not a private-logger activation oracle",
+        "fixture_sha256": "4f82a86c500da441466cc6e0ae3e4adbf7e2af4aeed8d296cd4b87c432928485",
+        "during": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_command": [
+          "wsl",
+          "-d",
+          "Alpine-Dev",
+          "--exec",
+          "timeout",
+          "8",
+          "sh",
+          "-c",
+          "printf \"NEXAUI_LINUX_PID=%s\\n\" \"$$\"; exec env WAYLAND_DEBUG=client ASAN_OPTIONS=halt_on_error=1:detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 /mnt/d/NexaUI/out/rdp-private-v2-20261021/fullscreen-control"
+        ],
+        "fixture": {
+          "exit": 0,
+          "seconds": 0.4380000000237487
+        },
+        "controller_headers": [
+          {
+            "start": 0,
+            "target_pid": 15792,
+            "identity_guard": true,
+            "maximum_seconds": 15
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "controller_tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":4,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+        "controller_stderr": "",
+        "controller_exit": 0,
+        "after": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "decode": {
+          "exit": 0,
+          "stderr": ""
+        }
+      },
+      "decode_summary": {
+        "count": 153,
+        "other_provider_count": 2,
+        "foreign_pid_count": 0,
+        "metadata_errors": 0,
+        "process_trace": 0,
+        "close_trace": 0,
+        "frequency": 10000000,
+        "events_lost_header": 0
+      },
+      "window_id": 40,
+      "owned_title_updates": [
+        {
+          "pdu": 2548663242412,
+          "DecodeHResult": 0,
+          "FieldsPresent": 25235228,
+          "WindowId": 40,
+          "New": 0,
+          "Deleted": 0,
+          "OwnerWindowId": 0,
+          "Style": 2483224576,
+          "StyleEx": 0,
+          "Show": 5,
+          "Title": true,
+          "X": 0,
+          "Y": 0,
+          "Width": 1920,
+          "Height": 1080
+        }
+      ],
+      "successful_window_creates": [
+        {
+          "qpc": 4879869363608,
+          "hwnd": 20450214,
+          "hr": 0
+        }
+      ],
+      "selected_window_orders": [
+        {
+          "qpc": 4879868940394,
+          "name": "WindowOrderReceived",
+          "properties": {
+            "pdu": 2548663242317,
+            "DecodeHResult": 0,
+            "FieldsPresent": 293723930,
+            "WindowId": 40,
+            "New": 268435456,
+            "Deleted": 0,
+            "OwnerWindowId": 4294967295,
+            "Style": 2496069632,
+            "StyleEx": 524288,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        },
+        {
+          "qpc": 4879869464334,
+          "name": "WindowOrderReceived",
+          "properties": {
+            "pdu": 2548663242412,
+            "DecodeHResult": 0,
+            "FieldsPresent": 25235228,
+            "WindowId": 40,
+            "New": 0,
+            "Deleted": 0,
+            "OwnerWindowId": 0,
+            "Style": 2483224576,
+            "StyleEx": 0,
+            "Show": 5,
+            "Title": true,
+            "X": 0,
+            "Y": 0,
+            "Width": 1920,
+            "Height": 1080
+          }
+        }
+      ],
+      "stdout": "NEXAUI_LINUX_PID=87184\nTOP_CONFIGURE width=1920 height=1080\nTOP_CONFIGURE width=1920 height=1080\nSHM_FRAME configured=2 done=1 released=0 seconds=0.072549 result=0\n",
+      "surface_enter_log_present": true
+    },
+    {
+      "name": "post-fullscreen-normal",
+      "result": {
+        "client": {
+          "pid": 15792,
+          "path": "C:\\Program Files\\WSL\\msrdc.exe",
+          "birth_filetime_utc": "134369782707092576"
+        },
+        "before": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_launched": true,
+        "activation_scope": "Start/Enable API success is setup only; kernel EnableCount not a private-logger activation oracle",
+        "fixture_sha256": "97a43e003fd93192649689e2f493fac6851c183fedc7f2080f5f54675cc635ac",
+        "during": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_command": [
+          "wsl",
+          "-d",
+          "Alpine-Dev",
+          "--exec",
+          "timeout",
+          "8",
+          "sh",
+          "-c",
+          "printf \"NEXAUI_LINUX_PID=%s\\n\" \"$$\"; exec env WAYLAND_DEBUG=client ASAN_OPTIONS=halt_on_error=1:detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 /mnt/d/NexaUI/out/wslg-fifo-protocol-20261020/frame-control"
+        ],
+        "fixture": {
+          "exit": 2,
+          "seconds": 5.547000000020489
+        },
+        "controller_headers": [
+          {
+            "start": 0,
+            "target_pid": 15792,
+            "identity_guard": true,
+            "maximum_seconds": 15
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "controller_tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":2,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+        "controller_stderr": "",
+        "controller_exit": 0,
+        "after": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "decode": {
+          "exit": 0,
+          "stderr": ""
+        }
+      },
+      "decode_summary": {
+        "count": 68,
+        "other_provider_count": 2,
+        "foreign_pid_count": 0,
+        "metadata_errors": 0,
+        "process_trace": 0,
+        "close_trace": 0,
+        "frequency": 10000000,
+        "events_lost_header": 0
+      },
+      "window_id": 41,
+      "owned_title_updates": [],
+      "successful_window_creates": [],
+      "selected_window_orders": [
+        {
+          "qpc": 4880285705796,
+          "name": "WindowOrderReceived",
+          "properties": {
+            "pdu": 2548663280656,
+            "DecodeHResult": 0,
+            "FieldsPresent": 293723930,
+            "WindowId": 41,
+            "New": 268435456,
+            "Deleted": 0,
+            "OwnerWindowId": 4294967295,
+            "Style": 2496069632,
+            "StyleEx": 524288,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        },
+        {
+          "qpc": 4880336150251,
+          "name": "WindowOrderReceived",
+          "properties": {
+            "pdu": 2548599224197,
+            "DecodeHResult": 0,
+            "FieldsPresent": 553648128,
+            "WindowId": 41,
+            "New": 0,
+            "Deleted": 536870912,
+            "OwnerWindowId": 0,
+            "Style": 0,
+            "StyleEx": 0,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        }
+      ],
+      "stdout": "NEXAUI_LINUX_PID=87356\nSHM_FRAME configured=2 done=0 released=0 seconds=5.040183 result=2\n",
+      "surface_enter_log_present": false
+    },
+    {
+      "name": "same-binary-normal",
+      "result": {
+        "client": {
+          "pid": 15792,
+          "path": "C:\\Program Files\\WSL\\msrdc.exe",
+          "birth_filetime_utc": "134369782707092576"
+        },
+        "before": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_launched": true,
+        "activation_scope": "Start/Enable API success is setup only; kernel EnableCount not a private-logger activation oracle",
+        "fixture_sha256": "c445c700398a991bb10ddd9e0230a4cac081470a2cc60ea25d2979210ba255c3",
+        "during": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_command": [
+          "wsl",
+          "-d",
+          "Alpine-Dev",
+          "--exec",
+          "timeout",
+          "8",
+          "sh",
+          "-c",
+          "printf \"NEXAUI_LINUX_PID=%s\\n\" \"$$\"; exec env WAYLAND_DEBUG=client ASAN_OPTIONS=halt_on_error=1:detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 /mnt/d/NexaUI/out/rdp-private-v2-20261021/placement-control normal"
+        ],
+        "fixture": {
+          "exit": 2,
+          "seconds": 5.469000000040978
+        },
+        "controller_headers": [
+          {
+            "start": 0,
+            "target_pid": 15792,
+            "identity_guard": true,
+            "maximum_seconds": 15
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "controller_tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":2,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+        "controller_stderr": "",
+        "controller_exit": 0,
+        "after": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "decode": {
+          "exit": 0,
+          "stderr": ""
+        }
+      },
+      "decode_summary": {
+        "count": 54,
+        "other_provider_count": 2,
+        "foreign_pid_count": 0,
+        "metadata_errors": 0,
+        "process_trace": 0,
+        "close_trace": 0,
+        "frequency": 10000000,
+        "events_lost_header": 0
+      },
+      "window_id": 42,
+      "owned_title_updates": [],
+      "successful_window_creates": [],
+      "selected_window_orders": [
+        {
+          "qpc": 4881149828432,
+          "name": "WindowOrderReceived",
+          "properties": {
+            "pdu": 2548663280751,
+            "DecodeHResult": 0,
+            "FieldsPresent": 293723930,
+            "WindowId": 42,
+            "New": 268435456,
+            "Deleted": 0,
+            "OwnerWindowId": 4294967295,
+            "Style": 2496069632,
+            "StyleEx": 524288,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        },
+        {
+          "qpc": 4881199987204,
+          "name": "WindowOrderReceived",
+          "properties": {
+            "pdu": 2548599224197,
+            "DecodeHResult": 0,
+            "FieldsPresent": 553648128,
+            "WindowId": 42,
+            "New": 0,
+            "Deleted": 536870912,
+            "OwnerWindowId": 0,
+            "Style": 0,
+            "StyleEx": 0,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        }
+      ],
+      "stdout": "NEXAUI_LINUX_PID=87599\nPLACEMENT_MODE normal\nTOP_CONFIGURE width=0 height=0\nTOP_CONFIGURE width=0 height=0\nSHM_FRAME configured=2 done=0 released=0 seconds=5.014072 result=2\n",
+      "surface_enter_log_present": false
+    },
+    {
+      "name": "same-binary-fullscreen",
+      "result": {
+        "client": {
+          "pid": 15792,
+          "path": "C:\\Program Files\\WSL\\msrdc.exe",
+          "birth_filetime_utc": "134369782707092576"
+        },
+        "before": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_launched": true,
+        "activation_scope": "Start/Enable API success is setup only; kernel EnableCount not a private-logger activation oracle",
+        "fixture_sha256": "c445c700398a991bb10ddd9e0230a4cac081470a2cc60ea25d2979210ba255c3",
+        "during": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_command": [
+          "wsl",
+          "-d",
+          "Alpine-Dev",
+          "--exec",
+          "timeout",
+          "8",
+          "sh",
+          "-c",
+          "printf \"NEXAUI_LINUX_PID=%s\\n\" \"$$\"; exec env WAYLAND_DEBUG=client ASAN_OPTIONS=halt_on_error=1:detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 /mnt/d/NexaUI/out/rdp-private-v2-20261021/placement-control fullscreen"
+        ],
+        "fixture": {
+          "exit": 0,
+          "seconds": 0.7660000000032596
+        },
+        "controller_headers": [
+          {
+            "start": 0,
+            "target_pid": 15792,
+            "identity_guard": true,
+            "maximum_seconds": 15
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "controller_tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":4,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+        "controller_stderr": "",
+        "controller_exit": 0,
+        "after": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "decode": {
+          "exit": 0,
+          "stderr": ""
+        }
+      },
+      "decode_summary": {
+        "count": 153,
+        "other_provider_count": 2,
+        "foreign_pid_count": 0,
+        "metadata_errors": 0,
+        "process_trace": 0,
+        "close_trace": 0,
+        "frequency": 10000000,
+        "events_lost_header": 0
+      },
+      "window_id": 43,
+      "owned_title_updates": [
+        {
+          "pdu": 2548663280941,
+          "DecodeHResult": 0,
+          "FieldsPresent": 25235228,
+          "WindowId": 43,
+          "New": 0,
+          "Deleted": 0,
+          "OwnerWindowId": 0,
+          "Style": 2483224576,
+          "StyleEx": 0,
+          "Show": 5,
+          "Title": true,
+          "X": 0,
+          "Y": 0,
+          "Width": 1920,
+          "Height": 1080
+        }
+      ],
+      "successful_window_creates": [
+        {
+          "qpc": 4881213686633,
+          "hwnd": 8063890,
+          "hr": 0
+        }
+      ],
+      "selected_window_orders": [
+        {
+          "qpc": 4881213131604,
+          "name": "WindowOrderReceived",
+          "properties": {
+            "pdu": 2548663280846,
+            "DecodeHResult": 0,
+            "FieldsPresent": 293723930,
+            "WindowId": 43,
+            "New": 268435456,
+            "Deleted": 0,
+            "OwnerWindowId": 4294967295,
+            "Style": 2496069632,
+            "StyleEx": 524288,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        },
+        {
+          "qpc": 4881213775722,
+          "name": "WindowOrderReceived",
+          "properties": {
+            "pdu": 2548663280941,
+            "DecodeHResult": 0,
+            "FieldsPresent": 25235228,
+            "WindowId": 43,
+            "New": 0,
+            "Deleted": 0,
+            "OwnerWindowId": 0,
+            "Style": 2483224576,
+            "StyleEx": 0,
+            "Show": 5,
+            "Title": true,
+            "X": 0,
+            "Y": 0,
+            "Width": 1920,
+            "Height": 1080
+          }
+        }
+      ],
+      "stdout": "NEXAUI_LINUX_PID=87632\nPLACEMENT_MODE fullscreen\nTOP_CONFIGURE width=1920 height=1080\nTOP_CONFIGURE width=1920 height=1080\nSHM_FRAME configured=2 done=1 released=0 seconds=0.065444 result=0\n",
+      "surface_enter_log_present": true
+    }
+  ],
+  "builds": {
+    "windows_control": "cmd.exe /c out/rdp-private-v2-20261021/build.cmd; exit0",
+    "windows_controller": "cmd.exe /c out/rdp-private-v2-20261021/build-rail.cmd; final exit0",
+    "windows_decoder": "cmd.exe /c out/rdp-private-v2-20261021/build-decode.cmd; exit0",
+    "initial_controller_build": "Missing evntprov.h caused C2079/C2065 before any workload; explicit SDK include corrected, clean final build retained.",
+    "linux_fullscreen_and_placement": "clang -std=c17 -O1 -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -I/mnt/d/NexaUI/out/vulkan-sanitize/generated/wayland SOURCE /mnt/d/NexaUI/out/vulkan-sanitize/generated/wayland/xdg-shell-protocol.c -lwayland-client -o BINARY; both exit0"
+  },
+  "conclusions": {
+    "verified": [
+      "Private V2 single-PID control works in current non-elevated environment",
+      "Kernel EnableCount0 does not rule out private capture",
+      "Same binary normal fails/fullscreen succeeds with client title/RAIL/HWND evidence",
+      "All owned trace sessions stopped successfully and client identity unchanged"
+    ],
+    "inference": "Investigate normal mapping/placement/output assignment and subsequent update/repaint path",
+    "not_proven": [
+      "Exact faulty line or live server work-area/output-mask state",
+      "Direct server Surface-pointer/PID to negative-case RAIL-ID join",
+      "Normal-window correction",
+      "Physical display/input/IME/assistive acceptance",
+      "R01 lower-layer cause or startup acceptance"
+    ]
+  },
+  "files": {
+    "out/rdp-private-v2-20261021/build-decode.cmd": {
+      "bytes": 407,
+      "sha256": "00c23cae00840518b89ad0807dc931cd1770a414985abb255f4c6af08466c182"
+    },
+    "out/rdp-private-v2-20261021/build-rail.cmd": {
+      "bytes": 415,
+      "sha256": "1b1ffe8e07f4dbf32c6db574cf0f6116cdaf5934ede9f104b8d6086315fb95f5"
+    },
+    "out/rdp-private-v2-20261021/build.cmd": {
+      "bytes": 383,
+      "sha256": "0340e29478d6cb952926867a60a3e1b50c2cdf1a489b0677a81799d05c31d23e"
+    },
+    "out/rdp-private-v2-20261021/client-after.json": {
+      "bytes": 117,
+      "sha256": "3eb49c1bc0b4f20158897f01d0bf8320506dbfc0ae82b7795c1cb7462a21eed0"
+    },
+    "out/rdp-private-v2-20261021/client-before.json": {
+      "bytes": 117,
+      "sha256": "3eb49c1bc0b4f20158897f01d0bf8320506dbfc0ae82b7795c1cb7462a21eed0"
+    },
+    "out/rdp-private-v2-20261021/control.c": {
+      "bytes": 6598,
+      "sha256": "5b49778a054604e4051af7edf84fb7e898c3e68286f7f645d77848e17bf5b9c2"
+    },
+    "out/rdp-private-v2-20261021/control.exe": {
+      "bytes": 688128,
+      "sha256": "797a1145cb7e96f0b62655d5d007f1c9891aef65e81873ba7d12521b2dc78568"
+    },
+    "out/rdp-private-v2-20261021/control.ilk": {
+      "bytes": 3787376,
+      "sha256": "abdfc97cd02e89b2ea74e759b51db241eae004345d08f578411b0b812a8a066b"
+    },
+    "out/rdp-private-v2-20261021/control.obj": {
+      "bytes": 35728,
+      "sha256": "0e0f50442d5c25c7829552fdad4cbaf927cee9e279f39a9f3f350bdc828af4c4"
+    },
+    "out/rdp-private-v2-20261021/control.pdb": {
+      "bytes": 7974912,
+      "sha256": "29a85eeb6a8ca96f889947577a338ae0543b32d633a66e504833d1f8d31b9be8"
+    },
+    "out/rdp-private-v2-20261021/filtered.etl": {
+      "bytes": 32768,
+      "sha256": "f9d3e82da51e259f11e75d2086509941dcbdbcfe6d86e6da8e44f3ce673a2fc4"
+    },
+    "out/rdp-private-v2-20261021/filtered.etl.decoded.jsonl": {
+      "bytes": 108,
+      "sha256": "d342146e0330b89896b6d7a261e2485417ab9edcb0bd0e8467ae1ba87cf40815"
+    },
+    "out/rdp-private-v2-20261021/finalize.py": {
+      "bytes": 8011,
+      "sha256": "dac6ee83a55ec3293a3d22938e96d3804d1d16695e7fb0424d338fc9a0e51c2f"
+    },
+    "out/rdp-private-v2-20261021/fullscreen-control": {
+      "bytes": 2917328,
+      "sha256": "4f82a86c500da441466cc6e0ae3e4adbf7e2af4aeed8d296cd4b87c432928485"
+    },
+    "out/rdp-private-v2-20261021/fullscreen-control.c": {
+      "bytes": 6368,
+      "sha256": "caedf177b8170dcd696d172d7b743a72cd1b12b1500e1c175dd6c7c3bc8ad75a"
+    },
+    "out/rdp-private-v2-20261021/fullscreen-observation/decoded.jsonl": {
+      "bytes": 48427,
+      "sha256": "f51733adba2259ef953fb076d1f130f22d4514fab31d762611b2863f66d099f1"
+    },
+    "out/rdp-private-v2-20261021/fullscreen-observation/rail.etl": {
+      "bytes": 65536,
+      "sha256": "cd97d93ca30717db89b8543d61c24cc585c71b77227c82522ddfd823d0978a6a"
+    },
+    "out/rdp-private-v2-20261021/fullscreen-observation/result.json": {
+      "bytes": 1841,
+      "sha256": "298a0b155e392417278fbc2c33916068c9b0a673cb0f3e7f50bd5ce59d046f23"
+    },
+    "out/rdp-private-v2-20261021/fullscreen-observation/shm.stderr": {
+      "bytes": 4927,
+      "sha256": "a50efe63c05fce3a6e1f8f1f493df9414b207b0ffb45d01c8d5ffce098aaf25a"
+    },
+    "out/rdp-private-v2-20261021/fullscreen-observation/shm.stdout": {
+      "bytes": 164,
+      "sha256": "45b31e5a00c0e5ae0b87289c01a9ba618c17516f00acc9d4a4512aab3901d641"
+    },
+    "out/rdp-private-v2-20261021/fullscreen-variant.json": {
+      "bytes": 2276,
+      "sha256": "ccd2f98609997af4ae4d8216ddae3d388dd110defe8eadf9f222e7795f39e899"
+    },
+    "out/rdp-private-v2-20261021/inproc.etl": {
+      "bytes": 32768,
+      "sha256": "59659db3625fda4b9bd855f95b8ae1a424081ae003a2547d133cdf8610f040dd"
+    },
+    "out/rdp-private-v2-20261021/inproc.etl.decoded.jsonl": {
+      "bytes": 108,
+      "sha256": "baeba01592d0b342a6c853f4bfdb8b89d5e91afbe98d2ab86a1aa96a29a74fda"
+    },
+    "out/rdp-private-v2-20261021/learning-evidence.json": {
+      "bytes": 1651,
+      "sha256": "becd4d57f4078ca7d2d9a47344a189a20e8e3f655dda3447178c08d0c900459e"
+    },
+    "out/rdp-private-v2-20261021/learning-note.json": {
+      "bytes": 850,
+      "sha256": "ada770de322892e92b8d840f2eb62cca0337479e21f01346424442c28ec7d07d"
+    },
+    "out/rdp-private-v2-20261021/learning.md": {
+      "bytes": 3246,
+      "sha256": "9a99bc43aee83f02d41af182dbb7fb7d4c8865558142feeb0cb682be7e229aa0"
+    },
+    "out/rdp-private-v2-20261021/make-fullscreen-control.py": {
+      "bytes": 2643,
+      "sha256": "9709e93a02852b4dd310d723186674a5a9180abd81f44bd6c59fe5f85a3fe442"
+    },
+    "out/rdp-private-v2-20261021/observation/decoded.jsonl": {
+      "bytes": 22447,
+      "sha256": "d3fbbac27dc55dd0d6f36916c1b0271f860e1fab0d2cd3dbb0e5a4b24a7c4a01"
+    },
+    "out/rdp-private-v2-20261021/observation/rail.etl": {
+      "bytes": 32768,
+      "sha256": "28b4b4bfcb7ee50ad4a97e10d312f67e6fc14674d958046284b6ee6568f96f82"
+    },
+    "out/rdp-private-v2-20261021/observation/result.json": {
+      "bytes": 1839,
+      "sha256": "927a5e5da82ec6cd1922f1df2b8b16b539a37bb833a6def51c79a112fc218458"
+    },
+    "out/rdp-private-v2-20261021/observation/shm.stderr": {
+      "bytes": 4165,
+      "sha256": "b6032f47ab4f539875139016947b6b389af8c1d1cbfcce8228eb9780c8a99f3d"
+    },
+    "out/rdp-private-v2-20261021/observation/shm.stdout": {
+      "bytes": 90,
+      "sha256": "59670a28798f0a4e70ee807fe9732086ae9972e5abef20c501026514dade3428"
+    },
+    "out/rdp-private-v2-20261021/placement-control": {
+      "bytes": 2918304,
+      "sha256": "c445c700398a991bb10ddd9e0230a4cac081470a2cc60ea25d2979210ba255c3"
+    },
+    "out/rdp-private-v2-20261021/placement-control.c": {
+      "bytes": 6593,
+      "sha256": "fe86a99ca39b9e17ca3b5bbfbcd4c40ee0b8de6d90288cb9a189bdf961c814f8"
+    },
+    "out/rdp-private-v2-20261021/placement-variant.json": {
+      "bytes": 714,
+      "sha256": "20d8731ee95c7488ecc764c05580a1e5880412c04e8744a95972a71539481092"
+    },
+    "out/rdp-private-v2-20261021/post-fullscreen-normal/decoded.jsonl": {
+      "bytes": 22188,
+      "sha256": "6a0129d57d62b226b0c814b5173f4e794c689c982bcbbb32a2561b1e07ebff89"
+    },
+    "out/rdp-private-v2-20261021/post-fullscreen-normal/rail.etl": {
+      "bytes": 32768,
+      "sha256": "47a37cd566aa3598dd4cca473435a78636faa78c942c4d979b6f9b350626917a"
+    },
+    "out/rdp-private-v2-20261021/post-fullscreen-normal/result.json": {
+      "bytes": 1839,
+      "sha256": "2414baa3ca251f956b26f4cb3cff21015c44a3dc4aa659597aea7a481c129620"
+    },
+    "out/rdp-private-v2-20261021/post-fullscreen-normal/shm.stderr": {
+      "bytes": 4165,
+      "sha256": "56994bebec6d797efe803306a47ce678c409a198a463a1844c45cdea07351ce8"
+    },
+    "out/rdp-private-v2-20261021/post-fullscreen-normal/shm.stdout": {
+      "bytes": 90,
+      "sha256": "c7e849345a2c740abb863d407280d986785c8a5b7dba9959366260601c76ff5a"
+    },
+    "out/rdp-private-v2-20261021/private-fullscreen/result.json": {
+      "bytes": 834,
+      "sha256": "e716b9733c5159e2cfe356e8d73b6fff0c59227b4268f20dddf05037a17a302d"
+    },
+    "out/rdp-private-v2-20261021/private-fullscreen/weston.ini": {
+      "bytes": 212,
+      "sha256": "a22b43efecf22fb92bdc75a8118ea2c5ff6879de445b4be38d9e91908ce2e890"
+    },
+    "out/rdp-private-v2-20261021/private-fullscreen/weston.stderr": {
+      "bytes": 17810,
+      "sha256": "98e92a68becdcebf467f67b35571df1401938b37ddacb6e1786ebfe0c34bad24"
+    },
+    "out/rdp-private-v2-20261021/private-fullscreen/weston.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out/rdp-private-v2-20261021/private-fullscreen.json": {
+      "bytes": 547,
+      "sha256": "86041857b6c59fe61f36d2c7ce4d1418ea001f17c7b2c51a80c40cee25d1d81a"
+    },
+    "out/rdp-private-v2-20261021/private-fullscreen.stderr": {
+      "bytes": 5517,
+      "sha256": "e9d3eae98d462502431482530adc9335ae85748335418025755be190028e252c"
+    },
+    "out/rdp-private-v2-20261021/private-fullscreen.stdout": {
+      "bytes": 141,
+      "sha256": "fabf018fb161ecfc94aab8d19df6cb05e7e19669757954b1886f5355d2905725"
+    },
+    "out/rdp-private-v2-20261021/provider_info.py": {
+      "bytes": 1606,
+      "sha256": "52aa5f1af2e8a243c9b988dbecb0a579724eccf522559cd6d3df3cf91e170270"
+    },
+    "out/rdp-private-v2-20261021/rail-controller.c": {
+      "bytes": 3774,
+      "sha256": "4e40d1345cde3472748849604a5a3de17d17b3d7133a7764dfd18464de297691"
+    },
+    "out/rdp-private-v2-20261021/rail-controller.exe": {
+      "bytes": 682496,
+      "sha256": "7666e09ebae4539092b7834c27b0b0210ddd4f35e0848fa3126e4673c3a3ed01"
+    },
+    "out/rdp-private-v2-20261021/rail-controller.ilk": {
+      "bytes": 3736056,
+      "sha256": "f5394de45daa59b1a10c61d2ea0ccc9622a971d7026a0e11b3319b99c67a27fc"
+    },
+    "out/rdp-private-v2-20261021/rail-controller.obj": {
+      "bytes": 28706,
+      "sha256": "4d1db3ef0cfba0a91c0b70f0322880821d6707b005a53b449af92280fbcdd1b3"
+    },
+    "out/rdp-private-v2-20261021/rail-controller.pdb": {
+      "bytes": 7254016,
+      "sha256": "abd7a13a5fcd0e9b4aa13311a25df12e636c542047212ce30d180370563d5d78"
+    },
+    "out/rdp-private-v2-20261021/rail-decode.c": {
+      "bytes": 5213,
+      "sha256": "88e2b7807d1538dcd46fb98dfa82a9e56445e38088065f098edd7d9e6b1032b2"
+    },
+    "out/rdp-private-v2-20261021/rail-decode.exe": {
+      "bytes": 690688,
+      "sha256": "29781b3e3a8c5e7b12120daf0a3e6c96d42192db2929f11029a70e605405b893"
+    },
+    "out/rdp-private-v2-20261021/rail-decode.ilk": {
+      "bytes": 3761656,
+      "sha256": "15cbf0e2dcc4e92178a1cc64efa0a8d783671bf65a22b30a8e1de8d10017d628"
+    },
+    "out/rdp-private-v2-20261021/rail-decode.obj": {
+      "bytes": 35981,
+      "sha256": "d8840fc9dbbe162ab2fceb8517de09c4fe56370f9106940fe1ccc14aeb53e853"
+    },
+    "out/rdp-private-v2-20261021/rail-decode.pdb": {
+      "bytes": 7368704,
+      "sha256": "0f7f30b85d212ab39df8a736dd2beaf917419fe3e3229179db1a6085797a81ce"
+    },
+    "out/rdp-private-v2-20261021/rail-result.json": {
+      "bytes": 1647,
+      "sha256": "7671b7124a89a16cdfcb65dbe31f27d13719dd0f81f3876357050ea492c2e758"
+    },
+    "out/rdp-private-v2-20261021/rail.etl": {
+      "bytes": 16384,
+      "sha256": "0b5324a7d6fe49b5764cd8b9c03bbc310d5dd32f92b5c3a3cbafa924d047e4a9"
+    },
+    "out/rdp-private-v2-20261021/registration-control/control.etl": {
+      "bytes": 32768,
+      "sha256": "cf8bd64a609d68d01c5395c475e25936e1e8c5f6359e18ea95f6381d3311ef0e"
+    },
+    "out/rdp-private-v2-20261021/registration-control/result.json": {
+      "bytes": 1435,
+      "sha256": "43726c8696196fe6d964c80dc703a56315f2f83ba6d87d608cc7c9e15c20adca"
+    },
+    "out/rdp-private-v2-20261021/results.json": {
+      "bytes": 1380,
+      "sha256": "d1ae26af087f27264c2f828b71de56ad7e51d4d3cca50a8b42020e2b61e94b32"
+    },
+    "out/rdp-private-v2-20261021/run-controls.py": {
+      "bytes": 3450,
+      "sha256": "1555132d5860617b76d248dcc92bb25ed8094b479984c8329522d22813d52afc"
+    },
+    "out/rdp-private-v2-20261021/run-post-fullscreen-normal.py": {
+      "bytes": 3063,
+      "sha256": "caf24ee299013211c6c6f5115284b6dab2b70763be55ae885b5d546924cdeebe"
+    },
+    "out/rdp-private-v2-20261021/run-private-fullscreen.py": {
+      "bytes": 1185,
+      "sha256": "33936f2e0c4887f60e572ada067f789b58770215248247eb4c8da21cdede2396"
+    },
+    "out/rdp-private-v2-20261021/run-rail-fullscreen.py": {
+      "bytes": 3028,
+      "sha256": "6e9c0b4dc740c0329e78926d009d81a6d39f79611ea4a84547a9db5da9638388"
+    },
+    "out/rdp-private-v2-20261021/run-rail-observation.py": {
+      "bytes": 3002,
+      "sha256": "29a459d889919e07b5a940274816d94aa732b5f4f26aad4997399bfeaa923dc4"
+    },
+    "out/rdp-private-v2-20261021/run-rail.py": {
+      "bytes": 4343,
+      "sha256": "3f51316ec1147e224d9364bcd4947c131548f7097545b1d2887ebcfbd722bc39"
+    },
+    "out/rdp-private-v2-20261021/run-registration-control.py": {
+      "bytes": 2298,
+      "sha256": "ce13fc3bb89b971e3433e38d439b1c460d9b1f070771f3d62e3597a6d9aceb75"
+    },
+    "out/rdp-private-v2-20261021/run-same-binary-fullscreen.py": {
+      "bytes": 3046,
+      "sha256": "6de0fa933e51f26a5380fb14f976f779f6623579673f7de3687916e4812cf89f"
+    },
+    "out/rdp-private-v2-20261021/run-same-binary-normal.py": {
+      "bytes": 3038,
+      "sha256": "9023c25ac4e47842c01ab6a52b9040b358466b778555b6b9b5be67ed03d87f0e"
+    },
+    "out/rdp-private-v2-20261021/same-binary-fullscreen/decoded.jsonl": {
+      "bytes": 48427,
+      "sha256": "66d59471f08e43af61218b928699c7af67c3d44e0e9fe683302d4983f3d76b3f"
+    },
+    "out/rdp-private-v2-20261021/same-binary-fullscreen/rail.etl": {
+      "bytes": 65536,
+      "sha256": "7d75f78c6eed4f6cb5d5b2a935bbe2f4c8abf4cc37d674044ddd782b3dab6952"
+    },
+    "out/rdp-private-v2-20261021/same-binary-fullscreen/result.json": {
+      "bytes": 1851,
+      "sha256": "b080032eccf204f7bde563767869748d66c431962748121d2a4286e90d4554c8"
+    },
+    "out/rdp-private-v2-20261021/same-binary-fullscreen/shm.stderr": {
+      "bytes": 4927,
+      "sha256": "f110ede67e643bcfa66867d042013c55163540e4ee74691e90db7ca7d0a107d9"
+    },
+    "out/rdp-private-v2-20261021/same-binary-fullscreen/shm.stdout": {
+      "bytes": 190,
+      "sha256": "c19ba66a499da864f0976772b5e1a538c598f6584d7c8d96a7a578b2f893897f"
+    },
+    "out/rdp-private-v2-20261021/same-binary-normal/decoded.jsonl": {
+      "bytes": 18386,
+      "sha256": "46f1589412f281f70643c54ff2238bd5a27d6adc8b8c142fed5b860ff3220134"
+    },
+    "out/rdp-private-v2-20261021/same-binary-normal/rail.etl": {
+      "bytes": 32768,
+      "sha256": "1c7eef1a00d9b436b78603a5a3eda6a658c8e4081a4b67482f794e80fea61246"
+    },
+    "out/rdp-private-v2-20261021/same-binary-normal/result.json": {
+      "bytes": 1846,
+      "sha256": "c3abb91fae4e5cd0f1ddf45d796ca371c48b683aa60419544941547f1c125282"
+    },
+    "out/rdp-private-v2-20261021/same-binary-normal/shm.stderr": {
+      "bytes": 4525,
+      "sha256": "889d4cde538461759458cbf0a63c8c8cf98f4ef7455d9a2d7fecc3c092c327ea"
+    },
+    "out/rdp-private-v2-20261021/same-binary-normal/shm.stdout": {
+      "bytes": 174,
+      "sha256": "c412e5e785b909cc391ade09a06a3212981e65bebf93226074fd5cc17f1e296d"
+    },
+    "out/rdp-private-v2-20261021/toolchain.cmd": {
+      "bytes": 227,
+      "sha256": "cea9a2c982e0fd8ff0bc8c5d805c315a3759cbc43991e403511f203a06407272"
+    },
+    "out/rdp-private-v2-20261021/toolchain.stdout": {
+      "bytes": 167,
+      "sha256": "e5ac28de965cc0d28dcc572a58a50c9b5e9ba0926c29a2ff9d66c114987636c2"
+    }
+  }
+}

@@ -1,0 +1,775 @@
+{
+  "source_base": "b9071f2768ac7f4958ae87792f856472308a664e",
+  "recorded_at_utc": "2026-10-20T22:53:45.781754+00:00",
+  "scope": "Surface-free registry capability and existing-log source check; not a new callback, RAIL correlation or physical acceptance",
+  "build": {
+    "command": [
+      "wsl",
+      "-d",
+      "Alpine-Dev",
+      "--exec",
+      "clang",
+      "-std=c17",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "/mnt/d/NexaUI/out/wslg-observability-20261021/registry-control.c",
+      "-lwayland-client",
+      "-o",
+      "/mnt/d/NexaUI/out/wslg-observability-20261021/registry-control"
+    ],
+    "exit_code": 0,
+    "compiler": "Alpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\n"
+  },
+  "wslg_control": {
+    "argv": [
+      "env",
+      "ASAN_OPTIONS=halt_on_error=1:detect_leaks=1",
+      "UBSAN_OPTIONS=halt_on_error=1",
+      "timeout",
+      "5",
+      "/mnt/d/NexaUI/out/wslg-observability-20261021/registry-control"
+    ],
+    "exit_code": 0,
+    "globals": [
+      {
+        "id": 1,
+        "interface": "wl_compositor",
+        "version": 4
+      },
+      {
+        "id": 2,
+        "interface": "wl_subcompositor",
+        "version": 1
+      },
+      {
+        "id": 3,
+        "interface": "wp_viewporter",
+        "version": 1
+      },
+      {
+        "id": 4,
+        "interface": "zxdg_output_manager_v1",
+        "version": 2
+      },
+      {
+        "id": 5,
+        "interface": "wp_presentation",
+        "version": 1
+      },
+      {
+        "id": 6,
+        "interface": "zwp_relative_pointer_manager_v1",
+        "version": 1
+      },
+      {
+        "id": 7,
+        "interface": "zwp_pointer_constraints_v1",
+        "version": 1
+      },
+      {
+        "id": 8,
+        "interface": "zwp_input_timestamps_manager_v1",
+        "version": 1
+      },
+      {
+        "id": 9,
+        "interface": "wl_data_device_manager",
+        "version": 3
+      },
+      {
+        "id": 10,
+        "interface": "wl_shm",
+        "version": 1
+      },
+      {
+        "id": 11,
+        "interface": "wl_output",
+        "version": 3
+      },
+      {
+        "id": 12,
+        "interface": "zwp_input_panel_v1",
+        "version": 1
+      },
+      {
+        "id": 13,
+        "interface": "zwp_text_input_manager_v1",
+        "version": 1
+      },
+      {
+        "id": 14,
+        "interface": "xdg_wm_base",
+        "version": 1
+      },
+      {
+        "id": 15,
+        "interface": "zxdg_shell_v6",
+        "version": 1
+      },
+      {
+        "id": 16,
+        "interface": "wl_shell",
+        "version": 1
+      },
+      {
+        "id": 17,
+        "interface": "weston_rdprail_shell",
+        "version": 1
+      },
+      {
+        "id": 18,
+        "interface": "weston_screenshooter",
+        "version": 1
+      },
+      {
+        "id": 19,
+        "interface": "wl_seat",
+        "version": 7
+      },
+      {
+        "id": 20,
+        "interface": "zwp_input_method_v1",
+        "version": 1
+      }
+    ]
+  },
+  "private_positive": {
+    "fixture_result": {
+      "status": "passed",
+      "command": [
+        "timeout",
+        "5",
+        "/mnt/d/NexaUI/out/wslg-observability-20261021/registry-control"
+      ],
+      "scope": "Private Weston/Xvfb Wayland integration; virtual input, no physical/human acceptance",
+      "weston_command": [
+        "/mnt/d/NexaUI/out/wslg-observability-20261021/private-weston-debug",
+        "--backend=x11-backend.so",
+        "--use-pixman",
+        "--shell=/mnt/d/NexaUI/out/private-weston-14/root/usr/lib/weston/desktop-shell.so",
+        "--width=1600",
+        "--height=1200",
+        "--idle-time=0",
+        "--socket=nexaui-test",
+        "--config=/mnt/d/NexaUI/out/wslg-observability-20261021/private-debug-positive/weston.ini"
+      ],
+      "display": ":101",
+      "weston_pid": 83596,
+      "child_pid": 83599,
+      "startup_seconds": 0.10353718799888156,
+      "child_exit": 0,
+      "weston_exit": 0,
+      "elapsed_seconds": 0.25983962600002997,
+      "exit_code": 0
+    },
+    "globals": [
+      {
+        "id": 1,
+        "interface": "wl_compositor",
+        "version": 5
+      },
+      {
+        "id": 2,
+        "interface": "wl_subcompositor",
+        "version": 1
+      },
+      {
+        "id": 3,
+        "interface": "wp_viewporter",
+        "version": 1
+      },
+      {
+        "id": 4,
+        "interface": "zxdg_output_manager_v1",
+        "version": 2
+      },
+      {
+        "id": 5,
+        "interface": "wp_presentation",
+        "version": 1
+      },
+      {
+        "id": 6,
+        "interface": "wp_single_pixel_buffer_manager_v1",
+        "version": 1
+      },
+      {
+        "id": 7,
+        "interface": "wp_tearing_control_manager_v1",
+        "version": 1
+      },
+      {
+        "id": 8,
+        "interface": "zwp_relative_pointer_manager_v1",
+        "version": 1
+      },
+      {
+        "id": 9,
+        "interface": "zwp_pointer_constraints_v1",
+        "version": 1
+      },
+      {
+        "id": 10,
+        "interface": "zwp_input_timestamps_manager_v1",
+        "version": 1
+      },
+      {
+        "id": 11,
+        "interface": "weston_capture_v1",
+        "version": 1
+      },
+      {
+        "id": 12,
+        "interface": "wl_data_device_manager",
+        "version": 3
+      },
+      {
+        "id": 13,
+        "interface": "wl_shm",
+        "version": 2
+      },
+      {
+        "id": 14,
+        "interface": "weston_debug_v1",
+        "version": 1
+      },
+      {
+        "id": 15,
+        "interface": "wl_seat",
+        "version": 7
+      },
+      {
+        "id": 16,
+        "interface": "wl_output",
+        "version": 4
+      },
+      {
+        "id": 17,
+        "interface": "zwp_input_panel_v1",
+        "version": 1
+      },
+      {
+        "id": 18,
+        "interface": "zwp_input_method_v1",
+        "version": 1
+      },
+      {
+        "id": 19,
+        "interface": "zwp_text_input_manager_v1",
+        "version": 1
+      },
+      {
+        "id": 20,
+        "interface": "xdg_wm_base",
+        "version": 5
+      },
+      {
+        "id": 21,
+        "interface": "weston_desktop_shell",
+        "version": 1
+      }
+    ],
+    "exit_code": 0,
+    "environment": {
+      "LD_LIBRARY_PATH": "/mnt/d/NexaUI/out/private-weston-14/root/usr/lib:/mnt/d/NexaUI/out/private-weston-14/root/usr/lib/weston",
+      "WESTON_MODULE_MAP": "x11-backend.so=/mnt/d/NexaUI/out/private-weston-14/root/usr/lib/libweston-14/x11-backend.so",
+      "NEXAUI_WESTON": "/mnt/d/NexaUI/out/wslg-observability-20261021/private-weston-debug",
+      "NEXAUI_WESTON_SHELL": "/mnt/d/NexaUI/out/private-weston-14/root/usr/lib/weston/desktop-shell.so",
+      "NEXAUI_WESTON_LIBEXEC": "/mnt/d/NexaUI/out/private-weston-14/root/usr/libexec",
+      "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+      "UBSAN_OPTIONS": "halt_on_error=1"
+    },
+    "launcher": [
+      "xvfb-run",
+      "-a",
+      "-s",
+      "-screen 0 1600x1200x24",
+      "python3",
+      "tests/run_weston_native.py",
+      "--work-dir",
+      "out/wslg-observability-20261021/private-debug-positive",
+      "--",
+      "timeout",
+      "5",
+      "/mnt/d/NexaUI/out/wslg-observability-20261021/registry-control"
+    ]
+  },
+  "runtime_version_file": "WSLg ( x86_64 ): 1.0.73.2\nBuilt at: Mon May 18 22:31:53 UTC 2026\nAzure Linux: VERSION=\"3.0.20260510\"\nDirectX-Headers:\nmesa:\npulseaudio: c33051f2296af748ac5cd13e51abfac4d129e4c7\nFreeRDP: c4030980b29322a9cb2190711a5fadeeeb8b6a33\nweston: 04d436c7d9a0cd55fa64b6612c7fa678d6fcd077\n",
+  "existing_log": {
+    "log_bytes": 92521,
+    "log_sha256": "8b27dcb7e3dd7d82ff9f34f8b36b55735ea628d17d9240b08876b4ebddd624fd",
+    "owned_matches": [],
+    "structural_counts": {
+      "WindowCreate\\(": 0,
+      "WindowUpdate\\(": 0,
+      "WindowDelete\\(": 0,
+      "CreateWindow\\(\\):": 0,
+      "rail.*activated": 0,
+      "graphics channel.*activated": 0
+    },
+    "scope": "Existing log only; no workload launched, no global setting or logging scope changed; other window captions omitted"
+  },
+  "startup_configuration": "[15:57:50.602] Command line: /usr/bin/weston --backend=rdp-backend.so --modules=wslgd-notify.so --xwayland --socket=wayland-0 --shell=rdprail-shell.so --log=/mnt/wslg/weston.log --logger-scopes=log,rdp-backend,rdprail-shell\n[15:57:50.609] RDP backend: WESTON_RDP_DEBUG_LEVEL: 3\n[15:57:50.620] RDPRAIL-shell: WESTON_RDPRAIL_SHELL_DEBUG_LEVEL: 3.\n",
+  "upstream_identities": [
+    {
+      "commit": "04d436c7d9a0cd55fa64b6612c7fa678d6fcd077",
+      "path": "protocol/weston-debug.xml",
+      "local": "out/wslg-observability-20261021/weston-debug.xml",
+      "git_blob_sha1": "ac62661d3755067f05a0b8036f91d570eb9a0b9d",
+      "sha256": "b8236585a5d8ff819c2d9d6ecca00985acefe6618bc711dcdcf826470bb8e4f8",
+      "bytes": 6072,
+      "git_identity_matches": true
+    },
+    {
+      "commit": "04d436c7d9a0cd55fa64b6612c7fa678d6fcd077",
+      "path": "compositor/main.c",
+      "local": "out/wslg-observability-20261021/weston-main.c",
+      "git_blob_sha1": "cc03a8996b713562f651cc2c74cbe96a7d9d7d95",
+      "sha256": "3abfd9651196d6102c3fc059d2691d04fb652cf83cc1528ab3092e961f7b0bcc",
+      "bytes": 98430,
+      "git_identity_matches": true
+    },
+    {
+      "commit": "04d436c7d9a0cd55fa64b6612c7fa678d6fcd077",
+      "path": "clients/weston-debug.c",
+      "local": "out/wslg-observability-20261021/weston-debug.c",
+      "git_blob_sha1": "3060dec97ec88c805588b1fef1ccad1536121fc6",
+      "sha256": "42aff9792e1fe1cd7a4b5d14c7674d11ec7a8b6b0d68f019dfc86f53511f6f8b",
+      "bytes": 11278,
+      "git_identity_matches": true
+    },
+    {
+      "commit": "04d436c7d9a0cd55fa64b6612c7fa678d6fcd077",
+      "path": "libweston/backend-rdp/rdp.h",
+      "local": "out/wslg-observability-20261021/rdp.h",
+      "git_blob_sha1": "cb407bdbf40d7a872e9befd1dedbd6b11e5309df",
+      "sha256": "0c3296950d074ecf816d1d46584cefe834acfc9d5c642896e73316d0044f8fcd",
+      "bytes": 15868,
+      "git_identity_matches": true
+    },
+    {
+      "commit": "04d436c7d9a0cd55fa64b6612c7fa678d6fcd077",
+      "path": "libweston/backend-rdp/rdprail.c",
+      "local": "out/wslg-host-visibility-20261020/upstream-rdprail.c",
+      "git_blob_sha1": "de9c03cdb69069179c3fa64e0ec3f6b56031203e",
+      "sha256": "d5ce4e15d46a06fe8b3df09ab8381e51778d454855dd0e0063fd7a0bfdc6f2b8",
+      "bytes": 183242,
+      "git_identity_matches": true
+    },
+    {
+      "commit": "04d436c7d9a0cd55fa64b6612c7fa678d6fcd077",
+      "path": "rdprail-shell/shell.h",
+      "local": "out/wslg-observability-20261021/shell.h",
+      "git_blob_sha1": "7df23c0defd7ad5917ef843f29df1d46b364fb15",
+      "sha256": "279fcae43a7bb72d4a9d8aefd365ea78ea84ab8f20ab9aa6ce772d529d83237c",
+      "bytes": 6420,
+      "git_identity_matches": true
+    },
+    {
+      "commit": "04d436c7d9a0cd55fa64b6612c7fa678d6fcd077",
+      "path": "rdprail-shell/shell.c",
+      "local": "out/wslg-host-visibility-20261020/upstream-shell.c",
+      "git_blob_sha1": "75fc836732d3cb973da5267d0ddf6698dc20834d",
+      "sha256": "5f5e69128d5c8a5a78a566891cb8a9b4ca223d42f5fa5bdf511f292bad333540",
+      "bytes": 153824,
+      "git_identity_matches": true
+    }
+  ],
+  "unchanged": [
+    "NexaUI production sources",
+    "NexaCloud sources/pin",
+    "shared WSLg compositor and settings",
+    "OS/display/cache/security settings"
+  ],
+  "not_performed": [
+    "SIGUSR2 or any shared-compositor signal",
+    "global keyboard injection",
+    "debug subscription",
+    "frame/caption workload rerun",
+    "new startup/system-I/O trace"
+  ],
+  "files": {
+    "out/wslg-observability-20261021/compiler.txt": {
+      "sha256": "9812e25d55369ed3c80cafb9d595a10b5b71e930f4e131a20429633126c5cac9",
+      "bytes": 177
+    },
+    "out/wslg-observability-20261021/docs-head-ci.json": {
+      "sha256": "12c4f66867355e1ef9c7cccfbb4bd740e15aaf2ab3816646207e66cc26a73d9a",
+      "bytes": 259
+    },
+    "out/wslg-observability-20261021/existing-log-filtered-corrected.json": {
+      "sha256": "94e13738634cd7b9ec42511e31a26e20b96e6691ec4718ed70d4b61c8649d9ea",
+      "bytes": 462
+    },
+    "out/wslg-observability-20261021/existing-log-filtered.json": {
+      "sha256": "0b2a5b0a6414e7d42fe669126dfa7013bac81a52bfa6ac9e8f15e719b1fd6344",
+      "bytes": 442
+    },
+    "out/wslg-observability-20261021/learning-evidence.json": {
+      "sha256": "89b4ca709c5cc17888998cd77fd4c6c18eab6a121b227e4fecfe1e6b611d5b6e",
+      "bytes": 1393
+    },
+    "out/wslg-observability-20261021/learning.json": {
+      "sha256": "5c3170c05780c6d5d2fc6b4b036f831df5f9abe2e51b6648a078634bc6ddcb3e",
+      "bytes": 919
+    },
+    "out/wslg-observability-20261021/learning.md": {
+      "sha256": "fceb057d71ec3bf230bc98425b842502b27691d26f922e894bf6f85ca6f4e2ad",
+      "bytes": 3454
+    },
+    "out/wslg-observability-20261021/log-capabilities-complete.txt": {
+      "sha256": "611c49c8b8ea20836eaff799904d7d9d07254fb6dd92a29774a51b4f82895bc8",
+      "bytes": 345
+    },
+    "out/wslg-observability-20261021/log-capabilities.txt": {
+      "sha256": "8647f8f58c0ac64b35b0034f662bd8c120212e8cb524c52d2d38bb168a928345",
+      "bytes": 278
+    },
+    "out/wslg-observability-20261021/private-debug-positive/result.json": {
+      "sha256": "d45476a72d927d7d6d6e1931970185e093f0be3ddc8eedbf459c960a021125ef",
+      "bytes": 870
+    },
+    "out/wslg-observability-20261021/private-debug-positive/weston.ini": {
+      "sha256": "a22b43efecf22fb92bdc75a8118ea2c5ff6879de445b4be38d9e91908ce2e890",
+      "bytes": 212
+    },
+    "out/wslg-observability-20261021/private-debug-positive/weston.stderr": {
+      "sha256": "68e0a9e9a7e96ea65d4b926b99f2ed7131d40fd3fa56702b01a4e66634d23720",
+      "bytes": 2937
+    },
+    "out/wslg-observability-20261021/private-debug-positive/weston.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "out/wslg-observability-20261021/private-debug.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "out/wslg-observability-20261021/private-debug.stdout": {
+      "sha256": "53afb16e77045a4b5182b55f12658f14234b9588e78f1dd334f0ff1ddf6cc101",
+      "bytes": 1158
+    },
+    "out/wslg-observability-20261021/private-weston-debug": {
+      "sha256": "8012f00cceef83bcacdaeb0f075a62683fe2558520f3916333d4836c3d731cdd",
+      "bytes": 161
+    },
+    "out/wslg-observability-20261021/rdp.h": {
+      "sha256": "0c3296950d074ecf816d1d46584cefe834acfc9d5c642896e73316d0044f8fcd",
+      "bytes": 15868
+    },
+    "out/wslg-observability-20261021/read-existing-log.py": {
+      "sha256": "0670ed52c1d4d9cdd7488b4da083a8a285b06123d528c1792410fb4fa0417735",
+      "bytes": 832
+    },
+    "out/wslg-observability-20261021/registry-control": {
+      "sha256": "7c75f707423a350661b38eebd83abab7f9943432e4b6f8275b0d49b434f39b12",
+      "bytes": 2847856
+    },
+    "out/wslg-observability-20261021/registry-control.c": {
+      "sha256": "52c3c8bd5a33b315f0c4038bf4c88d577aa8843ddaef04e1bdd09c2fd98e504a",
+      "bytes": 1025
+    },
+    "out/wslg-observability-20261021/registry.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "out/wslg-observability-20261021/registry.stdout": {
+      "sha256": "3c29737fe2f02eaff884cc6fea55445b54d0700f2ca26ab41cc4648cdbf7dc92",
+      "bytes": 1071
+    },
+    "out/wslg-observability-20261021/shell.h": {
+      "sha256": "279fcae43a7bb72d4a9d8aefd365ea78ea84ab8f20ab9aa6ce772d529d83237c",
+      "bytes": 6420
+    },
+    "out/wslg-observability-20261021/upstream-identity.json": {
+      "sha256": "220900e26ce6ab075d7c0ba247b957c822a952d13131b44616461d44ec67b1da",
+      "bytes": 2649
+    },
+    "out/wslg-observability-20261021/versions.txt": {
+      "sha256": "3134ba6c5a03bb5753940c16516c50d359ad658b8b29d80c78cc8c5cbfe29455",
+      "bytes": 276
+    },
+    "out/wslg-observability-20261021/weston-debug.c": {
+      "sha256": "42aff9792e1fe1cd7a4b5d14c7674d11ec7a8b6b0d68f019dfc86f53511f6f8b",
+      "bytes": 11278
+    },
+    "out/wslg-observability-20261021/weston-debug.xml": {
+      "sha256": "b8236585a5d8ff819c2d9d6ecca00985acefe6618bc711dcdcf826470bb8e4f8",
+      "bytes": 6072
+    },
+    "out/wslg-observability-20261021/weston-main.c": {
+      "sha256": "3abfd9651196d6102c3fc059d2691d04fb652cf83cc1528ab3092e961f7b0bcc",
+      "bytes": 98430
+    }
+  },
+  "existing_docs_head_ci": {
+    "id": 39509999515,
+    "head_sha": "b9071f2768ac7f4958ae87792f856472308a664e",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/Lulus792/NexaUI/actions/runs/39509999515",
+    "updated_at": "2026-10-20T22:52:28Z"
+  },
+  "windows_rdp_metadata": {
+    "recorded_at_utc": "2026-10-20T23:06:39.598147+00:00",
+    "scope": "read-only provider/module/file metadata; no session start, enabling, event payload, ETL copy/flush, process attachment or OS/shared-compositor change",
+    "process_identity_unchanged": true,
+    "target": {
+      "Id": 15792,
+      "Path": "C:\\Program Files\\WSL\\msrdc.exe",
+      "SessionId": 2,
+      "StartTime": "2026-10-20T15:57:50.7092576+02:00"
+    },
+    "helper_commands": [
+      [
+        "python",
+        "out/rdp-provider-metadata-20261021/query-providers.py",
+        "15792",
+        "out/rdp-provider-metadata-20261021/registrations.json"
+      ],
+      [
+        "python",
+        "out/rdp-provider-metadata-20261021/name-providers.py"
+      ],
+      [
+        "python",
+        "out/rdp-provider-metadata-20261021/name-hash-control.py"
+      ]
+    ],
+    "helper_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "list_status": 0,
+    "listed_guid_count": 2571,
+    "query_error_count": 0,
+    "target_guid_count": 231,
+    "target_instance_count": 380,
+    "own_control_pass": true,
+    "own_control_unregister_status": 0,
+    "public_name_matches": 61,
+    "public_name_unmatched": 170,
+    "controller_token_roles": {
+      "utc": "2026-10-20T23:06:19.8556020Z",
+      "effective_administrator": false,
+      "effective_performance_log_users": false,
+      "is_system": false,
+      "is_authenticated": true,
+      "scope": "Current token role membership only; no membership, privilege, ACL or logger change"
+    },
+    "distinct_static_hash_name_candidates": 8,
+    "rail_candidate": {
+      "registration": {
+        "guid": "43471865-f3ee-5dcf-bf8b-193fcbbe0f37",
+        "instances": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ]
+      },
+      "name_match": {
+        "name_literal": "Microsoft.Windows.RemoteDesktopServices.RailPlugin",
+        "derived_guid": "43471865-f3ee-5dcf-bf8b-193fcbbe0f37",
+        "name_file_offset": 11582793,
+        "guid_literal_file_offset": 9956336
+      },
+      "module_sha256": "0792ac3e6c11348fd30d698b738d6c6f2a6db866270b78e9cc935b696fec47f9",
+      "proves": "static candidate identity matched to current process registration",
+      "does_not_prove": "event/call-site coverage, WindowCreate fields, live Surface correlation, root cause, trace controller eligibility"
+    },
+    "module_files": [
+      {
+        "module": {
+          "ModuleName": "msrdc.exe",
+          "FileName": "C:\\Program Files\\WSL\\msrdc.exe",
+          "FileVersion": "1.2.7214.0"
+        },
+        "bytes": 3474232,
+        "sha256": "30281045127b4bf99348129e9577e6f71339e2203bc452601a6efa20f135e4cf",
+        "hash_matches": [
+          {
+            "name_literal": "Microsoft.Windows.RemoteDesktop.Client.Diagnostics.ClientTraces",
+            "derived_guid": "a714b8ce-b8a6-55cf-7b35-bd14b955d649",
+            "name_file_offset": 2157619,
+            "guid_literal_file_offset": 1800048
+          },
+          {
+            "name_literal": "Microsoft.Windows.RemoteDesktop.Client.Diagnostics",
+            "derived_guid": "616534fa-3092-549c-1fb9-a5585ebecceb",
+            "name_file_offset": 2157702,
+            "guid_literal_file_offset": 1800032
+          },
+          {
+            "name_literal": "Microsoft.Windows.RemoteDesktop.Client.Diagnostics.EventHubUploader",
+            "derived_guid": "a3755cb8-7a1f-5bfc-c0ae-f6033b170eb8",
+            "name_file_offset": 2157913,
+            "guid_literal_file_offset": 2157895
+          },
+          {
+            "name_literal": "Microsoft.Windows.RemoteDesktop.Client.Diagnostics.Processor",
+            "derived_guid": "a981441c-b22d-5491-24ca-fa1d875c309e",
+            "name_file_offset": 2158000,
+            "guid_literal_file_offset": 1800064
+          }
+        ]
+      },
+      {
+        "module": {
+          "ModuleName": "rdclientax.dll",
+          "FileName": "C:\\Program Files\\WSL\\rdclientax.dll",
+          "FileVersion": "1.2.7214.0"
+        },
+        "bytes": 13285176,
+        "sha256": "0792ac3e6c11348fd30d698b738d6c6f2a6db866270b78e9cc935b696fec47f9",
+        "hash_matches": [
+          {
+            "name_literal": "Microsoft.Windows.RemoteDesktopServices.RailPlugin",
+            "derived_guid": "43471865-f3ee-5dcf-bf8b-193fcbbe0f37",
+            "name_file_offset": 11582793,
+            "guid_literal_file_offset": 9956336
+          },
+          {
+            "name_literal": "Microsoft.Windows.RemoteDesktop.Client.Input",
+            "derived_guid": "78a35058-18aa-5994-ddf1-526526fa2da0",
+            "name_file_offset": 11583038,
+            "guid_literal_file_offset": 11583020
+          },
+          {
+            "name_literal": "Microsoft.Windows.RemoteDesktop.Client.Core",
+            "derived_guid": "bed7d2f7-0d19-5142-3634-ceb76a921c24",
+            "name_file_offset": 11583102,
+            "guid_literal_file_offset": 11583084
+          },
+          {
+            "name_literal": "Microsoft.Windows.RemoteDesktop.Client.Diagnostics.EventHubUploader",
+            "derived_guid": "a3755cb8-7a1f-5bfc-c0ae-f6033b170eb8",
+            "name_file_offset": 11583165,
+            "guid_literal_file_offset": 11583147
+          },
+          {
+            "name_literal": "Microsoft.Windows.RemoteDesktop.Client.Diagnostics",
+            "derived_guid": "616534fa-3092-549c-1fb9-a5585ebecceb",
+            "name_file_offset": 11583333,
+            "guid_literal_file_offset": 9956224
+          },
+          {
+            "name_literal": "Microsoft.Windows.RemoteDesktop.Client.Diagnostics.ClientTraces",
+            "derived_guid": "a714b8ce-b8a6-55cf-7b35-bd14b955d649",
+            "name_file_offset": 11583403,
+            "guid_literal_file_offset": 9956240
+          },
+          {
+            "name_literal": "Microsoft.Windows.RDP.NamedPipe",
+            "derived_guid": "eb6594d8-6fad-53f7-350e-f4e4c531f68c",
+            "name_file_offset": 11583486,
+            "guid_literal_file_offset": 11583468
+          }
+        ]
+      },
+      {
+        "module": {
+          "ModuleName": "WSLDVCPlugin.dll",
+          "FileName": "C:\\Program Files\\WSL\\WSLDVCPlugin.dll",
+          "FileVersion": "1.0.73.0"
+        },
+        "bytes": 225592,
+        "sha256": "52b4c2b2c3e8db09d76bbd461971827af2c73c1dc875fb4e488064e7c71e4108",
+        "hash_matches": []
+      }
+    ],
+    "primary_sources": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-enumeratetraceguidsex",
+      "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-trace_provider_instance_info",
+      "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-trace_enable_info",
+      "https://learn.microsoft.com/en-us/windows/win32/api/tdh/nf-tdh-tdhenumerateproviders",
+      "https://learn.microsoft.com/en-us/windows/win32/api/tdh/ns-tdh-trace_provider_info",
+      "https://learn.microsoft.com/en-us/windows/win32/api/traceloggingprovider/nf-traceloggingprovider-tracelogging_define_provider",
+      "https://learn.microsoft.com/en-us/windows/win32/etw/configuring-and-starting-a-private-logger-session",
+      "https://learn.microsoft.com/en-us/windows/win32/etw/controlling-event-tracing-sessions"
+    ],
+    "raw_files": {
+      "out/rdp-provider-metadata-20261021/controller-token-roles.json": {
+        "bytes": 279,
+        "sha256": "a75b9a7bf313a2792863afc9a77c56261c8a79a61a6d7ed82bba575fdfa83bce"
+      },
+      "out/rdp-provider-metadata-20261021/existing-autotrace-files.json": {
+        "bytes": 1375,
+        "sha256": "b0d17f9a6cab0b34183aaad025b916df72fc0938ad7ccd177a37a9f98a8f5ff0"
+      },
+      "out/rdp-provider-metadata-20261021/finalize-receipt.py": {
+        "bytes": 5452,
+        "sha256": "af34ddedcaf493ace65eca50cd7d320ec61fea47f8b1bc94758f076a6217920f"
+      },
+      "out/rdp-provider-metadata-20261021/learning-evidence.json": {
+        "bytes": 1593,
+        "sha256": "b1ed3a908eb7c6bfeff20e6f03a511a264855e0c41d59bb0239c31355a29f19e"
+      },
+      "out/rdp-provider-metadata-20261021/learning-note.json": {
+        "bytes": 888,
+        "sha256": "9bf518a181bda9a5a519d9460de0887b08efa035d079a9da2c565b7a670b0032"
+      },
+      "out/rdp-provider-metadata-20261021/learning.md": {
+        "bytes": 3346,
+        "sha256": "58b1db81191eb1c55177c1e714fe1f53600800b1a52886845c15d6f4b81e6bba"
+      },
+      "out/rdp-provider-metadata-20261021/legacy-public-metadata.json": {
+        "bytes": 337,
+        "sha256": "8d2e2f93c639231691d40241733cedb9fbcbeaffb106983f8a8348a2b2c9ed8c"
+      },
+      "out/rdp-provider-metadata-20261021/name-hash-control.py": {
+        "bytes": 2467,
+        "sha256": "c34a3eca996fc99cdb2a614090b93738f9edcf40e5e23ca06014c1772894af90"
+      },
+      "out/rdp-provider-metadata-20261021/name-hash-matches.json": {
+        "bytes": 4179,
+        "sha256": "493d97ba3b2128b0a18125b867c3efe5e06a1041c5578143fa33aa91b4a4fcfe"
+      },
+      "out/rdp-provider-metadata-20261021/name-providers.py": {
+        "bytes": 2453,
+        "sha256": "b3fca8ac61cf988970134bbaa31ac3e63934c8cde8c75ff981c80fa98cb22276"
+      },
+      "out/rdp-provider-metadata-20261021/process-after.json": {
+        "bytes": 141,
+        "sha256": "4987f6c680da96eddb5f6dee5914d1b0defd833c938ae10137d7685e5a79cd08"
+      },
+      "out/rdp-provider-metadata-20261021/process-before.json": {
+        "bytes": 141,
+        "sha256": "4987f6c680da96eddb5f6dee5914d1b0defd833c938ae10137d7685e5a79cd08"
+      },
+      "out/rdp-provider-metadata-20261021/public-metadata-match.json": {
+        "bytes": 27549,
+        "sha256": "69812d0152ba998e3ea2b35b0215d397696114abbf9b4cf168cfa34be4c239ee"
+      },
+      "out/rdp-provider-metadata-20261021/query-providers.py": {
+        "bytes": 5374,
+        "sha256": "98c8e967a8f4c5e74cb7ffc05336fdc8ef00b881950617537cdaf530d29201cd"
+      },
+      "out/rdp-provider-metadata-20261021/registrations.json": {
+        "bytes": 65072,
+        "sha256": "ff9b33c4a7aeb9a32afb32989c995cd7d323aa6ac66ccccf14b6cdccd8322daa"
+      },
+      "out/rdp-provider-metadata-20261021/wsl-client-modules.json": {
+        "bytes": 417,
+        "sha256": "35721285b9743f8e0a450c1047b5ff9a639edc8ac7af37eb6675c3a667846d7e"
+      }
+    },
+    "open": [
+      "suitable private-logger or privileged controller eligibility; ordinary user token roles absent",
+      "decoded RailPlugin schema/event coverage",
+      "owned Surface to RAIL ID to Windows HWND mapping"
+    ]
+  }
+}

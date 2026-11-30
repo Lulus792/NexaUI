@@ -16,3 +16,9 @@ The initial [Metal backend](concepts/metal.md) and macOS NexaCloud runner pass
 static/shared native shape, alpha, image/glyph, lifecycle and full-scene tests
 on Apple's virtual device. The [GPU captures](nexacloud-validation.md#native-macos-scene--2026-10-15)
 are reviewed; physical display/input and assistive acceptance remain open.
+
+## Local development storage
+
+The [Windows and Alpine-Dev maintenance report](quality/storage-cleanup-2026-11-22.md)
+records which build intermediates and duplicate test images were removed and
+how to recover them.

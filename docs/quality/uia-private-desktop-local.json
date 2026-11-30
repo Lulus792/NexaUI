@@ -1,0 +1,474 @@
+{
+  "date": "2026-10-21T17:18:17.907616+00:00",
+  "base": "98eac72f65b99cb1646bd1556cc01f2faa1386d2",
+  "scope": "Private desktop routing isolation, one native baseline and one targeted message-wait comparison; not physical/UIA failure acceptance",
+  "controls": {
+    "verified": true,
+    "results": [
+      {
+        "mode": "reject",
+        "command": [
+          "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\isolation_runner.exe",
+          "reject"
+        ],
+        "runner_exit": 0,
+        "seconds": 0.3279999999795109,
+        "launch": {
+          "stage": "launch",
+          "runner_pid": 21648,
+          "child_pid": 27240,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-21648-5520335667025",
+          "desktop_switch_limit": true,
+          "mode": "reject"
+        },
+        "terminal": {
+          "stage": "terminal",
+          "runner_pid": 21648,
+          "child_exit": 77,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 2,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      },
+      {
+        "mode": "probe",
+        "command": [
+          "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\isolation_runner.exe",
+          "probe"
+        ],
+        "runner_exit": 0,
+        "seconds": 0.2029999999795109,
+        "launch": {
+          "stage": "launch",
+          "runner_pid": 20892,
+          "child_pid": 7280,
+          "launched": true,
+          "assigned": true,
+          "private_desktop": "NexaUIPrivate-20892-5520337963533",
+          "desktop_switch_limit": true,
+          "mode": "probe"
+        },
+        "terminal": {
+          "stage": "terminal",
+          "runner_pid": 20892,
+          "child_exit": 0,
+          "timed_out": false,
+          "input_unchanged": true,
+          "active_before_job_close": 0,
+          "job_total_processes": 2,
+          "desktop_handle_closed": true,
+          "desktop_still_openable": false,
+          "desktop_open_error": 2
+        }
+      }
+    ],
+    "native_executed": false,
+    "program_sha256": "ccf560dee87c15008b60cca572a3e55e53b67008c638b257212c54307874f2e4",
+    "no_switch_desktop_called": true,
+    "no_interactive_window": true
+  },
+  "original": {
+    "mode": "native",
+    "command": [
+      "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\isolation_runner.exe",
+      "native"
+    ],
+    "runner_exit": 0,
+    "seconds": 63.76599999994505,
+    "launch": {
+      "stage": "launch",
+      "runner_pid": 14708,
+      "child_pid": 29904,
+      "launched": true,
+      "assigned": true,
+      "private_desktop": "NexaUIPrivate-14708-5521280199584",
+      "desktop_switch_limit": true,
+      "mode": "native"
+    },
+    "terminal": {
+      "stage": "terminal",
+      "runner_pid": 14708,
+      "child_exit": 0,
+      "timed_out": false,
+      "input_unchanged": true,
+      "active_before_job_close": 0,
+      "job_total_processes": 4,
+      "desktop_handle_closed": true,
+      "desktop_still_openable": false,
+      "desktop_open_error": 2
+    }
+  },
+  "candidate": {
+    "runner_exit": 0,
+    "command": [
+      "D:\\NexaUI\\out\\uia-private-desktop-msgwait-v1\\build\\Debug\\isolation_runner.exe",
+      "native"
+    ],
+    "seconds": 61.60999999998603,
+    "launch": {
+      "stage": "launch",
+      "runner_pid": 31604,
+      "child_pid": 39272,
+      "launched": true,
+      "assigned": true,
+      "private_desktop": "NexaUIPrivate-31604-5525582294880",
+      "desktop_switch_limit": true,
+      "mode": "native"
+    },
+    "terminal": {
+      "stage": "terminal",
+      "runner_pid": 31604,
+      "child_exit": 0,
+      "timed_out": false,
+      "input_unchanged": true,
+      "active_before_job_close": 0,
+      "job_total_processes": 4,
+      "desktop_handle_closed": true,
+      "desktop_still_openable": false,
+      "desktop_open_error": 2
+    },
+    "isolation_guard_sources_exactly_reused": true
+  },
+  "methods": [
+    {
+      "method": "IUIAutomationElement_FindFirst",
+      "count": 35,
+      "original_ms": 27729.426,
+      "candidate_ms": 25897.4565,
+      "original_max_ms": 1268.2749,
+      "candidate_max_ms": 1527.8265
+    },
+    {
+      "method": "IUIAutomationInvokePattern_Invoke",
+      "count": 6,
+      "original_ms": 14028.118900000001,
+      "candidate_ms": 13669.6272,
+      "original_max_ms": 2500.4094,
+      "candidate_max_ms": 2368.0619
+    },
+    {
+      "method": "IUIAutomationSelectionItemPattern_Select",
+      "count": 5,
+      "original_ms": 12666.9437,
+      "candidate_ms": 12885.4889,
+      "original_max_ms": 2748.7485,
+      "candidate_max_ms": 2886.9517
+    },
+    {
+      "method": "IUIAutomationSelectionItemPattern_RemoveFromSelection",
+      "count": 1,
+      "original_ms": 2416.5648,
+      "candidate_ms": 2393.9101,
+      "original_max_ms": 2416.5648,
+      "candidate_max_ms": 2393.9101
+    },
+    {
+      "method": "IUIAutomationElement_GetCurrentPatternAs",
+      "count": 22,
+      "original_ms": 976.7234,
+      "candidate_ms": 881.9172,
+      "original_max_ms": 71.312,
+      "candidate_max_ms": 85.2473
+    },
+    {
+      "method": "IUIAutomation_ElementFromHandle",
+      "count": 1,
+      "original_ms": 322.1082,
+      "candidate_ms": 386.3413,
+      "original_max_ms": 322.1082,
+      "candidate_max_ms": 386.3413
+    },
+    {
+      "method": "IUIAutomationElement_get_CurrentName",
+      "count": 5,
+      "original_ms": 250.0703,
+      "candidate_ms": 264.4624,
+      "original_max_ms": 70.2748,
+      "candidate_max_ms": 86.7665
+    },
+    {
+      "method": "IUIAutomationSelectionPattern_GetCurrentSelection",
+      "count": 10,
+      "original_ms": 220.09810000000002,
+      "candidate_ms": 207.3408,
+      "original_max_ms": 34.2777,
+      "candidate_max_ms": 43.2992
+    },
+    {
+      "method": "IUIAutomationElement_get_CurrentAutomationId",
+      "count": 9,
+      "original_ms": 193.0669,
+      "candidate_ms": 176.2473,
+      "original_max_ms": 34.0171,
+      "candidate_max_ms": 43.2628
+    },
+    {
+      "method": "IUIAutomationElement_get_CurrentIsEnabled",
+      "count": 3,
+      "original_ms": 113.6012,
+      "candidate_ms": 83.8254,
+      "original_max_ms": 41.5319,
+      "candidate_max_ms": 33.8877
+    },
+    {
+      "method": "IUIAutomationElement_Release",
+      "count": 39,
+      "original_ms": 6.092,
+      "candidate_ms": 5.9477,
+      "original_max_ms": 1.6024,
+      "candidate_max_ms": 1.115
+    },
+    {
+      "method": "IUIAutomation_Release",
+      "count": 1,
+      "original_ms": 2.6551,
+      "candidate_ms": 2.4435,
+      "original_max_ms": 2.6551,
+      "candidate_max_ms": 2.4435
+    },
+    {
+      "method": "IUIAutomation_CreatePropertyCondition",
+      "count": 35,
+      "original_ms": 2.3014,
+      "candidate_ms": 2.3583,
+      "original_max_ms": 0.1122,
+      "candidate_max_ms": 0.2717
+    },
+    {
+      "method": "IUIAutomationElementArray_Release",
+      "count": 10,
+      "original_ms": 2.1745,
+      "candidate_ms": 1.9462,
+      "original_max_ms": 0.4145,
+      "candidate_max_ms": 0.3741
+    },
+    {
+      "method": "IUIAutomationSelectionPattern_Release",
+      "count": 10,
+      "original_ms": 1.339,
+      "candidate_ms": 1.2531,
+      "original_max_ms": 0.2495,
+      "candidate_max_ms": 0.2889
+    },
+    {
+      "method": "IUIAutomationCondition_Release",
+      "count": 35,
+      "original_ms": 1.2625,
+      "candidate_ms": 2.0138,
+      "original_max_ms": 0.0945,
+      "candidate_max_ms": 0.8057
+    },
+    {
+      "method": "IUIAutomationSelectionItemPattern_Release",
+      "count": 6,
+      "original_ms": 1.0859,
+      "candidate_ms": 0.868,
+      "original_max_ms": 0.3016,
+      "candidate_max_ms": 0.1593
+    },
+    {
+      "method": "IUIAutomationInvokePattern_Release",
+      "count": 6,
+      "original_ms": 0.8069,
+      "candidate_ms": 0.9777,
+      "original_max_ms": 0.1581,
+      "candidate_max_ms": 0.1945
+    },
+    {
+      "method": "IUIAutomationElementArray_get_Length",
+      "count": 10,
+      "original_ms": 0.4169,
+      "candidate_ms": 0.3677,
+      "original_max_ms": 0.0538,
+      "candidate_max_ms": 0.0507
+    },
+    {
+      "method": "IUIAutomationElementArray_GetElement",
+      "count": 9,
+      "original_ms": 0.3225,
+      "candidate_ms": 0.2519,
+      "original_max_ms": 0.0469,
+      "candidate_max_ms": 0.034
+    }
+  ],
+  "matching_stage_id_sequence": true,
+  "matching_258_method_sequence": true,
+  "truncated": false,
+  "pending_begins": 0,
+  "source_proof": {
+    "baseline": "out/uia-private-desktop-v1",
+    "baseline_native_seconds": 63.76599999994505,
+    "copied": [
+      {
+        "path": "native_windows.c",
+        "baseline_sha256": "b831db24111a278a2e5ed4163504565aca6edc0b03126102629ee14f555d3ecd"
+      },
+      {
+        "path": "native_reflow.h",
+        "baseline_sha256": "286607066e6d21558158d941f939b4fb29638a593bba8d4ffcc2ca406a7c875f"
+      },
+      {
+        "path": "native_uia.h",
+        "baseline_sha256": "e782e80610baf5c351f47acc5837d1c487f77c1fd920263269df1d5f8034b3f3"
+      },
+      {
+        "path": "scene.c",
+        "baseline_sha256": "c1e9751a3ae407641904e686117f7ff4f2647783835dcbf260ceeab25980615f"
+      },
+      {
+        "path": "scene.h",
+        "baseline_sha256": "707c1aae84f441f560a388c50a582039a108670ba0650222d7cc960a4377540c"
+      },
+      {
+        "path": "client.c",
+        "baseline_sha256": "37bff91d04bfd26bc39af73e615495c979485793d3f1f3168b44dbcad76c4f17"
+      },
+      {
+        "path": "diag_calls.h",
+        "baseline_sha256": "c46b3bc14037342f47154de6fa11255b314ac60d387a1ba00797f5f3cf8e141e"
+      },
+      {
+        "path": "diag_wrappers.h",
+        "baseline_sha256": "fad077b1f4857ec7c6cd47d78e610313ef2685429dea90d914cdda14ed9c4a7e"
+      },
+      {
+        "path": "diag_parent.h",
+        "baseline_sha256": "8995ff8db871b4b6faa660317a47ca23ce5218c2b848e2eac187df951aa8b421"
+      },
+      {
+        "path": "capture.c",
+        "baseline_sha256": "4744397a8d808f906946eb9f2fbf5c6e27495a45cf27974976dd4c6a4c924860"
+      },
+      {
+        "path": "desktop_guard.h",
+        "baseline_sha256": "d8d7ec6b1a3d1e4811489d347e1940db5355226c5c352ce8bd5e32ed793a8bda"
+      },
+      {
+        "path": "geometry.h",
+        "baseline_sha256": "e2fd47a37bbfb063704d9c486ff63fdef52c9631aa55532b0d13ea12f64fb99d"
+      },
+      {
+        "path": "probe.c",
+        "baseline_sha256": "3d1da5fade8e41c2bdf20d2cb4d996444a2d1a2e5ce48825f10faec618841e7f"
+      },
+      {
+        "path": "runner.c",
+        "baseline_sha256": "29690c5640f9827ca6bee82169b1b7e8f4176b63ec895c1281c824961232345f"
+      },
+      {
+        "path": "CMakeLists.txt",
+        "baseline_sha256": "29aff1086ae5733b0d07bd254d7f9e4bb85856712f0ef2eda62de581ed3b3e60"
+      },
+      {
+        "path": "analyze.py",
+        "baseline_sha256": "a299a074e1b06e3a04363053194908650e4d839f65b86a771c0f4d39af62f4a9"
+      }
+    ],
+    "semantic_change": "Only native host Sleep(1) replaced with message-aware process/queue wait at same1ms; failed wait is error",
+    "root_change": "Private own generated paths and capture allowlist root only",
+    "native_uia_reconstruction": true,
+    "client_exact_source_unchanged": true,
+    "isolation_runner_exact_source_unchanged": true,
+    "deadline150000_unchanged": true
+  },
+  "private_pdbs": [
+    {
+      "folder": "uia-private-desktop-v1",
+      "program": "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\isolation_runner.exe",
+      "program_sha256": "fd79d2559aed4300fc34df4718909f0b244d58928c178750d02c9141b2f1d392",
+      "pdb": "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\isolation_runner.pdb",
+      "pdb_sha256": "05b0250655e8a059461157af3560349643efbe2f6fe15cdc81f7a6ae0bb642dc"
+    },
+    {
+      "folder": "uia-private-desktop-v1",
+      "program": "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\desktop_probe.exe",
+      "program_sha256": "03f7487da63c21aa66395f6b78e0de8daaafbbd5c349d58272d910546536bfa1",
+      "pdb": "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\desktop_probe.pdb",
+      "pdb_sha256": "636038accb619eea0a2ef5eeffb854e41347528f2fdff9277e2d1b569a1700b7"
+    },
+    {
+      "folder": "uia-private-desktop-v1",
+      "program": "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\deadline_native.exe",
+      "program_sha256": "e851d0091c479cfa963da8272279d4055ce5bba650f1a3348de3fc5b8e1db270",
+      "pdb": "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\deadline_native.pdb",
+      "pdb_sha256": "c1907f23ebdb92eaf714e895b995e709a7da181fe73ebdd6a2be6bf3e2dcb8fe"
+    },
+    {
+      "folder": "uia-private-desktop-v1",
+      "program": "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\deadline_client.exe",
+      "program_sha256": "c88ffd337791258b38a59009bd9f605111a4df0bdae095c7395dd5fc9fde82c3",
+      "pdb": "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\deadline_client.pdb",
+      "pdb_sha256": "54a7d5e638b446f75e966930e8cb1deb238b7e2a788e30baf7f1c82b35635e8c"
+    },
+    {
+      "folder": "uia-private-desktop-v1",
+      "program": "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\deadline_capture.exe",
+      "program_sha256": "0525b5a377cbdf59f9112306bf7f1239b2a8b33554e0cd49305d2610ddbfd569",
+      "pdb": "D:\\NexaUI\\out\\uia-private-desktop-v1\\build\\Debug\\deadline_capture.pdb",
+      "pdb_sha256": "e2adfa23e5f41d2679bddfacf264a3a9933c34c1e637093a16785c6b1faeb067"
+    },
+    {
+      "folder": "uia-private-desktop-msgwait-v1",
+      "program": "D:\\NexaUI\\out\\uia-private-desktop-msgwait-v1\\build\\Debug\\isolation_runner.exe",
+      "program_sha256": "fa6c32e5fad1f1cbfb1d989ae40155b1cf0572e8cd76ebd8a0f6cf2aa489bc21",
+      "pdb": "D:\\NexaUI\\out\\uia-private-desktop-msgwait-v1\\build\\Debug\\isolation_runner.pdb",
+      "pdb_sha256": "4b92f6409a7c5294343c43792bdcfe1b44eed8ee64865b3a2ac03797647bba59"
+    },
+    {
+      "folder": "uia-private-desktop-msgwait-v1",
+      "program": "D:\\NexaUI\\out\\uia-private-desktop-msgwait-v1\\build\\Debug\\desktop_probe.exe",
+      "program_sha256": "a6b6e83fd8ccf47f4e140a6006597cf719f793a17a7d1af9456db2ef24ec5a93",
+      "pdb": "D:\\NexaUI\\out\\uia-private-desktop-msgwait-v1\\build\\Debug\\desktop_probe.pdb",
+      "pdb_sha256": "be1e4262ef45446e96d1ad92aca1bfd33d4a018035ffc1742edb42446c953aaa"
+    },
+    {
+      "folder": "uia-private-desktop-msgwait-v1",
+      "program": "D:\\NexaUI\\out\\uia-private-desktop-msgwait-v1\\build\\Debug\\deadline_native.exe",
+      "program_sha256": "ed528646f354c0e92b5fe2eb8108ed623acb4f2785f93397f2a786a565551844",
+      "pdb": "D:\\NexaUI\\out\\uia-private-desktop-msgwait-v1\\build\\Debug\\deadline_native.pdb",
+      "pdb_sha256": "96918aa5992a196503075d60732aae3a3a7382e4e2f43084e7ad5a4edc023ea9"
+    },
+    {
+      "folder": "uia-private-desktop-msgwait-v1",
+      "program": "D:\\NexaUI\\out\\uia-private-desktop-msgwait-v1\\build\\Debug\\deadline_client.exe",
+      "program_sha256": "a5af87df2f7f1dbbebff68ed455db59f021263bd2f34dbc0d785ad28c3276194",
+      "pdb": "D:\\NexaUI\\out\\uia-private-desktop-msgwait-v1\\build\\Debug\\deadline_client.pdb",
+      "pdb_sha256": "8dbd575ea861c97923758dc2274a0e2dbaa32928546acfa7959f915aabc71125"
+    },
+    {
+      "folder": "uia-private-desktop-msgwait-v1",
+      "program": "D:\\NexaUI\\out\\uia-private-desktop-msgwait-v1\\build\\Debug\\deadline_capture.exe",
+      "program_sha256": "d221659aba4c2f1b4d6cfd3cdc83e80083413c41da7f41ac894a38692f608779",
+      "pdb": "D:\\NexaUI\\out\\uia-private-desktop-msgwait-v1\\build\\Debug\\deadline_capture.pdb",
+      "pdb_sha256": "fdc1787ed83d2ecfc73aea89fe690a42addce3f73051521a0f515e2a3e21a381"
+    }
+  ],
+  "font": {
+    "path": "C:/Windows/Fonts/arial.ttf",
+    "sha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+    "ci_font_bytes_not_known": true
+  },
+  "protected": {
+    "original_baseline_files": 194,
+    "prior_deadline_files": 221,
+    "prior_ci_files": 26,
+    "approved_dialog_files": 3,
+    "head_unchanged": true,
+    "index_empty": true
+  },
+  "decision": "Do not integrate MsgWait-only candidate: one63.766vs61.610 pair does not establish dominant Sleep cause, meaningful general speedup or CI timeout correction",
+  "remaining": [
+    "Original Windows Shared119/120 CI failure is still red and no failed real UIA dump exists",
+    "No repeated native green campaign, CI rerun, commit, push, merge or OS change",
+    "Client COM timings include diagnostic writes and marshaling; no CPU/provider attribution",
+    "Private desktop is routing isolation on same station, not full security/clipboard isolation",
+    "Local toolchain/ASan, native workload and font file may differ from CI; same observed client geometry and font selection only",
+    "Manual Share/flicker/Mixed-DPI/IME/assistive approval and R01 remain open"
+  ]
+}

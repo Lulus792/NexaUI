@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-22T18:39:39.590872+00:00",
+  "reviewer": "/root/independent_sdk_review_v3",
+  "mode": "Independent read-only full source/evidence review; no new builds or tests",
+  "result": "No new actionable findings; original two P2 and P1 corrections confirmed",
+  "findings": [],
+  "manifest_sha256": "c15dc10adae6ccccdb9cd853af7ce1ecf13c41700c9b8e829a3a90c2858e1e37",
+  "patch_sha256": "614a7f2346ded0c21288afe20d3946fe8e718afac3db9a746e5359b52026588f",
+  "package_freeze_sha256": "a5b019c3e30cdd710d959437dad881a1cd77cde76a37c596a169db9bd2609f6d",
+  "evidence_freeze_sha256": "3ff1ddd543538a3d1c30ea99ad50c95f7b52950feb689cdb3e0f100ed63ca10f",
+  "checked": [
+    "17 source physical/frozen/Git-LF hashes and exact patch",
+    "20 package files and 1728 evidence files",
+    "6 core cases each ASan/Release;14 native runs;36 callout checks and private desktop cleanup",
+    "26 real EXE/PDB pairs and RSDS/link paths;26 C17 compiler TLOGs",
+    "2 installed consumers;95 public structs unchanged;283 old exports+3 new",
+    "Identical final EXE/PDB old-v2-DLL ASan overflow",
+    "Old v1/v2 packets and v2 evidence1996 files unchanged"
+  ],
+  "limits": [
+    "No independent test execution",
+    "External full SDK CI pending",
+    "No manual/IME/MixedDPI/Narrator/AX acceptance; user Mac off",
+    "No main merge or NexaCloud pin change"
+  ]
+}

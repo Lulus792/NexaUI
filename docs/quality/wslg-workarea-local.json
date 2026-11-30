@@ -1,0 +1,2983 @@
+{
+  "source_base": "b9071f2768ac7f4958ae87792f856472308a664e",
+  "recorded_at_utc": "2026-10-20T23:36:02.300909+00:00",
+  "scope": "Maximized/workarea and fullscreen default-vs-explicit live differential; exact getter defensive candidate only; not full compositor or live correction",
+  "client_after": {
+    "pid": 15792,
+    "path": "C:\\Program Files\\WSL\\msrdc.exe",
+    "birth_filetime_utc": "134369782707092576"
+  },
+  "cases": [
+    {
+      "name": "maximized",
+      "result": {
+        "mode": "maximized",
+        "client": {
+          "pid": 15792,
+          "path": "C:\\Program Files\\WSL\\msrdc.exe",
+          "birth_filetime_utc": "134369782707092576"
+        },
+        "before": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_launched": true,
+        "fixture_sha256": "6423120386257bd0e693bdf0a0a88fd5b199467b1c9ef240dbaf3022bfddf977",
+        "controller_command": [
+          "D:\\NexaUI\\out\\rdp-private-v2-20261021\\rail-controller.exe",
+          "15792",
+          "134369782707092576",
+          "D:\\NexaUI\\out\\wslg-workarea-20261021\\maximized\\rail.etl"
+        ],
+        "during": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_command": [
+          "wsl",
+          "-d",
+          "Alpine-Dev",
+          "--exec",
+          "timeout",
+          "8",
+          "sh",
+          "-c",
+          "printf \"NEXAUI_LINUX_PID=%s\\n\" \"$$\"; exec env WAYLAND_DEBUG=client ASAN_OPTIONS=halt_on_error=1:detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 /mnt/d/NexaUI/out/wslg-workarea-20261021/workarea-control maximized"
+        ],
+        "fixture": {
+          "exit": 2,
+          "seconds": 5.89000000001397
+        },
+        "controller_alive_after_fixture": true,
+        "controller_headers": [
+          {
+            "start": 0,
+            "target_pid": 15792,
+            "identity_guard": true,
+            "maximum_seconds": 15
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "controller_tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":3,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+        "controller_stderr": "",
+        "controller_exit": 0,
+        "after": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "decode": {
+          "exit": 0,
+          "stderr": ""
+        }
+      },
+      "summary": {
+        "count": 73,
+        "other_provider_count": 2,
+        "foreign_pid_count": 0,
+        "metadata_errors": 0,
+        "process_trace": 0,
+        "close_trace": 0,
+        "frequency": 10000000,
+        "events_lost_header": 0
+      },
+      "stdout": "NEXAUI_LINUX_PID=89027\nPLACEMENT_MODE maximized\nTOP_CONFIGURE width=1920 height=1200\nTOP_CONFIGURE width=1920 height=1200\nSHM_FRAME configured=2 done=0 released=0 seconds=5.045361 result=2\n",
+      "selected_events": [
+        {
+          "event": "WindowOrderReceived",
+          "qpc": 4885632949409,
+          "properties": {
+            "pdu": 2548663319185,
+            "DecodeHResult": 0,
+            "FieldsPresent": 293723930,
+            "WindowId": 44,
+            "New": 268435456,
+            "Deleted": 0,
+            "OwnerWindowId": 4294967295,
+            "Style": 2496069632,
+            "StyleEx": 524288,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        },
+        {
+          "event": "WindowOrderReceived",
+          "qpc": 4885683670872,
+          "properties": {
+            "pdu": 2548599224197,
+            "DecodeHResult": 0,
+            "FieldsPresent": 553648128,
+            "WindowId": 44,
+            "New": 0,
+            "Deleted": 536870912,
+            "OwnerWindowId": 0,
+            "Style": 0,
+            "StyleEx": 0,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        }
+      ],
+      "output_enter": false
+    },
+    {
+      "name": "fullscreen",
+      "result": {
+        "mode": "fullscreen",
+        "client": {
+          "pid": 15792,
+          "path": "C:\\Program Files\\WSL\\msrdc.exe",
+          "birth_filetime_utc": "134369782707092576"
+        },
+        "before": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_launched": true,
+        "fixture_sha256": "6423120386257bd0e693bdf0a0a88fd5b199467b1c9ef240dbaf3022bfddf977",
+        "controller_command": [
+          "D:\\NexaUI\\out\\rdp-private-v2-20261021\\rail-controller.exe",
+          "15792",
+          "134369782707092576",
+          "D:\\NexaUI\\out\\wslg-workarea-20261021\\fullscreen\\rail.etl"
+        ],
+        "during": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_command": [
+          "wsl",
+          "-d",
+          "Alpine-Dev",
+          "--exec",
+          "timeout",
+          "8",
+          "sh",
+          "-c",
+          "printf \"NEXAUI_LINUX_PID=%s\\n\" \"$$\"; exec env WAYLAND_DEBUG=client ASAN_OPTIONS=halt_on_error=1:detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 /mnt/d/NexaUI/out/wslg-workarea-20261021/workarea-control fullscreen"
+        ],
+        "fixture": {
+          "exit": 0,
+          "seconds": 0.48399999999674037
+        },
+        "controller_alive_after_fixture": true,
+        "controller_headers": [
+          {
+            "start": 0,
+            "target_pid": 15792,
+            "identity_guard": true,
+            "maximum_seconds": 15
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "controller_tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":4,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+        "controller_stderr": "",
+        "controller_exit": 0,
+        "after": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "decode": {
+          "exit": 0,
+          "stderr": ""
+        }
+      },
+      "summary": {
+        "count": 153,
+        "other_provider_count": 2,
+        "foreign_pid_count": 0,
+        "metadata_errors": 0,
+        "process_trace": 0,
+        "close_trace": 0,
+        "frequency": 10000000,
+        "events_lost_header": 0
+      },
+      "stdout": "NEXAUI_LINUX_PID=89513\nPLACEMENT_MODE fullscreen\nTOP_CONFIGURE width=1920 height=1080\nTOP_CONFIGURE width=1920 height=1080\nSHM_FRAME configured=2 done=1 released=0 seconds=0.063379 result=0\n",
+      "selected_events": [
+        {
+          "event": "WindowOrderReceived",
+          "qpc": 4886578395711,
+          "properties": {
+            "pdu": 2548663319280,
+            "DecodeHResult": 0,
+            "FieldsPresent": 293723930,
+            "WindowId": 45,
+            "New": 268435456,
+            "Deleted": 0,
+            "OwnerWindowId": 4294967295,
+            "Style": 2496069632,
+            "StyleEx": 524288,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        },
+        {
+          "event": "RailWindow::WindowCreate",
+          "qpc": 4886578870592,
+          "properties": {
+            "WindowId": 45,
+            "Hwnd": 31984522,
+            "hr": 0
+          }
+        },
+        {
+          "event": "WindowOrderReceived",
+          "qpc": 4886578963507,
+          "properties": {
+            "pdu": 2548663319375,
+            "DecodeHResult": 0,
+            "FieldsPresent": 25235228,
+            "WindowId": 45,
+            "New": 0,
+            "Deleted": 0,
+            "OwnerWindowId": 0,
+            "Style": 2483224576,
+            "StyleEx": 0,
+            "Show": 5,
+            "Title": true,
+            "X": 0,
+            "Y": 0,
+            "Width": 1920,
+            "Height": 1080
+          }
+        }
+      ],
+      "output_enter": true
+    },
+    {
+      "name": "output-choice-fullscreen-default",
+      "result": {
+        "mode": "fullscreen-default",
+        "client": {
+          "pid": 15792,
+          "path": "C:\\Program Files\\WSL\\msrdc.exe",
+          "birth_filetime_utc": "134369782707092576"
+        },
+        "before": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_launched": true,
+        "fixture_sha256": "d58e084e27a8fbeecec804afc4b0b9b84c20bc0ed3ffd24953fcfc2ad8e4d850",
+        "controller_command": [
+          "D:\\NexaUI\\out\\rdp-private-v2-20261021\\rail-controller.exe",
+          "15792",
+          "134369782707092576",
+          "D:\\NexaUI\\out\\wslg-workarea-20261021\\output-choice-fullscreen-default\\rail.etl"
+        ],
+        "during": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_command": [
+          "wsl",
+          "-d",
+          "Alpine-Dev",
+          "--exec",
+          "timeout",
+          "8",
+          "sh",
+          "-c",
+          "printf \"NEXAUI_LINUX_PID=%s\\n\" \"$$\"; exec env WAYLAND_DEBUG=client ASAN_OPTIONS=halt_on_error=1:detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 /mnt/d/NexaUI/out/wslg-workarea-20261021/output-choice-control fullscreen-default"
+        ],
+        "fixture": {
+          "exit": 0,
+          "seconds": 0.375
+        },
+        "controller_alive_after_fixture": true,
+        "controller_headers": [
+          {
+            "start": 0,
+            "target_pid": 15792,
+            "identity_guard": true,
+            "maximum_seconds": 15
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "controller_tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":4,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+        "controller_stderr": "",
+        "controller_exit": 0,
+        "after": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "decode": {
+          "exit": 0,
+          "stderr": ""
+        }
+      },
+      "summary": {
+        "count": 167,
+        "other_provider_count": 2,
+        "foreign_pid_count": 0,
+        "metadata_errors": 0,
+        "process_trace": 0,
+        "close_trace": 0,
+        "frequency": 10000000,
+        "events_lost_header": 0
+      },
+      "stdout": "NEXAUI_LINUX_PID=90028\nPLACEMENT_MODE fullscreen-default\nTOP_CONFIGURE width=1920 height=1080\nTOP_CONFIGURE width=1920 height=1080\nSHM_FRAME configured=2 done=1 released=0 seconds=0.038464 result=0\n",
+      "selected_events": [
+        {
+          "event": "WindowOrderReceived",
+          "qpc": 4887551470238,
+          "properties": {
+            "pdu": 2548663357619,
+            "DecodeHResult": 0,
+            "FieldsPresent": 293723930,
+            "WindowId": 46,
+            "New": 268435456,
+            "Deleted": 0,
+            "OwnerWindowId": 4294967295,
+            "Style": 2496069632,
+            "StyleEx": 524288,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        },
+        {
+          "event": "RailWindow::WindowCreate",
+          "qpc": 4887551790187,
+          "properties": {
+            "WindowId": 46,
+            "Hwnd": 32050058,
+            "hr": 0
+          }
+        },
+        {
+          "event": "WindowOrderReceived",
+          "qpc": 4887552008826,
+          "properties": {
+            "pdu": 2548663357714,
+            "DecodeHResult": 0,
+            "FieldsPresent": 25235228,
+            "WindowId": 46,
+            "New": 0,
+            "Deleted": 0,
+            "OwnerWindowId": 0,
+            "Style": 2483224576,
+            "StyleEx": 0,
+            "Show": 5,
+            "Title": true,
+            "X": 0,
+            "Y": 0,
+            "Width": 1920,
+            "Height": 1080
+          }
+        }
+      ],
+      "output_enter": true
+    },
+    {
+      "name": "output-choice-fullscreen",
+      "result": {
+        "mode": "fullscreen",
+        "client": {
+          "pid": 15792,
+          "path": "C:\\Program Files\\WSL\\msrdc.exe",
+          "birth_filetime_utc": "134369782707092576"
+        },
+        "before": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_launched": true,
+        "fixture_sha256": "d58e084e27a8fbeecec804afc4b0b9b84c20bc0ed3ffd24953fcfc2ad8e4d850",
+        "controller_command": [
+          "D:\\NexaUI\\out\\rdp-private-v2-20261021\\rail-controller.exe",
+          "15792",
+          "134369782707092576",
+          "D:\\NexaUI\\out\\wslg-workarea-20261021\\output-choice-fullscreen\\rail.etl"
+        ],
+        "during": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "fixture_command": [
+          "wsl",
+          "-d",
+          "Alpine-Dev",
+          "--exec",
+          "timeout",
+          "8",
+          "sh",
+          "-c",
+          "printf \"NEXAUI_LINUX_PID=%s\\n\" \"$$\"; exec env WAYLAND_DEBUG=client ASAN_OPTIONS=halt_on_error=1:detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 /mnt/d/NexaUI/out/wslg-workarea-20261021/output-choice-control fullscreen"
+        ],
+        "fixture": {
+          "exit": 0,
+          "seconds": 0.35899999999674037
+        },
+        "controller_alive_after_fixture": true,
+        "controller_headers": [
+          {
+            "start": 0,
+            "target_pid": 15792,
+            "identity_guard": true,
+            "maximum_seconds": 15
+          },
+          {
+            "enable": 0
+          }
+        ],
+        "controller_tail": "{\"disable\":0,\"stop\":0,\"events_lost\":0,\"buffers_written\":4,\"log_buffers_lost\":0,\"client_still_alive\":true}\n",
+        "controller_stderr": "",
+        "controller_exit": 0,
+        "after": [
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          },
+          {
+            "pid": 15792,
+            "flags": 0,
+            "enabled_session_count": 0
+          }
+        ],
+        "decode": {
+          "exit": 0,
+          "stderr": ""
+        }
+      },
+      "summary": {
+        "count": 167,
+        "other_provider_count": 2,
+        "foreign_pid_count": 0,
+        "metadata_errors": 0,
+        "process_trace": 0,
+        "close_trace": 0,
+        "frequency": 10000000,
+        "events_lost_header": 0
+      },
+      "stdout": "NEXAUI_LINUX_PID=90035\nPLACEMENT_MODE fullscreen\nTOP_CONFIGURE width=1920 height=1080\nTOP_CONFIGURE width=1920 height=1080\nSHM_FRAME configured=2 done=1 released=0 seconds=0.026531 result=0\n",
+      "selected_events": [
+        {
+          "event": "WindowOrderReceived",
+          "qpc": 4887565702893,
+          "properties": {
+            "pdu": 2548663357917,
+            "DecodeHResult": 0,
+            "FieldsPresent": 293723930,
+            "WindowId": 47,
+            "New": 268435456,
+            "Deleted": 0,
+            "OwnerWindowId": 4294967295,
+            "Style": 2496069632,
+            "StyleEx": 524288,
+            "Show": 0,
+            "Title": false,
+            "X": 0,
+            "Y": 0,
+            "Width": 0,
+            "Height": 0
+          }
+        },
+        {
+          "event": "RailWindow::WindowCreate",
+          "qpc": 4887566121094,
+          "properties": {
+            "WindowId": 47,
+            "Hwnd": 32115594,
+            "hr": 0
+          }
+        },
+        {
+          "event": "WindowOrderReceived",
+          "qpc": 4887566232484,
+          "properties": {
+            "pdu": 2548663358012,
+            "DecodeHResult": 0,
+            "FieldsPresent": 25235228,
+            "WindowId": 47,
+            "New": 0,
+            "Deleted": 0,
+            "OwnerWindowId": 0,
+            "Style": 2483224576,
+            "StyleEx": 0,
+            "Show": 5,
+            "Title": true,
+            "X": 0,
+            "Y": 0,
+            "Width": 1920,
+            "Height": 1080
+          }
+        }
+      ],
+      "output_enter": true
+    }
+  ],
+  "private_maximized": {
+    "result": {
+      "command": [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1600x1200x24",
+        "python3",
+        "/mnt/d/NexaUI/tests/run_weston_native.py",
+        "--work-dir",
+        "/mnt/d/NexaUI/out/wslg-workarea-20261021/private-maximized",
+        "--timeout",
+        "12",
+        "--",
+        "/mnt/d/NexaUI/out/wslg-workarea-20261021/workarea-control",
+        "maximized"
+      ],
+      "exit": 0,
+      "seconds": 0.8451026090042433,
+      "stdout": "PLACEMENT_MODE maximized\nTOP_CONFIGURE width=1600 height=1200\nTOP_CONFIGURE width=1600 height=1200\nSHM_FRAME configured=2 done=1 released=0 seconds=0.068131 result=0\n"
+    },
+    "session": {
+      "status": "passed",
+      "command": [
+        "/mnt/d/NexaUI/out/wslg-workarea-20261021/workarea-control",
+        "maximized"
+      ],
+      "scope": "Private Weston/Xvfb Wayland integration; virtual input, no physical/human acceptance",
+      "weston_command": [
+        "/mnt/d/NexaUI/out/wslg-fifo-protocol-20261020/private-weston-final",
+        "--backend=x11-backend.so",
+        "--use-pixman",
+        "--shell=/mnt/d/NexaUI/out/private-weston-14/root/usr/lib/weston/desktop-shell.so",
+        "--width=1600",
+        "--height=1200",
+        "--idle-time=0",
+        "--socket=nexaui-test",
+        "--config=/mnt/d/NexaUI/out/wslg-workarea-20261021/private-maximized/weston.ini"
+      ],
+      "display": ":102",
+      "weston_pid": 89502,
+      "child_pid": 89505,
+      "startup_seconds": 0.1448699049942661,
+      "child_exit": 0,
+      "weston_exit": 0,
+      "elapsed_seconds": 0.44333975699555594,
+      "exit_code": 0
+    }
+  },
+  "guard_provenance": {
+    "upstream": {
+      "commit": "04d436c7d9a0cd55fa64b6612c7fa678d6fcd077",
+      "path": "rdprail-shell/shell.c",
+      "local": "out/wslg-host-visibility-20261020/upstream-shell.c",
+      "git_blob_sha1": "75fc836732d3cb973da5267d0ddf6698dc20834d",
+      "sha256": "5f5e69128d5c8a5a78a566891cb8a9b4ca223d42f5fa5bdf511f292bad333540",
+      "bytes": 153824,
+      "git_identity_matches": true
+    },
+    "function_line": 676,
+    "scope": "Exact getter excerpt compiled with field-only type/lookup shims; not a complete compositor build or live correction",
+    "candidate_policy": "Intersect cached workarea with selected live output; use output if disjoint/empty; preserve valid insets; 64-bit extent arithmetic"
+  },
+  "getter_runs": [
+    {
+      "name": "getter-original",
+      "command": [
+        "env",
+        "ASAN_OPTIONS=halt_on_error=1:detect_leaks=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/mnt/d/NexaUI/out/wslg-workarea-20261021/getter-original"
+      ],
+      "exit": 1,
+      "stdout": "PASS null-output got=(0,0,0,0)\nPASS no-cache got=(1920,290,1920,1080)\nPASS valid-taskbar got=(0,0,1920,1040)\nPASS valid-negative-origin got=(-1910,-180,1890,1040)\nFAIL disjoint-old-workarea got=(0,0,1920,1200)\nFAIL old-mode-height got=(1920,290,1920,1200)\nFAIL partially-overlapping-cache got=(1800,250,500,600)\nFAIL empty-cache got=(1920,290,0,0)\nFAIL large-disjoint-extent got=(2147483637,290,4294967295,1080)\nFAIL large-covering-extent got=(-2147483648,-500,4294967295,4000)\nPASS zero-output-no-cache got=(0,0,0,0)\nFAIL edge-only-cache got=(3840,290,100,100)\nCASES=12 FAILED=7\n",
+      "stderr": ""
+    },
+    {
+      "name": "getter-candidate",
+      "command": [
+        "env",
+        "ASAN_OPTIONS=halt_on_error=1:detect_leaks=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/mnt/d/NexaUI/out/wslg-workarea-20261021/getter-candidate"
+      ],
+      "exit": 0,
+      "stdout": "PASS null-output got=(0,0,0,0)\nPASS no-cache got=(1920,290,1920,1080)\nPASS valid-taskbar got=(0,0,1920,1040)\nPASS valid-negative-origin got=(-1910,-180,1890,1040)\nPASS disjoint-old-workarea got=(1920,290,1920,1080)\nPASS old-mode-height got=(1920,290,1920,1080)\nPASS partially-overlapping-cache got=(1920,290,380,560)\nPASS empty-cache got=(1920,290,1920,1080)\nPASS large-disjoint-extent got=(1920,290,1920,1080)\nPASS large-covering-extent got=(1920,290,1920,1080)\nPASS zero-output-no-cache got=(0,0,0,0)\nPASS edge-only-cache got=(1920,290,1920,1080)\nCASES=12 FAILED=0\n",
+      "stderr": ""
+    }
+  ],
+  "patch_application": {
+    "check_exit": 0,
+    "apply_exit": 0,
+    "patched_full_source_sha256": "fb18746e572a40689dce80e800ab0f7a0ca7caee355df119e9beaba53f35a445",
+    "candidate_sha256": "b1a99e7129caf922410138006091e736a3fbf8fafbdbf779f064ae697a37ea28",
+    "byte_equal": false,
+    "equal_after_crlf_normalization": true,
+    "scope": "Own ignored duplicate source only; shared compositor/SDK untouched; no full compositor compilation",
+    "validation_note": "Initial byte-equality check rejected Git line-ending conversion; exact normalized-text comparison passes, no reapplication."
+  },
+  "structural_log": {
+    "path": "/mnt/wslg/weston.log",
+    "bytes": 94727,
+    "sha256": "22d8cb5acb3786fc84bde9e87c841e122c469a067cb80457c1d9bc6cb47445da",
+    "patterns": [
+      "ClientSysparam: workArea:",
+      "Translated workarea:",
+      "Output .*(?:move|position|size|mode)",
+      "rdp_output_set_size",
+      "rdp_output_set_mode",
+      "rdp_head.*(?:update|create|destroy|monitor)",
+      "Monitor\\s*\\d",
+      "weston_output_move",
+      "desktop_workarea",
+      "Workarea"
+    ],
+    "records": [
+      {
+        "line": 217,
+        "text": "[15:57:51.711] Client: ClientSysparam: workArea:(left:0, top:0, right:1920, bottom:1200)"
+      },
+      {
+        "line": 218,
+        "text": "[15:57:51.711] Translated workarea:(0,0)-(1920,1200) at rdp-0:(0,0)-(1920,1200)"
+      },
+      {
+        "line": 281,
+        "text": "[16:47:02.236] Client: ClientSysparam: workArea:(left:1920, top:0, right:3840, bottom:1080)"
+      },
+      {
+        "line": 282,
+        "text": "[16:47:02.236] Translated workarea:(1920,0)-(3840,1080) at rdp-1:(1920,0)-(3840,1080)"
+      },
+      {
+        "line": 283,
+        "text": "[16:47:02.236] Client: ClientSysparam: workArea:(left:0, top:0, right:1920, bottom:1200)"
+      },
+      {
+        "line": 284,
+        "text": "[16:47:02.236] Translated workarea:(0,0)-(1920,1200) at rdp-0:(0,0)-(1920,1200)"
+      }
+    ]
+  },
+  "expanded_structural_log": {
+    "bytes": 95697,
+    "sha256": "c254567eb807e58ed7a60af801c765cb3aa2022e515e596e52a9bcd62d1bf206",
+    "patterns": [
+      "ClientSysparam: workArea:",
+      "Translated workarea:",
+      "Output .*(?:move|position|size|mode)",
+      "rdp_output_set_size",
+      "rdp_output_set_mode",
+      "rdp_head.*(?:update|create|destroy|monitor)",
+      "Monitor\\s*\\d",
+      "weston_output_move",
+      "desktop_workarea",
+      "Workarea",
+      "rdpMonitor\\[",
+      "Head attaching:",
+      "Head detaching:",
+      "Output 'rdp-",
+      "disp_monitor_sanity_check_layout:"
+    ],
+    "records": [
+      {
+        "line": 81,
+        "text": "[15:57:50.611] Head attaching: rdp-0, index:0, is_primary: 1"
+      },
+      {
+        "line": 84,
+        "text": "[15:57:50.611] \trdpMonitor[0]: x:0, y:0, width:0, height:0, is_primary:1"
+      },
+      {
+        "line": 85,
+        "text": "[15:57:50.611] \trdpMonitor[0]: weston x:0, y:0, width:0, height:0"
+      },
+      {
+        "line": 86,
+        "text": "[15:57:50.611] \trdpMonitor[0]: physicalWidth:0, physicalHeight:0, orientation:0"
+      },
+      {
+        "line": 87,
+        "text": "[15:57:50.611] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:0"
+      },
+      {
+        "line": 88,
+        "text": "[15:57:50.611] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 92,
+        "text": "[15:57:50.611] Output 'rdp-0' enabled with head(s) rdp-0"
+      },
+      {
+        "line": 186,
+        "text": "[15:57:51.701] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 187,
+        "text": "[15:57:51.701] \trdpMonitor[0]: x:0, y:0, width:1920, height:1200, is_primary:1"
+      },
+      {
+        "line": 188,
+        "text": "[15:57:51.701] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 189,
+        "text": "[15:57:51.701] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 190,
+        "text": "[15:57:51.701] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 195,
+        "text": "[15:57:51.708] \trdpMonitor[0]: x:0, y:0, width:1920, height:1200, is_primary:1"
+      },
+      {
+        "line": 196,
+        "text": "[15:57:51.708] \trdpMonitor[0]: weston x:0, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 197,
+        "text": "[15:57:51.708] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 198,
+        "text": "[15:57:51.708] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 199,
+        "text": "[15:57:51.708] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 217,
+        "text": "[15:57:51.711] Client: ClientSysparam: workArea:(left:0, top:0, right:1920, bottom:1200)"
+      },
+      {
+        "line": 218,
+        "text": "[15:57:51.711] Translated workarea:(0,0)-(1920,1200) at rdp-0:(0,0)-(1920,1200)"
+      },
+      {
+        "line": 242,
+        "text": "[16:47:01.436] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 243,
+        "text": "[16:47:01.436] \trdpMonitor[0]: x:0, y:0, width:1920, height:1200, is_primary:1"
+      },
+      {
+        "line": 244,
+        "text": "[16:47:01.436] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 245,
+        "text": "[16:47:01.436] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 246,
+        "text": "[16:47:01.436] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 247,
+        "text": "[16:47:01.436] \trdpMonitor[1]: x:1920, y:0, width:1920, height:1080, is_primary:0"
+      },
+      {
+        "line": 248,
+        "text": "[16:47:01.436] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 249,
+        "text": "[16:47:01.436] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 250,
+        "text": "[16:47:01.436] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 251,
+        "text": "[16:47:01.436] Head attaching: rdp-1, index:1, is_primary: 0"
+      },
+      {
+        "line": 255,
+        "text": "[16:47:01.436] \trdpMonitor[0]: x:0, y:0, width:1920, height:1200, is_primary:1"
+      },
+      {
+        "line": 256,
+        "text": "[16:47:01.436] \trdpMonitor[0]: weston x:0, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 257,
+        "text": "[16:47:01.436] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 258,
+        "text": "[16:47:01.436] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 259,
+        "text": "[16:47:01.436] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 260,
+        "text": "[16:47:01.436] \trdpMonitor[1]: x:1920, y:0, width:1920, height:1080, is_primary:0"
+      },
+      {
+        "line": 261,
+        "text": "[16:47:01.436] \trdpMonitor[1]: weston x:1920, y:0, width:1920, height:1080"
+      },
+      {
+        "line": 262,
+        "text": "[16:47:01.436] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 263,
+        "text": "[16:47:01.436] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 264,
+        "text": "[16:47:01.436] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 270,
+        "text": "[16:47:01.436] Output 'rdp-1' enabled with head(s) rdp-1"
+      },
+      {
+        "line": 281,
+        "text": "[16:47:02.236] Client: ClientSysparam: workArea:(left:1920, top:0, right:3840, bottom:1080)"
+      },
+      {
+        "line": 282,
+        "text": "[16:47:02.236] Translated workarea:(1920,0)-(3840,1080) at rdp-1:(1920,0)-(3840,1080)"
+      },
+      {
+        "line": 283,
+        "text": "[16:47:02.236] Client: ClientSysparam: workArea:(left:0, top:0, right:1920, bottom:1200)"
+      },
+      {
+        "line": 284,
+        "text": "[16:47:02.236] Translated workarea:(0,0)-(1920,1200) at rdp-0:(0,0)-(1920,1200)"
+      },
+      {
+        "line": 286,
+        "text": "[16:47:04.356] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 287,
+        "text": "[16:47:04.356] \trdpMonitor[0]: x:0, y:0, width:1920, height:1200, is_primary:1"
+      },
+      {
+        "line": 288,
+        "text": "[16:47:04.356] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 289,
+        "text": "[16:47:04.356] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 290,
+        "text": "[16:47:04.356] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 291,
+        "text": "[16:47:04.358] Head detaching: rdp-1, index:1, is_primary: 0"
+      },
+      {
+        "line": 293,
+        "text": "[16:47:05.173] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 294,
+        "text": "[16:47:05.173] \trdpMonitor[0]: x:0, y:0, width:1920, height:1200, is_primary:1"
+      },
+      {
+        "line": 295,
+        "text": "[16:47:05.173] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 296,
+        "text": "[16:47:05.173] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 297,
+        "text": "[16:47:05.173] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 298,
+        "text": "[16:47:05.173] \trdpMonitor[1]: x:1920, y:0, width:1920, height:1080, is_primary:0"
+      },
+      {
+        "line": 299,
+        "text": "[16:47:05.173] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 300,
+        "text": "[16:47:05.173] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 301,
+        "text": "[16:47:05.173] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 302,
+        "text": "[16:47:05.173] Head attaching: rdp-2, index:2, is_primary: 0"
+      },
+      {
+        "line": 306,
+        "text": "[16:47:05.173] \trdpMonitor[0]: x:0, y:0, width:1920, height:1200, is_primary:1"
+      },
+      {
+        "line": 307,
+        "text": "[16:47:05.173] \trdpMonitor[0]: weston x:0, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 308,
+        "text": "[16:47:05.173] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 309,
+        "text": "[16:47:05.173] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 310,
+        "text": "[16:47:05.173] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 311,
+        "text": "[16:47:05.173] \trdpMonitor[1]: x:1920, y:0, width:1920, height:1080, is_primary:0"
+      },
+      {
+        "line": 312,
+        "text": "[16:47:05.173] \trdpMonitor[1]: weston x:1920, y:0, width:1920, height:1080"
+      },
+      {
+        "line": 313,
+        "text": "[16:47:05.173] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 314,
+        "text": "[16:47:05.173] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 315,
+        "text": "[16:47:05.173] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 321,
+        "text": "[16:47:05.173] Output 'rdp-2' enabled with head(s) rdp-2"
+      },
+      {
+        "line": 323,
+        "text": "[16:47:17.342] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 324,
+        "text": "[16:47:17.342] \trdpMonitor[0]: x:0, y:0, width:1920, height:1200, is_primary:1"
+      },
+      {
+        "line": 325,
+        "text": "[16:47:17.342] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 326,
+        "text": "[16:47:17.342] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 327,
+        "text": "[16:47:17.342] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 328,
+        "text": "[16:47:17.342] \trdpMonitor[1]: x:1920, y:0, width:1920, height:1080, is_primary:0"
+      },
+      {
+        "line": 329,
+        "text": "[16:47:17.342] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 330,
+        "text": "[16:47:17.342] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 331,
+        "text": "[16:47:17.342] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 332,
+        "text": "[16:47:17.342] \trdpMonitor[2]: x:3840, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 333,
+        "text": "[16:47:17.342] \trdpMonitor[2]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 334,
+        "text": "[16:47:17.342] \trdpMonitor[2]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 335,
+        "text": "[16:47:17.342] \trdpMonitor[2]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 336,
+        "text": "[16:47:17.343] Head attaching: rdp-3, index:3, is_primary: 0"
+      },
+      {
+        "line": 340,
+        "text": "[16:47:17.343] \trdpMonitor[0]: x:0, y:0, width:1920, height:1200, is_primary:1"
+      },
+      {
+        "line": 341,
+        "text": "[16:47:17.343] \trdpMonitor[0]: weston x:0, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 342,
+        "text": "[16:47:17.343] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 343,
+        "text": "[16:47:17.343] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 344,
+        "text": "[16:47:17.343] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 345,
+        "text": "[16:47:17.343] \trdpMonitor[1]: x:1920, y:0, width:1920, height:1080, is_primary:0"
+      },
+      {
+        "line": 346,
+        "text": "[16:47:17.343] \trdpMonitor[1]: weston x:1920, y:0, width:1920, height:1080"
+      },
+      {
+        "line": 347,
+        "text": "[16:47:17.343] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 348,
+        "text": "[16:47:17.343] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 349,
+        "text": "[16:47:17.343] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 350,
+        "text": "[16:47:17.343] \trdpMonitor[2]: x:3840, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 351,
+        "text": "[16:47:17.343] \trdpMonitor[2]: weston x:3840, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 352,
+        "text": "[16:47:17.343] \trdpMonitor[2]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 353,
+        "text": "[16:47:17.343] \trdpMonitor[2]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 354,
+        "text": "[16:47:17.343] \trdpMonitor[2]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 362,
+        "text": "[16:47:17.343] Output 'rdp-3' enabled with head(s) rdp-3"
+      },
+      {
+        "line": 364,
+        "text": "[16:48:08.570] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 365,
+        "text": "[16:48:08.570] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 366,
+        "text": "[16:48:08.570] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 367,
+        "text": "[16:48:08.570] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 368,
+        "text": "[16:48:08.570] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 369,
+        "text": "[16:48:08.570] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 370,
+        "text": "[16:48:08.570] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 371,
+        "text": "[16:48:08.570] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 372,
+        "text": "[16:48:08.570] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 373,
+        "text": "[16:48:08.570] \trdpMonitor[2]: x:1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 374,
+        "text": "[16:48:08.570] \trdpMonitor[2]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 375,
+        "text": "[16:48:08.570] \trdpMonitor[2]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 376,
+        "text": "[16:48:08.570] \trdpMonitor[2]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 380,
+        "text": "[16:48:08.570] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 381,
+        "text": "[16:48:08.570] \trdpMonitor[0]: weston x:0, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 382,
+        "text": "[16:48:08.570] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 383,
+        "text": "[16:48:08.570] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 384,
+        "text": "[16:48:08.570] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 385,
+        "text": "[16:48:08.570] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 386,
+        "text": "[16:48:08.570] \trdpMonitor[1]: weston x:1920, y:0, width:1920, height:1080"
+      },
+      {
+        "line": 387,
+        "text": "[16:48:08.571] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 388,
+        "text": "[16:48:08.571] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 389,
+        "text": "[16:48:08.571] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 390,
+        "text": "[16:48:08.571] \trdpMonitor[2]: x:1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 391,
+        "text": "[16:48:08.571] \trdpMonitor[2]: weston x:3840, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 392,
+        "text": "[16:48:08.571] \trdpMonitor[2]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 393,
+        "text": "[16:48:08.571] \trdpMonitor[2]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 394,
+        "text": "[16:48:08.571] \trdpMonitor[2]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 404,
+        "text": "[16:48:20.584] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 405,
+        "text": "[16:48:20.584] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 406,
+        "text": "[16:48:20.584] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 407,
+        "text": "[16:48:20.584] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 408,
+        "text": "[16:48:20.584] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 409,
+        "text": "[16:48:20.584] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 410,
+        "text": "[16:48:20.584] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 411,
+        "text": "[16:48:20.584] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 412,
+        "text": "[16:48:20.584] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 413,
+        "text": "[16:48:20.584] \trdpMonitor[2]: x:1920, y:0, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 414,
+        "text": "[16:48:20.584] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 415,
+        "text": "[16:48:20.584] \trdpMonitor[2]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 416,
+        "text": "[16:48:20.584] \trdpMonitor[2]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 420,
+        "text": "[16:48:20.584] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 421,
+        "text": "[16:48:20.584] \trdpMonitor[0]: weston x:0, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 422,
+        "text": "[16:48:20.584] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 423,
+        "text": "[16:48:20.584] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 424,
+        "text": "[16:48:20.584] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 425,
+        "text": "[16:48:20.584] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 426,
+        "text": "[16:48:20.584] \trdpMonitor[1]: weston x:1920, y:0, width:1920, height:1080"
+      },
+      {
+        "line": 427,
+        "text": "[16:48:20.584] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 428,
+        "text": "[16:48:20.584] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 429,
+        "text": "[16:48:20.584] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 430,
+        "text": "[16:48:20.584] \trdpMonitor[2]: x:1920, y:0, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 431,
+        "text": "[16:48:20.584] \trdpMonitor[2]: weston x:3840, y:0, width:1200, height:1920"
+      },
+      {
+        "line": 432,
+        "text": "[16:48:20.584] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 433,
+        "text": "[16:48:20.584] \trdpMonitor[2]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 434,
+        "text": "[16:48:20.584] \trdpMonitor[2]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 443,
+        "text": "[16:48:36.305] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 444,
+        "text": "[16:48:36.305] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 445,
+        "text": "[16:48:36.305] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 446,
+        "text": "[16:48:36.305] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 447,
+        "text": "[16:48:36.305] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 448,
+        "text": "[16:48:36.305] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 449,
+        "text": "[16:48:36.305] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 450,
+        "text": "[16:48:36.305] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 451,
+        "text": "[16:48:36.305] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 452,
+        "text": "[16:48:36.305] \trdpMonitor[2]: x:1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 453,
+        "text": "[16:48:36.305] \trdpMonitor[2]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 454,
+        "text": "[16:48:36.305] \trdpMonitor[2]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 455,
+        "text": "[16:48:36.305] \trdpMonitor[2]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 459,
+        "text": "[16:48:36.305] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 460,
+        "text": "[16:48:36.305] \trdpMonitor[0]: weston x:0, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 461,
+        "text": "[16:48:36.305] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 462,
+        "text": "[16:48:36.305] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 463,
+        "text": "[16:48:36.305] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 464,
+        "text": "[16:48:36.305] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 465,
+        "text": "[16:48:36.305] \trdpMonitor[1]: weston x:1920, y:0, width:1920, height:1080"
+      },
+      {
+        "line": 466,
+        "text": "[16:48:36.305] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 467,
+        "text": "[16:48:36.305] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 468,
+        "text": "[16:48:36.305] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 469,
+        "text": "[16:48:36.305] \trdpMonitor[2]: x:1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 470,
+        "text": "[16:48:36.305] \trdpMonitor[2]: weston x:3840, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 471,
+        "text": "[16:48:36.305] \trdpMonitor[2]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 472,
+        "text": "[16:48:36.305] \trdpMonitor[2]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 473,
+        "text": "[16:48:36.305] \trdpMonitor[2]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 482,
+        "text": "[16:48:49.621] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 483,
+        "text": "[16:48:49.621] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 484,
+        "text": "[16:48:49.621] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 485,
+        "text": "[16:48:49.621] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 486,
+        "text": "[16:48:49.621] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 487,
+        "text": "[16:48:49.621] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 488,
+        "text": "[16:48:49.621] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 489,
+        "text": "[16:48:49.621] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 490,
+        "text": "[16:48:49.621] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 491,
+        "text": "[16:48:49.621] \trdpMonitor[2]: x:1920, y:0, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 492,
+        "text": "[16:48:49.621] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 493,
+        "text": "[16:48:49.621] \trdpMonitor[2]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 494,
+        "text": "[16:48:49.621] \trdpMonitor[2]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 498,
+        "text": "[16:48:49.621] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 499,
+        "text": "[16:48:49.621] \trdpMonitor[0]: weston x:0, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 500,
+        "text": "[16:48:49.621] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 501,
+        "text": "[16:48:49.621] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 502,
+        "text": "[16:48:49.621] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 503,
+        "text": "[16:48:49.621] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 504,
+        "text": "[16:48:49.621] \trdpMonitor[1]: weston x:1920, y:0, width:1920, height:1080"
+      },
+      {
+        "line": 505,
+        "text": "[16:48:49.621] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 506,
+        "text": "[16:48:49.621] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 507,
+        "text": "[16:48:49.621] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 508,
+        "text": "[16:48:49.621] \trdpMonitor[2]: x:1920, y:0, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 509,
+        "text": "[16:48:49.621] \trdpMonitor[2]: weston x:3840, y:0, width:1200, height:1920"
+      },
+      {
+        "line": 510,
+        "text": "[16:48:49.621] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 511,
+        "text": "[16:48:49.621] \trdpMonitor[2]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 512,
+        "text": "[16:48:49.621] \trdpMonitor[2]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 523,
+        "text": "[16:53:41.952] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 524,
+        "text": "[16:53:41.952] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 525,
+        "text": "[16:53:41.952] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 526,
+        "text": "[16:53:41.952] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 527,
+        "text": "[16:53:41.952] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 528,
+        "text": "[16:53:41.952] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 529,
+        "text": "[16:53:41.952] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 530,
+        "text": "[16:53:41.952] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 531,
+        "text": "[16:53:41.952] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 532,
+        "text": "[16:53:41.952] \trdpMonitor[2]: x:1920, y:-325, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 533,
+        "text": "[16:53:41.952] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 534,
+        "text": "[16:53:41.952] \trdpMonitor[2]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 535,
+        "text": "[16:53:41.952] \trdpMonitor[2]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 539,
+        "text": "[16:53:41.952] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 540,
+        "text": "[16:53:41.952] \trdpMonitor[0]: weston x:0, y:325, width:1920, height:1200"
+      },
+      {
+        "line": 541,
+        "text": "[16:53:41.952] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 542,
+        "text": "[16:53:41.952] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 543,
+        "text": "[16:53:41.952] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 544,
+        "text": "[16:53:41.952] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 545,
+        "text": "[16:53:41.952] \trdpMonitor[1]: weston x:1920, y:325, width:1920, height:1080"
+      },
+      {
+        "line": 546,
+        "text": "[16:53:41.952] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 547,
+        "text": "[16:53:41.952] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 548,
+        "text": "[16:53:41.952] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 549,
+        "text": "[16:53:41.952] \trdpMonitor[2]: x:1920, y:-325, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 550,
+        "text": "[16:53:41.952] \trdpMonitor[2]: weston x:3840, y:0, width:1200, height:1920"
+      },
+      {
+        "line": 551,
+        "text": "[16:53:41.952] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 552,
+        "text": "[16:53:41.952] \trdpMonitor[2]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 553,
+        "text": "[16:53:41.952] \trdpMonitor[2]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 562,
+        "text": "[16:53:50.217] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 563,
+        "text": "[16:53:50.217] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 564,
+        "text": "[16:53:50.217] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 565,
+        "text": "[16:53:50.217] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 566,
+        "text": "[16:53:50.217] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 567,
+        "text": "[16:53:50.217] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 568,
+        "text": "[16:53:50.217] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 569,
+        "text": "[16:53:50.217] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 570,
+        "text": "[16:53:50.217] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 571,
+        "text": "[16:53:50.217] \trdpMonitor[2]: x:1920, y:-360, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 572,
+        "text": "[16:53:50.217] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 573,
+        "text": "[16:53:50.217] \trdpMonitor[2]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 574,
+        "text": "[16:53:50.217] \trdpMonitor[2]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 578,
+        "text": "[16:53:50.217] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 579,
+        "text": "[16:53:50.217] \trdpMonitor[0]: weston x:0, y:360, width:1920, height:1200"
+      },
+      {
+        "line": 580,
+        "text": "[16:53:50.217] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 581,
+        "text": "[16:53:50.217] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 582,
+        "text": "[16:53:50.217] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 583,
+        "text": "[16:53:50.217] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 584,
+        "text": "[16:53:50.217] \trdpMonitor[1]: weston x:1920, y:360, width:1920, height:1080"
+      },
+      {
+        "line": 585,
+        "text": "[16:53:50.217] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 586,
+        "text": "[16:53:50.217] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 587,
+        "text": "[16:53:50.217] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 588,
+        "text": "[16:53:50.217] \trdpMonitor[2]: x:1920, y:-360, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 589,
+        "text": "[16:53:50.217] \trdpMonitor[2]: weston x:3840, y:0, width:1200, height:1920"
+      },
+      {
+        "line": 590,
+        "text": "[16:53:50.217] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 591,
+        "text": "[16:53:50.217] \trdpMonitor[2]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 592,
+        "text": "[16:53:50.217] \trdpMonitor[2]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 601,
+        "text": "[16:53:57.153] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 602,
+        "text": "[16:53:57.153] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 603,
+        "text": "[16:53:57.153] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 604,
+        "text": "[16:53:57.153] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 605,
+        "text": "[16:53:57.153] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 606,
+        "text": "[16:53:57.153] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 607,
+        "text": "[16:53:57.153] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 608,
+        "text": "[16:53:57.153] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 609,
+        "text": "[16:53:57.153] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 610,
+        "text": "[16:53:57.153] \trdpMonitor[2]: x:1920, y:-243, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 611,
+        "text": "[16:53:57.153] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 612,
+        "text": "[16:53:57.153] \trdpMonitor[2]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 613,
+        "text": "[16:53:57.153] \trdpMonitor[2]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 617,
+        "text": "[16:53:57.153] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 618,
+        "text": "[16:53:57.153] \trdpMonitor[0]: weston x:0, y:243, width:1920, height:1200"
+      },
+      {
+        "line": 619,
+        "text": "[16:53:57.153] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 620,
+        "text": "[16:53:57.153] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 621,
+        "text": "[16:53:57.153] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 622,
+        "text": "[16:53:57.153] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 623,
+        "text": "[16:53:57.153] \trdpMonitor[1]: weston x:1920, y:243, width:1920, height:1080"
+      },
+      {
+        "line": 624,
+        "text": "[16:53:57.153] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 625,
+        "text": "[16:53:57.153] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 626,
+        "text": "[16:53:57.153] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 627,
+        "text": "[16:53:57.153] \trdpMonitor[2]: x:1920, y:-243, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 628,
+        "text": "[16:53:57.153] \trdpMonitor[2]: weston x:3840, y:0, width:1200, height:1920"
+      },
+      {
+        "line": 629,
+        "text": "[16:53:57.153] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 630,
+        "text": "[16:53:57.153] \trdpMonitor[2]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 631,
+        "text": "[16:53:57.153] \trdpMonitor[2]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 640,
+        "text": "[16:54:02.681] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 641,
+        "text": "[16:54:02.681] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 642,
+        "text": "[16:54:02.681] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 643,
+        "text": "[16:54:02.681] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 644,
+        "text": "[16:54:02.681] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 645,
+        "text": "[16:54:02.681] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 646,
+        "text": "[16:54:02.681] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 647,
+        "text": "[16:54:02.681] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 648,
+        "text": "[16:54:02.681] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 649,
+        "text": "[16:54:02.681] \trdpMonitor[2]: x:1920, y:-290, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 650,
+        "text": "[16:54:02.681] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 651,
+        "text": "[16:54:02.681] \trdpMonitor[2]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 652,
+        "text": "[16:54:02.681] \trdpMonitor[2]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 656,
+        "text": "[16:54:02.681] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 657,
+        "text": "[16:54:02.681] \trdpMonitor[0]: weston x:0, y:290, width:1920, height:1200"
+      },
+      {
+        "line": 658,
+        "text": "[16:54:02.681] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 659,
+        "text": "[16:54:02.681] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 660,
+        "text": "[16:54:02.681] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 661,
+        "text": "[16:54:02.681] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 662,
+        "text": "[16:54:02.681] \trdpMonitor[1]: weston x:1920, y:290, width:1920, height:1080"
+      },
+      {
+        "line": 663,
+        "text": "[16:54:02.681] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 664,
+        "text": "[16:54:02.681] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 665,
+        "text": "[16:54:02.681] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 666,
+        "text": "[16:54:02.681] \trdpMonitor[2]: x:1920, y:-290, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 667,
+        "text": "[16:54:02.681] \trdpMonitor[2]: weston x:3840, y:0, width:1200, height:1920"
+      },
+      {
+        "line": 668,
+        "text": "[16:54:02.681] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 669,
+        "text": "[16:54:02.681] \trdpMonitor[2]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 670,
+        "text": "[16:54:02.681] \trdpMonitor[2]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 679,
+        "text": "[16:54:30.421] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 680,
+        "text": "[16:54:30.421] \trdpMonitor[0]: x:-1920, y:-127, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 681,
+        "text": "[16:54:30.421] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 682,
+        "text": "[16:54:30.421] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 683,
+        "text": "[16:54:30.421] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 684,
+        "text": "[16:54:30.421] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 685,
+        "text": "[16:54:30.421] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 686,
+        "text": "[16:54:30.421] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 687,
+        "text": "[16:54:30.421] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 688,
+        "text": "[16:54:30.421] \trdpMonitor[2]: x:1920, y:-290, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 689,
+        "text": "[16:54:30.421] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 690,
+        "text": "[16:54:30.421] \trdpMonitor[2]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 691,
+        "text": "[16:54:30.421] \trdpMonitor[2]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 695,
+        "text": "[16:54:30.421] \trdpMonitor[0]: x:-1920, y:-127, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 696,
+        "text": "[16:54:30.421] \trdpMonitor[0]: weston x:0, y:163, width:1920, height:1200"
+      },
+      {
+        "line": 697,
+        "text": "[16:54:30.421] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 698,
+        "text": "[16:54:30.421] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 699,
+        "text": "[16:54:30.421] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 700,
+        "text": "[16:54:30.421] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 701,
+        "text": "[16:54:30.421] \trdpMonitor[1]: weston x:1920, y:290, width:1920, height:1080"
+      },
+      {
+        "line": 702,
+        "text": "[16:54:30.421] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 703,
+        "text": "[16:54:30.421] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 704,
+        "text": "[16:54:30.421] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 705,
+        "text": "[16:54:30.421] \trdpMonitor[2]: x:1920, y:-290, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 706,
+        "text": "[16:54:30.421] \trdpMonitor[2]: weston x:3840, y:0, width:1200, height:1920"
+      },
+      {
+        "line": 707,
+        "text": "[16:54:30.421] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 708,
+        "text": "[16:54:30.421] \trdpMonitor[2]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 709,
+        "text": "[16:54:30.421] \trdpMonitor[2]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 718,
+        "text": "[16:54:36.383] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 719,
+        "text": "[16:54:36.383] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 720,
+        "text": "[16:54:36.383] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 721,
+        "text": "[16:54:36.383] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 722,
+        "text": "[16:54:36.383] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 723,
+        "text": "[16:54:36.383] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 724,
+        "text": "[16:54:36.383] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 725,
+        "text": "[16:54:36.383] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 726,
+        "text": "[16:54:36.383] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 727,
+        "text": "[16:54:36.383] \trdpMonitor[2]: x:1920, y:-290, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 728,
+        "text": "[16:54:36.383] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 729,
+        "text": "[16:54:36.383] \trdpMonitor[2]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 730,
+        "text": "[16:54:36.383] \trdpMonitor[2]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 734,
+        "text": "[16:54:36.383] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 735,
+        "text": "[16:54:36.383] \trdpMonitor[0]: weston x:0, y:290, width:1920, height:1200"
+      },
+      {
+        "line": 736,
+        "text": "[16:54:36.383] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 737,
+        "text": "[16:54:36.383] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 738,
+        "text": "[16:54:36.383] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 739,
+        "text": "[16:54:36.383] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 740,
+        "text": "[16:54:36.383] \trdpMonitor[1]: weston x:1920, y:290, width:1920, height:1080"
+      },
+      {
+        "line": 741,
+        "text": "[16:54:36.383] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 742,
+        "text": "[16:54:36.383] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 743,
+        "text": "[16:54:36.383] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 744,
+        "text": "[16:54:36.383] \trdpMonitor[2]: x:1920, y:-290, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 745,
+        "text": "[16:54:36.383] \trdpMonitor[2]: weston x:3840, y:0, width:1200, height:1920"
+      },
+      {
+        "line": 746,
+        "text": "[16:54:36.383] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 747,
+        "text": "[16:54:36.383] \trdpMonitor[2]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 748,
+        "text": "[16:54:36.383] \trdpMonitor[2]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 757,
+        "text": "[17:03:45.520] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 758,
+        "text": "[17:03:45.520] \trdpMonitor[0]: x:0, y:0, width:1920, height:1200, is_primary:1"
+      },
+      {
+        "line": 759,
+        "text": "[17:03:45.520] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 760,
+        "text": "[17:03:45.520] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 761,
+        "text": "[17:03:45.520] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 762,
+        "text": "[17:03:45.520] \trdpMonitor[1]: x:1920, y:0, width:1920, height:1080, is_primary:0"
+      },
+      {
+        "line": 763,
+        "text": "[17:03:45.520] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 764,
+        "text": "[17:03:45.520] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 765,
+        "text": "[17:03:45.520] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 766,
+        "text": "[17:03:45.520] Head detaching: rdp-2, index:2, is_primary: 0"
+      },
+      {
+        "line": 770,
+        "text": "[17:03:45.521] \trdpMonitor[0]: x:0, y:0, width:1920, height:1200, is_primary:1"
+      },
+      {
+        "line": 771,
+        "text": "[17:03:45.521] \trdpMonitor[0]: weston x:0, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 772,
+        "text": "[17:03:45.521] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 773,
+        "text": "[17:03:45.521] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 774,
+        "text": "[17:03:45.521] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 775,
+        "text": "[17:03:45.521] \trdpMonitor[1]: x:1920, y:0, width:1920, height:1080, is_primary:0"
+      },
+      {
+        "line": 776,
+        "text": "[17:03:45.521] \trdpMonitor[1]: weston x:1920, y:0, width:1920, height:1080"
+      },
+      {
+        "line": 777,
+        "text": "[17:03:45.521] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 778,
+        "text": "[17:03:45.521] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 779,
+        "text": "[17:03:45.521] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 787,
+        "text": "[17:26:45.178] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 788,
+        "text": "[17:26:45.178] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 789,
+        "text": "[17:26:45.178] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 790,
+        "text": "[17:26:45.178] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 791,
+        "text": "[17:26:45.178] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 792,
+        "text": "[17:26:45.178] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 793,
+        "text": "[17:26:45.178] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 794,
+        "text": "[17:26:45.178] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 795,
+        "text": "[17:26:45.178] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 799,
+        "text": "[17:26:45.178] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 800,
+        "text": "[17:26:45.178] \trdpMonitor[0]: weston x:0, y:0, width:1920, height:1200"
+      },
+      {
+        "line": 801,
+        "text": "[17:26:45.178] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 802,
+        "text": "[17:26:45.178] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 803,
+        "text": "[17:26:45.178] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 804,
+        "text": "[17:26:45.178] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 805,
+        "text": "[17:26:45.178] \trdpMonitor[1]: weston x:1920, y:0, width:1920, height:1080"
+      },
+      {
+        "line": 806,
+        "text": "[17:26:45.178] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 807,
+        "text": "[17:26:45.178] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 808,
+        "text": "[17:26:45.178] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 816,
+        "text": "[18:05:17.885] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 817,
+        "text": "[18:05:17.885] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 818,
+        "text": "[18:05:17.886] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 819,
+        "text": "[18:05:17.886] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 820,
+        "text": "[18:05:17.886] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 821,
+        "text": "[18:05:17.886] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 822,
+        "text": "[18:05:17.886] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 823,
+        "text": "[18:05:17.886] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 824,
+        "text": "[18:05:17.886] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 825,
+        "text": "[18:05:17.886] \trdpMonitor[2]: x:1920, y:-290, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 826,
+        "text": "[18:05:17.886] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 827,
+        "text": "[18:05:17.886] \trdpMonitor[2]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 828,
+        "text": "[18:05:17.886] \trdpMonitor[2]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 829,
+        "text": "[18:05:17.889] Head attaching: rdp-4, index:4, is_primary: 0"
+      },
+      {
+        "line": 833,
+        "text": "[18:05:17.890] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 834,
+        "text": "[18:05:17.890] \trdpMonitor[0]: weston x:0, y:290, width:1920, height:1200"
+      },
+      {
+        "line": 835,
+        "text": "[18:05:17.890] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 836,
+        "text": "[18:05:17.890] \trdpMonitor[0]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 837,
+        "text": "[18:05:17.890] \trdpMonitor[0]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 838,
+        "text": "[18:05:17.890] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 839,
+        "text": "[18:05:17.890] \trdpMonitor[1]: weston x:1920, y:290, width:1920, height:1080"
+      },
+      {
+        "line": 840,
+        "text": "[18:05:17.890] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 841,
+        "text": "[18:05:17.890] \trdpMonitor[1]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 842,
+        "text": "[18:05:17.890] \trdpMonitor[1]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 843,
+        "text": "[18:05:17.890] \trdpMonitor[2]: x:1920, y:-290, width:1200, height:1920, is_primary:0"
+      },
+      {
+        "line": 844,
+        "text": "[18:05:17.890] \trdpMonitor[2]: weston x:3840, y:0, width:1200, height:1920"
+      },
+      {
+        "line": 845,
+        "text": "[18:05:17.890] \trdpMonitor[2]: physicalWidth:324, physicalHeight:518, orientation:270"
+      },
+      {
+        "line": 846,
+        "text": "[18:05:17.890] \trdpMonitor[2]: desktopScaleFactor:0, deviceScaleFactor:100"
+      },
+      {
+        "line": 847,
+        "text": "[18:05:17.890] \trdpMonitor[2]: scale:1, clientScale:1.00"
+      },
+      {
+        "line": 855,
+        "text": "[18:05:17.892] Output 'rdp-4' enabled with head(s) rdp-4"
+      },
+      {
+        "line": 1270,
+        "text": "[19:35:35.864] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 1271,
+        "text": "[19:35:35.864] \trdpMonitor[0]: x:-1920, y:0, width:1920, height:1200, is_primary:0"
+      },
+      {
+        "line": 1272,
+        "text": "[19:35:35.864] \trdpMonitor[0]: physicalWidth:518, physicalHeight:324, orientation:0"
+      },
+      {
+        "line": 1273,
+        "text": "[19:35:35.865] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 1274,
+        "text": "[19:35:35.865] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 1275,
+        "text": "[19:35:35.865] \trdpMonitor[1]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 1276,
+        "text": "[19:35:35.865] \trdpMonitor[1]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 1277,
+        "text": "[19:35:35.865] \trdpMonitor[1]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 1278,
+        "text": "[19:35:35.865] \trdpMonitor[1]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 1279,
+        "text": "[19:35:35.865] Head detaching: rdp-4, index:4, is_primary: 0"
+      },
+      {
+        "line": 1337,
+        "text": "[21:39:24.396] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 1338,
+        "text": "[21:39:24.396] \trdpMonitor[0]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 1339,
+        "text": "[21:39:24.396] \trdpMonitor[0]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 1340,
+        "text": "[21:39:24.396] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 1341,
+        "text": "[21:39:24.396] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 1342,
+        "text": "[21:39:24.396] Head detaching: rdp-3, index:3, is_primary: 0"
+      },
+      {
+        "line": 1544,
+        "text": "[23:30:50.423] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 1545,
+        "text": "[23:30:50.423] \trdpMonitor[0]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 1546,
+        "text": "[23:30:50.423] \trdpMonitor[0]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 1547,
+        "text": "[23:30:50.423] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 1548,
+        "text": "[23:30:50.423] \trdpMonitor[0]: scale:1, client scale :1.00"
+      },
+      {
+        "line": 1550,
+        "text": "[23:30:53.078] disp_monitor_sanity_check_layout:---INPUT---"
+      },
+      {
+        "line": 1551,
+        "text": "[23:30:53.078] \trdpMonitor[0]: x:0, y:0, width:1920, height:1080, is_primary:1"
+      },
+      {
+        "line": 1552,
+        "text": "[23:30:53.078] \trdpMonitor[0]: physicalWidth:542, physicalHeight:305, orientation:0"
+      },
+      {
+        "line": 1553,
+        "text": "[23:30:53.078] \trdpMonitor[0]: desktopScaleFactor:100, deviceScaleFactor:100"
+      },
+      {
+        "line": 1554,
+        "text": "[23:30:53.078] \trdpMonitor[0]: scale:1, client scale :1.00"
+      }
+    ]
+  },
+  "reused_unchanged": {
+    "out/rdp-private-v2-20261021/rail-controller.c": {
+      "bytes": 3774,
+      "sha256": "4e40d1345cde3472748849604a5a3de17d17b3d7133a7764dfd18464de297691"
+    },
+    "out/rdp-private-v2-20261021/rail-controller.exe": {
+      "bytes": 682496,
+      "sha256": "7666e09ebae4539092b7834c27b0b0210ddd4f35e0848fa3126e4673c3a3ed01"
+    },
+    "out/rdp-private-v2-20261021/rail-decode.c": {
+      "bytes": 5213,
+      "sha256": "88e2b7807d1538dcd46fb98dfa82a9e56445e38088065f098edd7d9e6b1032b2"
+    },
+    "out/rdp-private-v2-20261021/rail-decode.exe": {
+      "bytes": 690688,
+      "sha256": "29781b3e3a8c5e7b12120daf0a3e6c96d42192db2929f11029a70e605405b893"
+    },
+    "out/rdp-private-v2-20261021/provider_info.py": {
+      "bytes": 1606,
+      "sha256": "52aa5f1af2e8a243c9b988dbecb0a579724eccf522559cd6d3df3cf91e170270"
+    }
+  },
+  "builds": {
+    "linux_clients": "clang -std=c17 -O1 -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer -I/mnt/d/NexaUI/out/vulkan-sanitize/generated/wayland SOURCE /mnt/d/NexaUI/out/vulkan-sanitize/generated/wayland/xdg-shell-protocol.c -lwayland-client -o BINARY; each exit0",
+    "getter_original_and_candidate": "clang -std=c17 -O1 -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer [candidate:-DCANDIDATE] getter-tests.c -o BINARY; each exit0; field/lookup shims only"
+  },
+  "verified": [
+    "Live maximized configure1920x1200 disagrees with advertised1920x1080 mode",
+    "Same maximized binary passes in owned Weston and fullscreen path",
+    "Same output-choice binary accepts both NULL and explicit output fullscreen with decoded title/HWND",
+    "Original exact getter fails7 specified guard cases, candidate passes12/12 with sanitizers",
+    "Patch applies only to owned duplicate and matches after newline normalization"
+  ],
+  "inference": "Stale workarea/normal-placement path is a supported candidate cause; explicit output selection is not required for success in these fullscreen runs",
+  "not_proven": [
+    "Live failing cached rectangle origin/selected pointer/internal branch",
+    "Direct server Surface/PID-to-negative-RAIL-ID join",
+    "Full patched compositor build or live normal/maximized correction",
+    "R01 lower-layer/startup acceptance",
+    "Physical mixed-DPI/input/IME/assistive/full Design-A acceptance"
+  ],
+  "files": {
+    "out/wslg-workarea-20261021/client-after.json": {
+      "bytes": 117,
+      "sha256": "3eb49c1bc0b4f20158897f01d0bf8320506dbfc0ae82b7795c1cb7462a21eed0"
+    },
+    "out/wslg-workarea-20261021/existing-structural-log-expanded.json": {
+      "bytes": 59042,
+      "sha256": "26d26b69b4e647b25ebf1d071d57adabc948a7f18ed84a4a42645d08b1f558e8"
+    },
+    "out/wslg-workarea-20261021/existing-structural-log.json": {
+      "bytes": 1276,
+      "sha256": "41f81ccb07de5733492d774fe0d82f182491339d5a29680b01739d5214fb13de"
+    },
+    "out/wslg-workarea-20261021/expand-structural-log.py": {
+      "bytes": 772,
+      "sha256": "bd92804c78d6e7bd0c59f118117abfcaebddb7f164645404393d42a849e06bac"
+    },
+    "out/wslg-workarea-20261021/finalize.py": {
+      "bytes": 7154,
+      "sha256": "1869142b1552f30fa98720f043ff52ed6833589287aa437b08999d3b7ed6fcd8"
+    },
+    "out/wslg-workarea-20261021/fullscreen/decoded.jsonl": {
+      "bytes": 48427,
+      "sha256": "dc3d27c2ec5b8daf80b9dc266c930ed19c31b69a3371154005324322a58076fd"
+    },
+    "out/wslg-workarea-20261021/fullscreen/rail.etl": {
+      "bytes": 65536,
+      "sha256": "7b6e70ba87f6310d0ae7420001d41f133f330c8cd79da565df807a0e43b3731a"
+    },
+    "out/wslg-workarea-20261021/fullscreen/result.json": {
+      "bytes": 2007,
+      "sha256": "a211ae044aa02feb34bb3dc207a54f9490ddeea197009dd64b56c55124811e38"
+    },
+    "out/wslg-workarea-20261021/fullscreen/shm.stderr": {
+      "bytes": 4927,
+      "sha256": "df335447a17e0670168e591458fdc0f9c4210f7ea791489e6fcd4a5eef465f69"
+    },
+    "out/wslg-workarea-20261021/fullscreen/shm.stdout": {
+      "bytes": 190,
+      "sha256": "fd626da4068f6ac5870674bc0b16c6a6cf2124eec13fe8aee64193f9aa686ef7"
+    },
+    "out/wslg-workarea-20261021/getter-candidate": {
+      "bytes": 2852848,
+      "sha256": "fda6739bb92504cd72d62f0c527e0ab4e56c304fbf0ace75cbff2d77ad3cb4c3"
+    },
+    "out/wslg-workarea-20261021/getter-candidate.inc": {
+      "bytes": 2774,
+      "sha256": "739feb1087713a0fca60150728b65ccc62e40ab167b17e84f95f45050c67d1c3"
+    },
+    "out/wslg-workarea-20261021/getter-candidate.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out/wslg-workarea-20261021/getter-candidate.stdout": {
+      "bytes": 567,
+      "sha256": "d15221231738377ff683481c82f667f08ccff9e536ea012f64eaa9a320a4befb"
+    },
+    "out/wslg-workarea-20261021/getter-original": {
+      "bytes": 2852424,
+      "sha256": "6682cd99a04814b7b8087d17855fdeb14e22dcaa51c2d801e1f1e43e1858ceae"
+    },
+    "out/wslg-workarea-20261021/getter-original.inc": {
+      "bytes": 1776,
+      "sha256": "11f3702a7f5ceacab102deed55fe5ac450f654224019466580285c71d51f8c7d"
+    },
+    "out/wslg-workarea-20261021/getter-original.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out/wslg-workarea-20261021/getter-original.stdout": {
+      "bytes": 580,
+      "sha256": "7d21b6c0335da0914c4c4812f6f565a1e95b5c04e4b637d99d693294e232002a"
+    },
+    "out/wslg-workarea-20261021/getter-results.json": {
+      "bytes": 1746,
+      "sha256": "be2ba34b74358c48f793e9d7810166b7fb9cc6dcafcbc181e430156539872cb6"
+    },
+    "out/wslg-workarea-20261021/getter-tests.c": {
+      "bytes": 2708,
+      "sha256": "83d95d4f0c72bc7f5ef3fc7f13203471f0cdacd2cd74625755f92e12836bd363"
+    },
+    "out/wslg-workarea-20261021/guard-provenance.json": {
+      "bytes": 711,
+      "sha256": "71f25ce7208a516b557e7e5780bf45617b2ace98bad581b226c113140622ca09"
+    },
+    "out/wslg-workarea-20261021/learning-evidence.json": {
+      "bytes": 1063,
+      "sha256": "b4e6f7a58a4af5397808300de502eee5981f776bc09be1fe9f6e526f06ab06e8"
+    },
+    "out/wslg-workarea-20261021/learning-note.json": {
+      "bytes": 870,
+      "sha256": "1721bb263c662c0a723f2c33a4136689bbe4f1bbf7b40972d47679cf34c94b49"
+    },
+    "out/wslg-workarea-20261021/learning.md": {
+      "bytes": 2932,
+      "sha256": "a43ba2cba1db55f056a03550dc7b6ae94082f320ce038768788e03200d07ae25"
+    },
+    "out/wslg-workarea-20261021/maximized/decoded.jsonl": {
+      "bytes": 24085,
+      "sha256": "9bde83da502367d9550fd4c449cea410ed0459e0e36668cfbb20212f251f9771"
+    },
+    "out/wslg-workarea-20261021/maximized/rail.etl": {
+      "bytes": 49152,
+      "sha256": "e4081779c89705c92d4ee6e1cdb3f15e3dffcdaf788978a3bc1648046f6d46b3"
+    },
+    "out/wslg-workarea-20261021/maximized/result.json": {
+      "bytes": 2001,
+      "sha256": "9530f77dd1fec4b649ec54f6a6396b20055d80ecb0f43fe609efa794f831770a"
+    },
+    "out/wslg-workarea-20261021/maximized/shm.stderr": {
+      "bytes": 4614,
+      "sha256": "0938ecf605dd9f2ce85c8bffcc4004dbf202c6f420e172452bb42f6d452dff3c"
+    },
+    "out/wslg-workarea-20261021/maximized/shm.stdout": {
+      "bytes": 189,
+      "sha256": "0cd73e049b2e212fa796f155d52417bc594c24aba72cc92076a9015535863413"
+    },
+    "out/wslg-workarea-20261021/output-choice-control": {
+      "bytes": 2919600,
+      "sha256": "d58e084e27a8fbeecec804afc4b0b9b84c20bc0ed3ffd24953fcfc2ad8e4d850"
+    },
+    "out/wslg-workarea-20261021/output-choice-control.c": {
+      "bytes": 6827,
+      "sha256": "a372fc060fd691453fb6421118beb81af972ea6d45b966bd8b6678ce9662f10a"
+    },
+    "out/wslg-workarea-20261021/output-choice-fullscreen/decoded.jsonl": {
+      "bytes": 52229,
+      "sha256": "1e071199bd13b6a8320948681762b746c1ebff8199d2aff4b846b01f73f8bacb"
+    },
+    "out/wslg-workarea-20261021/output-choice-fullscreen/rail.etl": {
+      "bytes": 65536,
+      "sha256": "648d1b679880b17d21b59dd72f2f579ed866b8bf603b85dceaab22f0883bb17c"
+    },
+    "out/wslg-workarea-20261021/output-choice-fullscreen/result.json": {
+      "bytes": 2026,
+      "sha256": "8b1e4105a0a812a30a81181a81a6ada3743bb684360760439a2ca80c0e3936ce"
+    },
+    "out/wslg-workarea-20261021/output-choice-fullscreen/shm.stderr": {
+      "bytes": 4927,
+      "sha256": "d2ee718b85158ad751cd505eca9873b842b28414f9e0c69e53ed3b500b27296b"
+    },
+    "out/wslg-workarea-20261021/output-choice-fullscreen/shm.stdout": {
+      "bytes": 190,
+      "sha256": "41158903f9db43b6bbac92b767fed162d35c96c6df5614066615b2b7bffbc8eb"
+    },
+    "out/wslg-workarea-20261021/output-choice-fullscreen-default/decoded.jsonl": {
+      "bytes": 52229,
+      "sha256": "6d9c58e57adce85754e1dd7c9b415c2b39639994078819589896bfd1c179b8aa"
+    },
+    "out/wslg-workarea-20261021/output-choice-fullscreen-default/rail.etl": {
+      "bytes": 65536,
+      "sha256": "0f03a2704dbcf5bf0f3d0c7ad52fe1873fa9b6db984ba014c13268aab8e00dfd"
+    },
+    "out/wslg-workarea-20261021/output-choice-fullscreen-default/result.json": {
+      "bytes": 2036,
+      "sha256": "a6390d7d189f2f651268cdaa4a75a2fd555c8f96e6d8b0d533ac9209e8a4706c"
+    },
+    "out/wslg-workarea-20261021/output-choice-fullscreen-default/shm.stderr": {
+      "bytes": 4919,
+      "sha256": "e576257a51ef282e417551187b6c96a07730aafcb47897914921d96269a534ee"
+    },
+    "out/wslg-workarea-20261021/output-choice-fullscreen-default/shm.stdout": {
+      "bytes": 198,
+      "sha256": "ad703ad2f007fb8e9220d63e3962d01dd7d3a8e983a055448573d8d5c0d14bb3"
+    },
+    "out/wslg-workarea-20261021/output-choice-recipe.json": {
+      "bytes": 746,
+      "sha256": "727841be856b168a14a4fa000c425e6366a5c7787e8931e89814a88bf07cc1ec"
+    },
+    "out/wslg-workarea-20261021/patch-apply.json": {
+      "bytes": 567,
+      "sha256": "24482e1a8f89b373d251b3027d43e32f7dfa57a218b84c4f70b60361020f076d"
+    },
+    "out/wslg-workarea-20261021/patch-tree/rdprail-shell/shell.c": {
+      "bytes": 154832,
+      "sha256": "fb18746e572a40689dce80e800ab0f7a0ca7caee355df119e9beaba53f35a445"
+    },
+    "out/wslg-workarea-20261021/prepare-guard.py": {
+      "bytes": 3272,
+      "sha256": "5321dd50aa2454e7085ee29193cb476aee9c97e51394f43d9e005cfed7a14496"
+    },
+    "out/wslg-workarea-20261021/prepare-output-choice.py": {
+      "bytes": 1001,
+      "sha256": "46513b12e6224531ef5f2212c4e5025f229215fe85c99ee15ddca179bda864a1"
+    },
+    "out/wslg-workarea-20261021/prepare.py": {
+      "bytes": 1367,
+      "sha256": "6da0cfc862368afa28c336f6e35de86a9d5f77d0d2e9f2da0b649cfa10119380"
+    },
+    "out/wslg-workarea-20261021/private-maximized/result.json": {
+      "bytes": 847,
+      "sha256": "7e9c5f30c24329606a3265ebae826782151036bb20f5742f2c61d7f7d5fc02d7"
+    },
+    "out/wslg-workarea-20261021/private-maximized/weston.ini": {
+      "bytes": 212,
+      "sha256": "a22b43efecf22fb92bdc75a8118ea2c5ff6879de445b4be38d9e91908ce2e890"
+    },
+    "out/wslg-workarea-20261021/private-maximized/weston.stderr": {
+      "bytes": 17806,
+      "sha256": "7d711fec4b0f16621043cf37277e180c3e5bf7a7d68787d37003af7d5f5b0813"
+    },
+    "out/wslg-workarea-20261021/private-maximized/weston.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "out/wslg-workarea-20261021/private-maximized.json": {
+      "bytes": 586,
+      "sha256": "5aaaeb23e3efb4d4318c30ee84504d81bc270d893a943fb643402c229de25d47"
+    },
+    "out/wslg-workarea-20261021/private-maximized.stderr": {
+      "bytes": 5505,
+      "sha256": "3117bde1cde5cd74dc0f9162026d8bc7431218711ace6d54b731cc5bc2af4123"
+    },
+    "out/wslg-workarea-20261021/private-maximized.stdout": {
+      "bytes": 166,
+      "sha256": "64408ec9659a038f8e4949b8e39ce763d5103216db3e36b76383f7ce1a5a2900"
+    },
+    "out/wslg-workarea-20261021/read-structural-log.py": {
+      "bytes": 964,
+      "sha256": "01c886fd3c9e4958fccffed56b7f85acd5210858b0b8187f672ec679ed4ca2ce"
+    },
+    "out/wslg-workarea-20261021/run-output-choice.py": {
+      "bytes": 3168,
+      "sha256": "94a00d3f1db49ccf34e726655dbc767fcde238a124360ed6a35fa9d08b4bf119"
+    },
+    "out/wslg-workarea-20261021/run-private-maximized.py": {
+      "bytes": 1205,
+      "sha256": "4bf5e2a1d310f4091e91219e4ae340b5f62ba71ec9d7bff0a9ea4c020d48dc02"
+    },
+    "out/wslg-workarea-20261021/run.py": {
+      "bytes": 3073,
+      "sha256": "a5b017b48aa55545ee6fd5aa88b88ed90798c4ce5205891f405dbaae168e8254"
+    },
+    "out/wslg-workarea-20261021/source-recipe.json": {
+      "bytes": 789,
+      "sha256": "590b05534134dd8b19d0ce98c422839bc6e73c8e47961ed87d83460ebc62f9da"
+    },
+    "out/wslg-workarea-20261021/upstream-shell-guard.c": {
+      "bytes": 149783,
+      "sha256": "b1a99e7129caf922410138006091e736a3fbf8fafbdbf779f064ae697a37ea28"
+    },
+    "out/wslg-workarea-20261021/upstream-workarea-guard.patch": {
+      "bytes": 2214,
+      "sha256": "04b3e3737e2040f44ccfc2de247f73c93ee499dd76ee13d0c77529b00d9779b4"
+    },
+    "out/wslg-workarea-20261021/workarea-control": {
+      "bytes": 2919000,
+      "sha256": "6423120386257bd0e693bdf0a0a88fd5b199467b1c9ef240dbaf3022bfddf977"
+    },
+    "out/wslg-workarea-20261021/workarea-control.c": {
+      "bytes": 6698,
+      "sha256": "062c002830f86b337a9237fb9b102398191c63c4fcb01d7c1670fec249c500e5"
+    }
+  }
+}

@@ -1,0 +1,1012 @@
+{
+  "date": "2026-10-23T21:30:31.734774+00:00",
+  "base": "12ce9c5b549201773bb19f0ff6888437be6982fe",
+  "worktree": "C:\\Users\\angel\\.codex\\worktrees\\atspi-multiselection\\NexaUI",
+  "branch": "codex/atspi-multiselection",
+  "candidate_files": 15,
+  "staged": true,
+  "committed": false,
+  "pushed": false,
+  "patch_sha256": "afe5faeb7f2025611f9a98c08e21f512c60ec90328efc70a68cac86fa4113860",
+  "manifest_sha256": "ee21cacd8e64141251e1556e88a9e14ec4a9dea942e6620585826761a5abf145",
+  "evidence_count": 337,
+  "evidence_manifest_sha256": "851122e0977ca369bda231dd94c8114f8285974c10fc2ac176838f77458c5ebb",
+  "matrix": {
+    "terminal": true,
+    "steps": [
+      {
+        "name": "wrapper-executable",
+        "command": [
+          "chmod",
+          "+x",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/private-weston.sh"
+        ],
+        "started": 1792790062.7049365,
+        "environment": {},
+        "exit": 0,
+        "seconds": 0.13557219505310059
+      },
+      {
+        "name": "static-release-configure",
+        "command": [
+          "cmake",
+          "-S",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI",
+          "-B",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v2/static-release",
+          "-G",
+          "Ninja",
+          "-DCMAKE_C_COMPILER=clang",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_SHARED_LIBS=OFF",
+          "-DNEXAUI_BUILD_VULKAN=OFF",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+        ],
+        "started": 1792790062.8405087,
+        "environment": {},
+        "exit": 0,
+        "seconds": 13.540639877319336
+      },
+      {
+        "name": "static-release-build",
+        "command": [
+          "cmake",
+          "--build",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v2/static-release",
+          "--parallel",
+          "3",
+          "--target",
+          "nexaui_linux_multiselection_host",
+          "nexaui_linux_multiselection_client",
+          "nexaui_linux_atspi_host",
+          "nexaui_linux_atspi_client",
+          "nexaui_dbus_missing_abi",
+          "nexaui_selection_model_tests",
+          "nexaui_selection_replace_tests",
+          "nexaui_multiselection_tests",
+          "nexaui_linux_multiselection_budget",
+          "nexaui_selection_set_tests"
+        ],
+        "started": 1792790076.3811486,
+        "environment": {},
+        "exit": 0,
+        "seconds": 0.8260741233825684
+      },
+      {
+        "name": "static-release-test",
+        "command": [
+          "xvfb-run",
+          "-a",
+          "-s",
+          "-screen 0 1600x1200x24",
+          "python3",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/tests/run_weston_native.py",
+          "--work-dir",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-release/wayland",
+          "--timeout",
+          "210",
+          "--",
+          "ctest",
+          "--test-dir",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v2/static-release",
+          "-R",
+          "^nexaui_atspi_multi_(x11_private|session_discovery_private)$",
+          "--no-tests=error",
+          "--verbose",
+          "--output-junit",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-release/focused.xml"
+        ],
+        "started": 1792790077.2072227,
+        "environment": {
+          "NEXAUI_WESTON": "/mnt/d/NexaUI/out/atspi-multiselection-v12/private-weston.sh",
+          "NEXAUI_WESTON_SHELL": "/mnt/d/NexaUI/out/private-weston-14/root/usr/lib/weston/desktop-shell.so",
+          "NEXAUI_WESTON_LIBEXEC": "/mnt/d/NexaUI/out/private-weston-14/root/usr/libexec"
+        },
+        "exit": 0,
+        "seconds": 54.83636546134949
+      },
+      {
+        "name": "shared-release-configure",
+        "command": [
+          "cmake",
+          "-S",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI",
+          "-B",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release",
+          "-G",
+          "Ninja",
+          "-DCMAKE_C_COMPILER=clang",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_SHARED_LIBS=ON",
+          "-DNEXAUI_BUILD_VULKAN=OFF",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+        ],
+        "started": 1792790132.0455952,
+        "environment": {},
+        "exit": 0,
+        "seconds": 42.77904677391052
+      },
+      {
+        "name": "shared-release-build",
+        "command": [
+          "cmake",
+          "--build",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release",
+          "--parallel",
+          "3",
+          "--target",
+          "nexaui_linux_multiselection_host",
+          "nexaui_linux_multiselection_client",
+          "nexaui_linux_atspi_host",
+          "nexaui_linux_atspi_client",
+          "nexaui_dbus_missing_abi",
+          "nexaui_selection_model_tests",
+          "nexaui_selection_replace_tests",
+          "nexaui_multiselection_tests"
+        ],
+        "started": 1792790174.8256423,
+        "environment": {},
+        "exit": 0,
+        "seconds": 15.447941064834595
+      },
+      {
+        "name": "shared-release-test",
+        "command": [
+          "xvfb-run",
+          "-a",
+          "-s",
+          "-screen 0 1600x1200x24",
+          "python3",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/tests/run_weston_native.py",
+          "--work-dir",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/wayland",
+          "--timeout",
+          "210",
+          "--",
+          "ctest",
+          "--test-dir",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release",
+          "-R",
+          "^nexaui_(atspi_.*|selection_model|selection_replace|selection_set|multiselection)$",
+          "--no-tests=error",
+          "--verbose",
+          "--output-junit",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/focused.xml"
+        ],
+        "started": 1792790190.2735834,
+        "environment": {
+          "NEXAUI_WESTON": "/mnt/d/NexaUI/out/atspi-multiselection-v12/private-weston.sh",
+          "NEXAUI_WESTON_SHELL": "/mnt/d/NexaUI/out/private-weston-14/root/usr/lib/weston/desktop-shell.so",
+          "NEXAUI_WESTON_LIBEXEC": "/mnt/d/NexaUI/out/private-weston-14/root/usr/libexec"
+        },
+        "exit": 0,
+        "seconds": 83.71079754829407
+      },
+      {
+        "name": "static-asan-configure",
+        "command": [
+          "cmake",
+          "-S",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI",
+          "-B",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-asan",
+          "-G",
+          "Ninja",
+          "-DCMAKE_C_COMPILER=clang",
+          "-DCMAKE_BUILD_TYPE=Debug",
+          "-DBUILD_SHARED_LIBS=OFF",
+          "-DNEXAUI_BUILD_VULKAN=OFF",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+          "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer"
+        ],
+        "started": 1792790273.9897108,
+        "environment": {},
+        "exit": 0,
+        "seconds": 75.71075940132141
+      },
+      {
+        "name": "static-asan-build",
+        "command": [
+          "cmake",
+          "--build",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-asan",
+          "--parallel",
+          "3",
+          "--target",
+          "nexaui_linux_multiselection_host",
+          "nexaui_linux_multiselection_client",
+          "nexaui_linux_atspi_host",
+          "nexaui_linux_atspi_client",
+          "nexaui_dbus_missing_abi",
+          "nexaui_selection_model_tests",
+          "nexaui_selection_replace_tests",
+          "nexaui_multiselection_tests",
+          "nexaui_linux_multiselection_budget",
+          "nexaui_selection_set_tests"
+        ],
+        "started": 1792790349.701478,
+        "environment": {},
+        "exit": 0,
+        "seconds": 37.06485438346863
+      },
+      {
+        "name": "static-asan-test",
+        "command": [
+          "xvfb-run",
+          "-a",
+          "-s",
+          "-screen 0 1600x1200x24",
+          "python3",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/tests/run_weston_native.py",
+          "--work-dir",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-asan/wayland",
+          "--timeout",
+          "210",
+          "--",
+          "ctest",
+          "--test-dir",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-asan",
+          "-R",
+          "^nexaui_(atspi_.*|selection_model|selection_replace|selection_set|multiselection)$",
+          "--no-tests=error",
+          "--verbose",
+          "--output-junit",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-asan/focused.xml"
+        ],
+        "started": 1792790386.7673318,
+        "environment": {
+          "NEXAUI_WESTON": "/mnt/d/NexaUI/out/atspi-multiselection-v12/private-weston.sh",
+          "NEXAUI_WESTON_SHELL": "/mnt/d/NexaUI/out/private-weston-14/root/usr/lib/weston/desktop-shell.so",
+          "NEXAUI_WESTON_LIBEXEC": "/mnt/d/NexaUI/out/private-weston-14/root/usr/libexec",
+          "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit": 0,
+        "seconds": 93.27559185028076
+      }
+    ],
+    "scope": "Permanent native AT-SPI staticRelease/sharedRelease/staticASanUBSan with real private Xvfb/Weston/registry; C component max-catalog payload budget separately labelled; no user desktop or Mac",
+    "base": "12ce9c5b549201773bb19f0ff6888437be6982fe",
+    "patch_sha256": "e0aa4bec71341fd1299a8594d8b126dfb80129fe70f4793a7beadb1540446a2f",
+    "sources": [
+      {
+        "path": "tests/linux_multiselection_client.c",
+        "sha256": "4a0044a0d7d61dab1c0a5452a240e3be5f84f3dfd5445e08e25410781374543d"
+      },
+      {
+        "path": "tests/linux_multiselection_host.c",
+        "sha256": "0257f8f80ab9238e788855a3312615d5bad65fd4c2c199559e1b44957e7e344d"
+      },
+      {
+        "path": "tests/run_atspi_multiselection_wayland.py",
+        "sha256": "e7fd582907577b236971dd76793b4e7cd5156fa0aff3b5ad4fbcd51e3d5bcf35"
+      },
+      {
+        "path": "tests/test_linux_multiselection_budget.c",
+        "sha256": "a71c8be3c36732c16197453ce9ebf7ae119c41f9effad398cccc9935cb0f3feb"
+      },
+      {
+        "path": "CMakeLists.txt",
+        "sha256": "6d0675261091f68a841f2963605d50bd2df01e64a06f5ae548ae476c634946bd"
+      },
+      {
+        "path": "platform/linux/accessibility.c",
+        "sha256": "00f6acdfdc7a31485486816d9f24b20eb5ceb72ef6915d08a934dc63becb8905"
+      },
+      {
+        "path": "platform/linux/accessibility.h",
+        "sha256": "c6ca4478e07a25a884ab23a4b9c1d6b98783a30448e4a17d42feb7b4e45f06be"
+      },
+      {
+        "path": "platform/linux/window.c",
+        "sha256": "d6a7c5b929bedafcc8216e1d78459377aea820d15063afc6700c01790b04f2c4"
+      },
+      {
+        "path": "tests/check_wayland_results.py",
+        "sha256": "11e4496f331253961368623dc835b46ce986854e215f6fbdf6bc7a97fdb5145b"
+      },
+      {
+        "path": "tests/run_weston_native.py",
+        "sha256": "4debc4985674820cc662159ff5b424e3245e412f11e41d0d6f9ee742f7be4d8e"
+      }
+    ],
+    "private_weston": [
+      {
+        "path": "D:\\NexaUI\\out\\private-weston-14\\root\\usr\\bin\\weston",
+        "sha256": "9803344d5ed2c07c4976524b948d895eba120fb822a73f4db7c6fa018538934f",
+        "apk": "weston-14.0.2-r5.apk"
+      },
+      {
+        "path": "D:\\NexaUI\\out\\private-weston-14\\root\\usr\\libexec\\weston-desktop-shell",
+        "sha256": "b43da42d019d911c0c043b121561cf4ce3d82d4334ff0f1fd080043eb2c404da",
+        "apk": "weston-14.0.2-r5.apk"
+      },
+      {
+        "path": "D:\\NexaUI\\out\\private-weston-14\\root\\usr\\libexec\\weston-keyboard",
+        "sha256": "07a8563be5f381ec8cd8a8a70426373d02ff778c3aceac4e092059623dbb20a8",
+        "apk": "weston-14.0.2-r5.apk"
+      },
+      {
+        "path": "D:\\NexaUI\\out\\private-weston-14\\root\\usr\\lib\\libweston-14\\x11-backend.so",
+        "sha256": "dc08f30901fe9e0fbe2456ca1c275dad2db6881fd9d4c10e80848113240507c0",
+        "apk": "weston-backend-x11-14.0.2-r5.apk"
+      },
+      {
+        "path": "D:\\NexaUI\\out\\private-weston-14\\root\\usr\\lib\\weston\\desktop-shell.so",
+        "sha256": "dfdf1ca4436c38d8039f915368a1a8b5614b6306efdd2ac23fdde7b71f4fcc2f",
+        "apk": "weston-shell-desktop-14.0.2-r5.apk"
+      }
+    ],
+    "junit": [
+      {
+        "mode": "static-release",
+        "passed": 2,
+        "xml_sha256": "ddd1cb64d341973b509d85b3618dfdca5e315555f8cb64cc773b54d9e2227fac"
+      },
+      {
+        "mode": "shared-release",
+        "passed": 11,
+        "xml_sha256": "c2d019a5874164dc59ff0a41781d9d817ad4c53cd38c1df07ea1e03ad4d40b14"
+      },
+      {
+        "mode": "static-asan",
+        "passed": 13,
+        "xml_sha256": "8e744883fe583457559b4c524cde887775e298ca939be72016138ead3279f335"
+      }
+    ],
+    "success": true
+  },
+  "builds": {
+    "steps": [
+      {
+        "name": "static-release-all-recipes",
+        "command": [
+          "ninja",
+          "-C",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v2/static-release",
+          "-t",
+          "commands",
+          "nexaui",
+          "nexaui_linux_multiselection_host",
+          "nexaui_linux_multiselection_client",
+          "nexaui_linux_multiselection_budget"
+        ],
+        "exit": 0,
+        "seconds": 0.511080265045166
+      },
+      {
+        "name": "static-release-client-dynamic",
+        "command": [
+          "readelf",
+          "-d",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v2/static-release/nexaui_linux_multiselection_client"
+        ],
+        "exit": 0,
+        "seconds": 0.16749143600463867
+      },
+      {
+        "name": "static-release-install",
+        "command": [
+          "cmake",
+          "--install",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v2/static-release",
+          "--prefix",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-release-stage"
+        ],
+        "exit": 0,
+        "seconds": 1.1131949424743652
+      },
+      {
+        "name": "static-release-consumer-configure",
+        "command": [
+          "cmake",
+          "-S",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-release-consumer",
+          "-B",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-release-consumer/build",
+          "-G",
+          "Ninja",
+          "-DCMAKE_C_COMPILER=clang",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_PREFIX_PATH=/mnt/d/NexaUI/out/atspi-multiselection-v12/static-release-stage",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+        ],
+        "exit": 0,
+        "seconds": 44.16008400917053
+      },
+      {
+        "name": "static-release-consumer-build",
+        "command": [
+          "cmake",
+          "--build",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-release-consumer/build"
+        ],
+        "exit": 0,
+        "seconds": 0.7797009944915771
+      },
+      {
+        "name": "static-release-consumer-run",
+        "command": [
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-release-consumer/build/consumer"
+        ],
+        "exit": 0,
+        "seconds": 0.14110732078552246
+      },
+      {
+        "name": "shared-release-all-recipes",
+        "command": [
+          "ninja",
+          "-C",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release",
+          "-t",
+          "commands",
+          "nexaui",
+          "nexaui_linux_multiselection_host",
+          "nexaui_linux_multiselection_client"
+        ],
+        "exit": 0,
+        "seconds": 0.16261839866638184
+      },
+      {
+        "name": "shared-release-client-dynamic",
+        "command": [
+          "readelf",
+          "-d",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_client"
+        ],
+        "exit": 0,
+        "seconds": 0.13048624992370605
+      },
+      {
+        "name": "shared-release-install",
+        "command": [
+          "cmake",
+          "--install",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release",
+          "--prefix",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release-stage"
+        ],
+        "exit": 0,
+        "seconds": 0.8949213027954102
+      },
+      {
+        "name": "shared-release-consumer-configure",
+        "command": [
+          "cmake",
+          "-S",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release-consumer",
+          "-B",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release-consumer/build",
+          "-G",
+          "Ninja",
+          "-DCMAKE_C_COMPILER=clang",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DCMAKE_PREFIX_PATH=/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release-stage",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+        ],
+        "exit": 0,
+        "seconds": 63.189430236816406
+      },
+      {
+        "name": "shared-release-consumer-build",
+        "command": [
+          "cmake",
+          "--build",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release-consumer/build"
+        ],
+        "exit": 0,
+        "seconds": 0.5772931575775146
+      },
+      {
+        "name": "shared-release-consumer-run",
+        "command": [
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release-consumer/build/consumer"
+        ],
+        "exit": 0,
+        "seconds": 0.1644132137298584
+      },
+      {
+        "name": "static-asan-all-recipes",
+        "command": [
+          "ninja",
+          "-C",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-asan",
+          "-t",
+          "commands",
+          "nexaui",
+          "nexaui_linux_multiselection_host",
+          "nexaui_linux_multiselection_client",
+          "nexaui_linux_multiselection_budget"
+        ],
+        "exit": 0,
+        "seconds": 0.20867538452148438
+      },
+      {
+        "name": "static-asan-client-dynamic",
+        "command": [
+          "readelf",
+          "-d",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-asan/nexaui_linux_multiselection_client"
+        ],
+        "exit": 0,
+        "seconds": 0.16308283805847168
+      },
+      {
+        "name": "old-dynamic-exports",
+        "command": [
+          "nm",
+          "-D",
+          "--defined-only",
+          "/mnt/d/NexaUI/out/atspi-multiselection-controls/previous/build/libnexaui.so"
+        ],
+        "exit": 0,
+        "seconds": 0.17087817192077637
+      },
+      {
+        "name": "new-dynamic-exports",
+        "command": [
+          "nm",
+          "-D",
+          "--defined-only",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/libnexaui.so"
+        ],
+        "exit": 0,
+        "seconds": 0.18596839904785156
+      }
+    ],
+    "builds": [
+      {
+        "mode": "static-release",
+        "artifacts": [
+          {
+            "path": "D:\\NexaUI\\out\\atspi-multiselection-v2\\static-release\\nexaui_linux_multiselection_host",
+            "bytes": 748384,
+            "sha256": "0aaa78e6b5c9746df4689b350296b4ce9686c039f23a61999e673f5590cabc75"
+          },
+          {
+            "path": "D:\\NexaUI\\out\\atspi-multiselection-v2\\static-release\\nexaui_linux_multiselection_client",
+            "bytes": 55328,
+            "sha256": "3e943ff49c1512f11bfc7febddb55bdce8544c959cdfabc1bacb00646c35009d"
+          },
+          {
+            "path": "D:\\NexaUI\\out\\atspi-multiselection-v2\\static-release\\libnexaui.a",
+            "bytes": 1055384,
+            "sha256": "8c84df13482cfbd47de6a198de38d5303f2fc11fa0382ada6da3870b1736c3a8"
+          },
+          {
+            "path": "D:\\NexaUI\\out\\atspi-multiselection-v2\\static-release\\nexaui_linux_multiselection_budget",
+            "bytes": 744056,
+            "sha256": "c935392050e22c43454a3b0d228e338c5ded2111dc81f20715068e835ad3d822"
+          }
+        ],
+        "c17_compiler_commands": 5,
+        "independent_client_no_nexaui_dynamic_dependency": true,
+        "component_single_adapter_object": true,
+        "installed_consumer": {
+          "exe_sha256": "cfde4c691b5d2c5ab67e57c325c6fa39996149b437850f07abf5b27a269c0689",
+          "compile_command": {
+            "directory": "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-release-consumer/build",
+            "command": "/usr/bin/clang -isystem /mnt/d/NexaUI/out/atspi-multiselection-v12/static-release-stage/include -O3 -DNDEBUG -std=c17 -o CMakeFiles/consumer.dir/consumer.c.o -c /mnt/d/NexaUI/out/atspi-multiselection-v12/static-release-consumer/consumer.c",
+            "file": "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-release-consumer/consumer.c",
+            "output": "/mnt/d/NexaUI/out/atspi-multiselection-v12/static-release-consumer/build/CMakeFiles/consumer.dir/consumer.c.o"
+          }
+        }
+      },
+      {
+        "mode": "shared-release",
+        "artifacts": [
+          {
+            "path": "D:\\NexaUI\\out\\atspi-multiselection-v12\\shared-release\\nexaui_linux_multiselection_host",
+            "bytes": 36672,
+            "sha256": "e33fe1902ff9a45f5a8d71e0b1c8173b66ae99deffbb0f5fea3a6b4727cc4670"
+          },
+          {
+            "path": "D:\\NexaUI\\out\\atspi-multiselection-v12\\shared-release\\nexaui_linux_multiselection_client",
+            "bytes": 55328,
+            "sha256": "3e943ff49c1512f11bfc7febddb55bdce8544c959cdfabc1bacb00646c35009d"
+          },
+          {
+            "path": "D:\\NexaUI\\out\\atspi-multiselection-v12\\shared-release\\libnexaui.so.0.1.0",
+            "bytes": 832144,
+            "sha256": "4bbfd11548f15f7568c225c18a523fea03f8e5a5e457aaf9957b7426e5a2b294"
+          }
+        ],
+        "c17_compiler_commands": 4,
+        "independent_client_no_nexaui_dynamic_dependency": true,
+        "component_single_adapter_object": false,
+        "installed_consumer": {
+          "exe_sha256": "edb728cb652c1abbf94e05fc74876688433c5e7665c575fba36c8d16cda87f08",
+          "compile_command": {
+            "directory": "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release-consumer/build",
+            "command": "/usr/bin/clang -DNEXAUI_SHARED -isystem /mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release-stage/include -O3 -DNDEBUG -std=c17 -o CMakeFiles/consumer.dir/consumer.c.o -c /mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release-consumer/consumer.c",
+            "file": "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release-consumer/consumer.c",
+            "output": "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release-consumer/build/CMakeFiles/consumer.dir/consumer.c.o"
+          }
+        }
+      },
+      {
+        "mode": "static-asan",
+        "artifacts": [
+          {
+            "path": "D:\\NexaUI\\out\\atspi-multiselection-v12\\static-asan\\nexaui_linux_multiselection_host",
+            "bytes": 10094384,
+            "sha256": "b5a6fd602c1ea01426f4e010c9e2dd975a312198aaa5c09ee2cbb2dac16ea71d"
+          },
+          {
+            "path": "D:\\NexaUI\\out\\atspi-multiselection-v12\\static-asan\\nexaui_linux_multiselection_client",
+            "bytes": 2969464,
+            "sha256": "e814c173f008a026a321aac31c26725f014718fab579a3293dbe71c6cba7badc"
+          },
+          {
+            "path": "D:\\NexaUI\\out\\atspi-multiselection-v12\\static-asan\\libnexaui.a",
+            "bytes": 10843634,
+            "sha256": "38f185f13949d1183900b97055a024b471119696c4e175ff231d50c4e98e51e9"
+          },
+          {
+            "path": "D:\\NexaUI\\out\\atspi-multiselection-v12\\static-asan\\nexaui_linux_multiselection_budget",
+            "bytes": 10014608,
+            "sha256": "4b5a9f71d7033aae0b2448a6fa252f76efaec6cc65075b2002fd7ad275138db9"
+          }
+        ],
+        "c17_compiler_commands": 5,
+        "independent_client_no_nexaui_dynamic_dependency": true,
+        "component_single_adapter_object": true
+      }
+    ],
+    "headers": [
+      {
+        "path": "include/nexaui/nexaui.h",
+        "sha256": "18b78fd852df1190a6af59cfa63950733502c39db2dda793f14571d7c23d4cc5"
+      }
+    ],
+    "removed_elf_nx_exports": [],
+    "new_private_elf_nx_exports": [
+      "nx_linux_window_ax_current",
+      "nx_linux_window_ax_revision"
+    ],
+    "success": true,
+    "terminal": true
+  },
+  "negative_controls": {
+    "terminal": true,
+    "steps": [
+      {
+        "name": "previous-observe",
+        "command": [
+          "env",
+          "LD_LIBRARY_PATH=/mnt/d/NexaUI/out/atspi-multiselection-controls/previous/build",
+          "python3",
+          "/mnt/d/NexaUI/out/atspi-multiselection-controls/observe.py",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_host",
+          "/mnt/d/NexaUI/out/atspi-multiselection-controls/previous-runtime",
+          "python3",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/tests/run_xvfb_native.py",
+          "python3",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/tests/run_atspi_native.py",
+          "/usr/libexec/at-spi2-registryd",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_client",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_host"
+        ],
+        "started": 1792790347.2671247,
+        "exit": 1,
+        "seconds": 0.9226224422454834
+      },
+      {
+        "name": "guard-observe",
+        "command": [
+          "env",
+          "LD_LIBRARY_PATH=/mnt/d/NexaUI/out/atspi-multiselection-controls/guard/build",
+          "python3",
+          "/mnt/d/NexaUI/out/atspi-multiselection-controls/observe.py",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_host",
+          "/mnt/d/NexaUI/out/atspi-multiselection-controls/guard-runtime",
+          "python3",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/tests/run_xvfb_native.py",
+          "python3",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/tests/run_atspi_native.py",
+          "/usr/libexec/at-spi2-registryd",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_client",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_host"
+        ],
+        "started": 1792790348.2056973,
+        "exit": 1,
+        "seconds": 1.285851001739502
+      },
+      {
+        "name": "slots-observe",
+        "command": [
+          "env",
+          "LD_LIBRARY_PATH=/mnt/d/NexaUI/out/atspi-multiselection-controls/slots/build",
+          "python3",
+          "/mnt/d/NexaUI/out/atspi-multiselection-controls/observe.py",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_host",
+          "/mnt/d/NexaUI/out/atspi-multiselection-controls/slots-runtime",
+          "python3",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/tests/run_xvfb_native.py",
+          "python3",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/tests/run_atspi_native.py",
+          "/usr/libexec/at-spi2-registryd",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_client",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_host"
+        ],
+        "started": 1792790349.4955502,
+        "exit": 1,
+        "seconds": 29.466793060302734
+      }
+    ],
+    "scope": "Same final shared Release host/client, different actual loaded SDK; isolated Xvfb and D-Bus only",
+    "programs": {
+      "nexaui_linux_multiselection_host": "e33fe1902ff9a45f5a8d71e0b1c8173b66ae99deffbb0f5fea3a6b4727cc4670",
+      "nexaui_linux_multiselection_client": "3e943ff49c1512f11bfc7febddb55bdce8544c959cdfabc1bacb00646c35009d"
+    },
+    "controls": [
+      {
+        "name": "positive",
+        "exit": 0,
+        "required_diagnostic": "complete67",
+        "identity": {
+          "exit": 0,
+          "loaded_programs": [
+            {
+              "pid": 4539,
+              "birth": "104893",
+              "host": "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_host",
+              "host_sha256": "e33fe1902ff9a45f5a8d71e0b1c8173b66ae99deffbb0f5fea3a6b4727cc4670",
+              "libraries": [
+                {
+                  "path": "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/libnexaui.so.0.1.0",
+                  "sha256": "4bbfd11548f15f7568c225c18a523fea03f8e5a5e457aaf9957b7426e5a2b294"
+                }
+              ]
+            }
+          ],
+          "seconds": 27.06314941300002
+        }
+      },
+      {
+        "name": "previous",
+        "exit": 1,
+        "required_diagnostic": "bound MULTIPLE owner must expose AT-SPI Selection",
+        "identity": {
+          "exit": 1,
+          "loaded_programs": [
+            {
+              "pid": 4834,
+              "birth": "110069",
+              "host": "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_host",
+              "host_sha256": "e33fe1902ff9a45f5a8d71e0b1c8173b66ae99deffbb0f5fea3a6b4727cc4670",
+              "libraries": [
+                {
+                  "path": "/mnt/d/NexaUI/out/atspi-multiselection-controls/previous/build/libnexaui.so.0.1.0",
+                  "sha256": "0222a155ddf0bb84c322cddca9d1217254e80d7759b358bab4791fde463710f8"
+                }
+              ]
+            }
+          ],
+          "seconds": 0.7117774419998568
+        }
+      },
+      {
+        "name": "guard",
+        "exit": 1,
+        "required_diagnostic": "model_count(0)",
+        "identity": {
+          "exit": 1,
+          "loaded_programs": [
+            {
+              "pid": 4854,
+              "birth": "110180",
+              "host": "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_host",
+              "host_sha256": "e33fe1902ff9a45f5a8d71e0b1c8173b66ae99deffbb0f5fea3a6b4727cc4670",
+              "libraries": [
+                {
+                  "path": "/mnt/d/NexaUI/out/atspi-multiselection-controls/guard/build/libnexaui.so.0.1.0",
+                  "sha256": "bdb1d4cbe0d663791df576555b157d75ea19a4890cf15418d4a5b553e203ed6f"
+                }
+              ]
+            }
+          ],
+          "seconds": 1.0803806129999884
+        }
+      },
+      {
+        "name": "slots",
+        "exit": 1,
+        "required_diagnostic": "!atspi_action_do_action(actions[63],0,&error)",
+        "identity": {
+          "exit": 1,
+          "loaded_programs": [
+            {
+              "pid": 4885,
+              "birth": "110301",
+              "host": "/mnt/d/NexaUI/out/atspi-multiselection-v12/shared-release/nexaui_linux_multiselection_host",
+              "host_sha256": "e33fe1902ff9a45f5a8d71e0b1c8173b66ae99deffbb0f5fea3a6b4727cc4670",
+              "libraries": [
+                {
+                  "path": "/mnt/d/NexaUI/out/atspi-multiselection-controls/slots/build/libnexaui.so.0.1.0",
+                  "sha256": "9a984eb8a8d44d7c230354bdb7f7a623e9a2d13fd36509f8fd1eb375785a32dd"
+                }
+              ]
+            }
+          ],
+          "seconds": 29.239973224000096
+        }
+      }
+    ],
+    "success": true
+  },
+  "budget_mutation": {
+    "scope": "Actual native component with only in-flight byte accounting deliberately omitted",
+    "provider_sha256": "172edda61ec5c7ef0ca5b14a6bb098de8a1928700d0d2a4f855684fae522fcb6",
+    "steps": [
+      {
+        "name": "budget-configure",
+        "command": [
+          "cmake",
+          "-S",
+          "/mnt/d/NexaUI/out/atspi-multiselection-controls/budget/source",
+          "-B",
+          "/mnt/d/NexaUI/out/atspi-multiselection-controls/budget/build",
+          "-G",
+          "Ninja",
+          "-DCMAKE_C_COMPILER=clang",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_SHARED_LIBS=OFF",
+          "-DNEXAUI_BUILD_VULKAN=OFF",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+        ],
+        "exit": 0,
+        "seconds": 42.94260358810425
+      },
+      {
+        "name": "budget-build",
+        "command": [
+          "cmake",
+          "--build",
+          "/mnt/d/NexaUI/out/atspi-multiselection-controls/budget/build",
+          "--parallel",
+          "2",
+          "--target",
+          "nexaui_linux_multiselection_budget"
+        ],
+        "exit": 0,
+        "seconds": 19.109560251235962
+      },
+      {
+        "name": "budget-negative",
+        "command": [
+          "ctest",
+          "--test-dir",
+          "/mnt/d/NexaUI/out/atspi-multiselection-controls/budget/build",
+          "-R",
+          "^nexaui_atspi_multi_payload_budget$",
+          "--no-tests=error",
+          "--verbose",
+          "--output-junit",
+          "/mnt/d/NexaUI/out/atspi-multiselection-controls/budget/negative.xml"
+        ],
+        "exit": 8,
+        "seconds": 0.8236439228057861
+      }
+    ],
+    "success": true,
+    "terminal": true
+  },
+  "optional_no_sdk": {
+    "success": true,
+    "steps": [
+      {
+        "name": "fallback-configure",
+        "command": [
+          "cmake",
+          "-S",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI",
+          "-B",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/atspi-disabled",
+          "-G",
+          "Ninja",
+          "-DCMAKE_C_COMPILER=clang",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DNEXAUI_ENABLE_ATSPI=OFF",
+          "-DNEXAUI_BUILD_VULKAN=OFF",
+          "-DNEXAUI_BUILD_EXAMPLES=OFF",
+          "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+        ],
+        "exit": 0,
+        "seconds": 56.83383536338806
+      },
+      {
+        "name": "fallback-build",
+        "command": [
+          "cmake",
+          "--build",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/atspi-disabled",
+          "--parallel",
+          "3",
+          "--target",
+          "nexaui_linux_atspi_host"
+        ],
+        "exit": 0,
+        "seconds": 18.18398690223694
+      },
+      {
+        "name": "fallback-native",
+        "command": [
+          "env",
+          "NEXAUI_PLATFORM=x11",
+          "python3",
+          "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/tests/run_xvfb_native.py",
+          "/mnt/d/NexaUI/out/atspi-multiselection-v12/atspi-disabled/nexaui_linux_atspi_host",
+          "--optional"
+        ],
+        "exit": 0,
+        "seconds": 0.6100749969482422
+      }
+    ],
+    "actual_no_sdk_compile": {
+      "directory": "/mnt/d/NexaUI/out/atspi-multiselection-v12/atspi-disabled",
+      "command": "/usr/bin/clang -DNEXAUI_WAYLAND_TEST_HOOKS -DNEXAUI_X11_TEST_HOOKS -I/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/platform/common -I/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/src -I/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/platform/linux/x11 -I/mnt/d/NexaUI/out/atspi-multiselection-v12/atspi-disabled/generated/wayland -I/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/include -O3 -DNDEBUG -std=c17 -Wall -Wextra -Wpedantic -o CMakeFiles/nexaui.dir/platform/linux/accessibility.c.o -c /mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/platform/linux/accessibility.c",
+      "file": "/mnt/c/Users/angel/.codex/worktrees/atspi-multiselection/NexaUI/platform/linux/accessibility.c",
+      "output": "/mnt/d/NexaUI/out/atspi-multiselection-v12/atspi-disabled/CMakeFiles/nexaui.dir/platform/linux/accessibility.c.o"
+    },
+    "programs": [
+      {
+        "path": "D:\\NexaUI\\out\\atspi-multiselection-v12\\atspi-disabled\\nexaui_linux_atspi_host",
+        "sha256": "43b56fa93942ece1bcbb811cef356e1e355d3ca896fe0adc9d1028d88c201d56"
+      },
+      {
+        "path": "D:\\NexaUI\\out\\atspi-multiselection-v12\\atspi-disabled\\libnexaui.a",
+        "sha256": "d89a13a0d83c9b2600ac3dadf32c8e64e6eafc5e74433b40e6f76f8c87af6160"
+      }
+    ]
+  },
+  "cleanup": {
+    "known_host_pid_births_terminal": [
+      {
+        "pid": 4539,
+        "birth": "104893",
+        "still_same_process": false
+      },
+      {
+        "pid": 4834,
+        "birth": "110069",
+        "still_same_process": false
+      },
+      {
+        "pid": 4854,
+        "birth": "110180",
+        "still_same_process": false
+      },
+      {
+        "pid": 4885,
+        "birth": "110301",
+        "still_same_process": false
+      }
+    ],
+    "exact_fixture_executables_live": [],
+    "scope": "Only our exact fixture executable paths and recorded own process births; no unrelated process signaling"
+  },
+  "review": "awaiting user authorization for a read-only Linux reviewer",
+  "full_ci": "not started; required after review",
+  "main": "12ce9c5b549201773bb19f0ff6888437be6982fe",
+  "main_ci_verified": 40018755718,
+  "protected_state": {
+    "root_head": "5f7680f7d00a950f759d17d98520405901f9419d",
+    "foreign_sha256": "d7f524235bf78fa50e9486c4f669f9ccf957614adffbc0da05900df11850dfe9",
+    "user_mac": "off; no connection, probe or upload",
+    "manual_testing": "paused",
+    "app_pin": "unchanged",
+    "other_chats": "unchanged"
+  },
+  "limits": [
+    "External complete67; maximum65533 payload accounting is native C method-parser component only",
+    "Independent Linux review requires response to current user authorization question",
+    "Full exact-candidate SDK CI remains required; evaluator prepared, no run created",
+    "Physical/manual/Orca/IME/DPI testing remains separate and paused as applicable",
+    "No whole-project completion claimed"
+  ]
+}
